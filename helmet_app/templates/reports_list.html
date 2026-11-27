@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Danh sách tin báo phản ánh vi phạm giao thông{% endblock %}
+{% block body %}
+<div class="row" style="justify-content:space-between;margin-bottom:14px">
+  <h1>Danh sách tin báo phản ánh từ người dân</h1>
+  <a href="/citizen-report" class="btn">Gửi tin báo phản ánh mới</a>
+</div>
+
+<div class="card">
+  {% if reports %}
+  <table>
+    <thead>
+      <tr>
+        <th>Mã tin báo</th>
+        <th>Người báo tin</th>
+        <th>Đối tượng (Xe)</th>
+        <th>Biển số báo</th>
+        <th>Biển số AI đọc</th>
+        <th>Trạng thái biển số</th>
+        <th>Kết quả thẩm định</th>
+        <th>Thời điểm gửi</th>
+        <th>Hành động</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in reports %}
+      {% set ai = r.ai_verification or {} %}
+      <tr>
+        <td><a href="/citizen-report/{{ r._id }}"><b>#{{ r._id }}</b></a></td>
+        <td>{{ r.reporter_name }}</td>
+        <td><b>{{ r.suspect_name }}</b> ({{ r.reported_vehicle or 'xe máy' }})</td>
+        <td>{{ r.reported_plate or '-' }}</td>
+        <td>
+          {% if ai.plate_detected %}
+            <span class="plate" style="font-size:13px;padding:1px 5px">{{ ai.plate_detected }}</span>
+          {% else %}
+            <span class="mut">-</span>
+          {% endif %}
+        </td>
+        <td>
+          {% if ai.plate_status == 'MATCHED' %}
+            <span class="badge-matched" style="font-size:11px;padding:2px 8px">Đúng biển</span>
+          {% elif ai.plate_status == 'MISMATCHED' %}
+            <span class="badge-mismatched" style="font-size:11px;padding:2px 8px">Sai lệch</span>
+          {% elif ai.plate_status in ('PLATE_NOT_FOUND', 'UNREADABLE') %}
+            <span class="badge-unreadable" style="font-size:11px;padding:2px 8px">Không đọc được</span>
+          {% elif ai.plate_status == 'AUTO_DETECTED' %}
+            <span class="badge-autodetected" style="font-size:11px;padding:2px 8px">AI tự nhận</span>
+          {% else %}
+            <span class="mut">-</span>
+          {% endif %}
+        </td>
+        <td>
+          <span class="tag {{ r.status }}">
+            {% if r.status == 'verified_violation' %}Có vi phạm
+            {% elif r.status == 'rejected_no_violation' %}Không vi phạm
+            {% elif r.status == 'processing' %}Đang xử lý
+            {% elif r.status == 'queued' %}Chờ
+            {% else %}Lỗi{% endif %}
+          </span>
+        </td>
+        <td class="mut">{{ r.created_at|dt }}</td>
+        <td>
+          <a href="/citizen-report/{{ r._id }}" class="btn sec" style="padding:4px 8px;font-size:13px">Chi tiết →</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p class="mut">Chưa có tin báo nào. Hãy bấm "Gửi tin báo phản ánh mới" để gửi tin đầu tiên.</p>
+  {% endif %}
+</div>
+{% endblock %}

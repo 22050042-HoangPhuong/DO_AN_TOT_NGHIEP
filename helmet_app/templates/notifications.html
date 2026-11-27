@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Thông báo</h1>
+<div class="card">
+{% if rows %}<table>
+{% for r in rows %}<tr>
+  <td style="width:90px"><span class="tag {{ 'error' if r.kind=='error' else 'done' }}">{{ {'done':'Hoàn tất','email':'Email','error':'Lỗi'}.get(r.kind, r.kind) }}</span></td>
+  <td>{% if r.analysis_id %}<a href="/analysis/{{ r.analysis_id }}">{{ r.message }}</a>{% else %}{{ r.message }}{% endif %}</td>
+  <td class="mut" style="white-space:nowrap">{{ r.created_at|dt }}</td></tr>{% endfor %}
+</table>{% else %}<p class="mut">Chưa có thông báo.</p>{% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,1076 @@
+TRƯỜNG ĐẠI HỌC BÌNH DƯƠNG
+VIỆN TRÍ TUỆ NHÂN TẠO VÀ CHUYỂN ĐỔI SỐ
+KHOA CÔNG NGHỆ THÔNG TIN, ROBOT VÀ TRÍ TUỆ NHÂN TẠO
+ĐỒ ÁN TỐT NGHIỆP
+Tên đề tài: HỆ THỐNG PHÁT HIỆN NGƯỜI ĐIỀU KHIỂN XE MÁY KHÔNG ĐỘI MŨ BẢO HIỂM VÀ NHẬN DIỆN BIỂN SỐ BẰNG COMPUTER VISION
+Người hướng dẫn: ThS. NGUYỄN HỒ HẢISinh viên thực hiện: PHẠM HOÀNG PHƯƠNGMã số sinh viên: 22050042Lớp: 25TH01
+Thành phố Hồ Chí Minh, tháng 12 năm 2026
+TRƯỜNG ĐẠI HỌC BÌNH DƯƠNG
+VIỆN TRÍ TUỆ NHÂN TẠO VÀ CHUYỂN ĐỔI SỐ
+KHOA CÔNG NGHỆ THÔNG TIN, ROBOT VÀ TRÍ TUỆ NHÂN TẠO
+ĐỒ ÁN TỐT NGHIỆP
+Tên đề tài: HỆ THỐNG PHÁT HIỆN NGƯỜI ĐIỀU KHIỂN XE MÁY KHÔNG ĐỘI MŨ BẢO HIỂM VÀ NHẬN DIỆN BIỂN SỐ BẰNG COMPUTER VISION
+Người hướng dẫn: ThS. NGUYỄN HỒ HẢISinh viên thực hiện: PHẠM HOÀNG PHƯƠNGMã số sinh viên: 22050042Lớp: 25TH01
+Thành phố Hồ Chí Minh, tháng 12 năm 2026
+TRƯỜNG ĐẠI HỌC BÌNH DƯƠNG
+VIỆN TRÍ TUỆ NHÂN TẠO VÀ CHUYỂN ĐỔI SỐ
+CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+Độc lập - Tự do - Hạnh phúc
+GHI CHÚ SỬ DỤNG MẪU ĐATN NGÀNH CÔNG NGHỆ THÔNG TIN
+Tài liệu này giữ nguyên cấu trúc và phần lớn nội dung của một báo cáo Đồ án tốt nghiệp thực tế để làm mẫu tham khảo. Các nội dung được bổ sung nhằm hoàn thiện yêu cầu đối với đồ án CNTT có sản phẩm phần mềm, không có phần cứng. Khi sử dụng cho đề tài khác, sinh viên phải thay thế toàn bộ nội dung đặc thù của đề tài minh họa bằng nội dung của đề tài mình; không sao chép kết quả, số liệu hoặc kết luận của báo cáo mẫu.
+ĐỀ CƯƠNG ĐỒ ÁN TỐT NGHIỆP
+TÊN ĐỀ TÀI: HỆ THỐNG PHÁT HIỆN NGƯỜI ĐIỀU KHIỂN XE MÁY KHÔNG ĐỘI MŨ BẢO HIỂM VÀ NHẬN DIỆN BIỂN SỐ BẰNG COMPUTER VISION
+Cán bộ hướng dẫn (CBHD): ThS. NGUYỄN HỒ HẢI
+Thời gian thực hiện: Từ ngày 01/10/2026 đến ngày 01/12/2026
+Sinh viên thực hiện:
+PHẠM HOÀNG PHƯƠNG - 22050042
+Nội dung đề tài: 
+Giới thiệu đề tài
+Trong bối cảnh giao thông đường bộ ngày càng phát triển, số lượng phương tiện xe máy tham gia giao thông ngày càng tăng. Bên cạnh đó, tình trạng người điều khiển xe máy không đội mũ bảo hiểm vẫn còn xảy ra phổ biến, gây ảnh hưởng trực tiếp đến an toàn của người tham gia giao thông và làm gia tăng nguy cơ chấn thương khi xảy ra tai nạn. Việc giám sát và phát hiện các hành vi vi phạm bằng phương pháp thủ công còn gặp nhiều hạn chế do phụ thuộc vào nhân lực, thời gian và điều kiện quan sát. 
+Sự phát triển mạnh mẽ của Trí tuệ nhân tạo (Artificial Intelligence - AI) và Thị giác máy tính (Computer Vision) đã mở ra nhiều hướng tiếp cận trong việc tự động hóa quá trình giám sát giao thông. Đặc biệt, các mô hình phát hiện đối tượng như YOLO (You Only Look Once) có khả năng nhận diện nhanh các đối tượng trong hình ảnh hoặc video. Xuất phát từ thực tế đó, đề tài “Xây dựng hệ thống phát hiện người điều khiển xe máy không đội mũ bảo hiểm và nhận diện biển số bằng Computer Vision” được đề xuất nhằm xây dựng một hệ thống hỗ trợ tự động phát hiện hành vi không đội mũ bảo hiểm và xác định phương tiện vi phạm. 
+Hệ thống sử dụng camera hoặc video làm nguồn dữ liệu đầu vào. Mô hình YOLO được sử dụng để phát hiện các đối tượng như xe máy, người và mũ bảo hiểm, từ đó xác định người đang điều khiển xe máy và kiểm tra tình trạng đội mũ bảo hiểm. Khi phát hiện trường hợp không đội mũ, hệ thống sẽ tự động lưu lại hình ảnh bằng chứng, xác định vùng chứa biển số xe và sử dụng công nghệ OCR (Optical Character Recognition) để nhận dạng các ký tự trên biển số. 
+Thông tin vi phạm sau khi được xử lý sẽ được lưu trữ vào cơ sở dữ liệu và hiển thị trên Dashboard, bao gồm hình ảnh bằng chứng, thời gian, biển số xe và trạng thái vi phạm. Giải pháp này góp phần tự động hóa quá trình giám sát, giảm sự phụ thuộc vào việc kiểm tra thủ công, đồng thời tạo nền tảng cho việc ứng dụng Computer Vision vào các bài toán quản lý và giám sát giao thông thông minh.
+Mục tiêu 
+Xây dựng hệ thống phát hiện vi phạm giao thông tự động: Mục tiêu chính của đề tài là xây dựng một hệ thống ứng dụng Computer Vision có khả năng tự động phân tích hình ảnh hoặc video từ camera, phát hiện xe máy, người điều khiển và mũ bảo hiểm. Từ đó xác định các trường hợp người điều khiển xe máy không đội mũ bảo hiểm, giảm sự phụ thuộc vào quá trình giám sát thủ công. 
+Nghiên cứu và ứng dụng mô hình YOLO trong phát hiện đối tượng: Đề tài tập trung nghiên cứu quy trình thu thập, tiền xử lý, gán nhãn và huấn luyện dữ liệu để xây dựng mô hình YOLO có khả năng nhận diện chính xác các đối tượng cần thiết như xe máy, người và mũ bảo hiểm. Đồng thời đánh giá mô hình dựa trên các chỉ số phù hợp nhằm đảm bảo khả năng phát hiện trong điều kiện hình ảnh và video thực tế. 
+Xây dựng cơ chế xác định người điều khiển không đội mũ bảo hiểm: Hệ thống được xây dựng nhằm phân tích mối quan hệ giữa người – xe máy – mũ bảo hiểm, từ đó xác định người đang điều khiển phương tiện và kiểm tra trạng thái đội mũ. Khi phát hiện trường hợp không đội mũ, hệ thống tự động xác định đây là một trường hợp cần ghi nhận và chuyển sang bước xử lý tiếp theo. 
+Tự động ghi nhận bằng chứng và nhận diện biển số: Đề tài hướng tới việc tự động chụp hoặc trích xuất hình ảnh bằng chứng khi phát hiện vi phạm. Sau đó hệ thống xác định vùng biển số xe, thực hiện tiền xử lý và sử dụng công nghệ OCR (Optical Character Recognition) để nhận dạng các ký tự trên biển số, giúp xác định phương tiện liên quan đến trường hợp vi phạm. 
+Xây dựng cơ sở dữ liệu và Dashboard quản lý vi phạm: Thông tin sau khi được xử lý được lưu trữ tập trung, bao gồm hình ảnh bằng chứng, biển số xe, thời gian phát hiện và trạng thái vi phạm. Dashboard được xây dựng nhằm giúp người quản trị dễ dàng theo dõi, tìm kiếm, xem lại và quản lý các trường hợp được hệ thống ghi nhận. 
+Đánh giá hiệu quả và khả năng ứng dụng của hệ thống: Đề tài tiến hành kiểm thử hệ thống trên các tập dữ liệu hình ảnh và video thực tế, đánh giá khả năng phát hiện người không đội mũ bảo hiểm cũng như độ chính xác của quá trình nhận diện biển số. Qua đó xác định những ưu điểm, hạn chế và khả năng phát triển hệ thống thành một giải pháp hỗ trợ giám sát giao thông thông minh trong tương lai.
+3. Phạm vi
+Giới hạn chức năng và quy trình xử lý: Về mặt chức năng, đề tài tập trung xây dựng một quy trình khép kín từ việc tiếp nhận hình ảnh/video từ camera đến khi phát hiện hành vi không đội mũ bảo hiểm và nhận diện biển số phương tiện. Hệ thống tập trung vào các chức năng chính gồm: phát hiện xe máy, người và mũ bảo hiểm bằng mô hình YOLO; xác định người điều khiển xe máy; kiểm tra tình trạng đội mũ bảo hiểm; chụp và lưu hình ảnh bằng chứng đối với trường hợp vi phạm; phát hiện vùng biển số và nhận dạng ký tự bằng OCR; cuối cùng lưu trữ thông tin và hiển thị trên Dashboard. 
+Phạm vi dữ liệu và môi trường triển khai: Trong giai đoạn nghiên cứu, hệ thống được thử nghiệm trên hình ảnh và video giao thông được thu thập từ các nguồn dữ liệu phù hợp hoặc camera thực tế. Đề tài tập trung vào các trường hợp xe máy có người điều khiển, trong điều kiện hình ảnh đủ rõ để mô hình có thể nhận diện người, xe, mũ bảo hiểm và biển số. Hệ thống được xây dựng theo hướng có khả năng mở rộng để sử dụng với camera giám sát giao thông hoặc các hệ thống camera tại khu vực trường học, khu dân cư, bãi xe và các tuyến đường. 
+Giới hạn mô hình và công nghệ: Đề tài tập trung nghiên cứu và ứng dụng Computer Vision, trong đó sử dụng mô hình YOLO cho bài toán phát hiện đối tượng và công nghệ OCR cho bài toán nhận diện biển số. Nghiên cứu chủ yếu tập trung vào việc phát hiện người điều khiển xe máy không đội mũ bảo hiểm, chưa mở rộng sang các hành vi vi phạm giao thông khác như vượt đèn đỏ, đi ngược chiều, sử dụng điện thoại khi lái xe hoặc không chấp hành làn đường. 
+Giới hạn nhận diện biển số: Chức năng nhận diện biển số được thực hiện đối với phương tiện được xác định là vi phạm không đội mũ bảo hiểm. Hệ thống thực hiện phát hiện vùng biển số, tiền xử lý hình ảnh và sử dụng OCR để nhận dạng ký tự. Độ chính xác của quá trình nhận diện có thể bị ảnh hưởng bởi các yếu tố như góc quay camera, khoảng cách, ánh sáng, độ phân giải hình ảnh, biển số bị che khuất hoặc phương tiện di chuyển với tốc độ cao. 
+Giới hạn thực hiện và điều kiện biên: Đề tài được triển khai ở quy mô nghiên cứu và thử nghiệm, chưa hướng đến việc thay thế hoàn toàn hệ thống giám sát hoặc xử phạt vi phạm giao thông thực tế. Hệ thống yêu cầu nguồn dữ liệu hình ảnh đủ chất lượng và thiết bị có khả năng xử lý mô hình Computer Vision. Các thông tin được nhận diện chỉ mang tính chất hỗ trợ phát hiện và ghi nhận vi phạm, chưa được xem là căn cứ pháp lý để xử phạt. Trong phạm vi đề tài, chưa nghiên cứu sâu các giải pháp Big Data, hệ thống camera quy mô lớn hoặc triển khai trên hạ tầng giao thông quốc gia.
+4. Ý nghĩa
+- Ý nghĩa về mặt khoa học và học tập: Đề tài giúp nghiên cứu, tìm hiểu và vận dụng kiến thức về Trí tuệ nhân tạo (AI), Thị giác máy tính (Computer Vision) và các mô hình học sâu (Deep Learning) vào bài toán phát hiện vi phạm giao thông. Qua đó, sinh viên có cơ hội nâng cao kiến thức về xử lý ảnh, phát hiện đối tượng bằng YOLO, nhận diện ký tự bằng OCR và tích hợp các công nghệ này vào một hệ thống phần mềm hoàn chỉnh.
+- Ý nghĩa về mặt công nghệ: Đề tài góp phần nghiên cứu và ứng dụng các công nghệ AI trong việc tự động phát hiện người điều khiển xe máy không đội mũ bảo hiểm, nhận diện biển số phương tiện và lưu trữ hình ảnh bằng chứng. Đồng thời, xây dựng quy trình kết nối giữa mô hình Computer Vision, cơ sở dữ liệu và giao diện Dashboard nhằm hỗ trợ quản lý thông tin một cách tập trung.
+- Ý nghĩa về mặt xã hội: Đề tài hướng đến việc nâng cao ý thức chấp hành quy định đội mũ bảo hiểm khi tham gia giao thông, góp phần tuyên truyền văn hóa giao thông an toàn và giảm thiểu nguy cơ chấn thương khi xảy ra tai nạn.
+5.  Đối tượng
+Các đối tượng giao thông và hành vi đội mũ bảo hiểm: Đề tài tập trung nghiên cứu các đối tượng xuất hiện trong hình ảnh hoặc video giao thông, bao gồm xe máy, người điều khiển xe máy và mũ bảo hiểm. Hệ thống phân tích mối quan hệ giữa người và xe nhằm xác định người đang điều khiển phương tiện, sau đó kiểm tra tình trạng đội mũ bảo hiểm để phát hiện các trường hợp vi phạm. 
+Mô hình phát hiện đối tượng bằng Computer Vision: Trọng tâm nghiên cứu là việc ứng dụng các mô hình Object Detection, đặc biệt là YOLO (You Only Look Once), để nhận diện và định vị các đối tượng trong hình ảnh hoặc video theo thời gian thực. Đề tài nghiên cứu quá trình thu thập, tiền xử lý, gán nhãn dữ liệu, huấn luyện và đánh giá mô hình nhằm đảm bảo khả năng phát hiện chính xác người, xe máy và mũ bảo hiểm trong nhiều điều kiện khác nhau. 
+Nhận diện biển số xe và công nghệ OCR: Đề tài nghiên cứu quy trình phát hiện vùng biển số của phương tiện vi phạm, thực hiện cắt và tiền xử lý vùng biển số, sau đó áp dụng OCR (Optical Character Recognition) để nhận dạng các ký tự trên biển số. Kết quả nhận diện được sử dụng để xác định biển số phương tiện, phục vụ cho việc lưu trữ và tra cứu thông tin vi phạm. 
+Hệ thống lưu trữ và quản lý dữ liệu vi phạm: Nghiên cứu tập trung vào việc xây dựng cơ sở dữ liệu để lưu trữ các thông tin liên quan đến trường hợp vi phạm, bao gồm hình ảnh bằng chứng, biển số xe, thời gian phát hiện và thông tin nhận diện. Hệ thống được thiết kế nhằm đảm bảo dữ liệu được tổ chức khoa học, dễ dàng truy xuất và quản lý thông qua giao diện Dashboard. 
+Giải pháp giám sát giao thông tự động: Đề tài nghiên cứu quy trình kết hợp giữa Camera/Video → YOLO Detection → xác định người điều khiển → phát hiện không đội mũ → chụp ảnh bằng chứng → nhận diện biển số → OCR → Database → Dashboard. Qua đó, xây dựng một quy trình tự động hỗ trợ giám sát và phát hiện hành vi không đội mũ bảo hiểm, góp phần giảm sự phụ thuộc vào quá trình kiểm tra thủ công.
+6. Phương pháp thực hiện
+Phương pháp nghiên cứu lý thuyết: Tìm hiểu các kiến thức về AI, Computer Vision, Deep Learning, mô hình YOLO và công nghệ OCR phục vụ phát hiện đối tượng và nhận diện biển số xe.
+Phương pháp thu thập và xử lý dữ liệu: Thu thập, phân loại, tiền xử lý, gán nhãn và chia dữ liệu thành các tập Train, Validation và Test phục vụ quá trình huấn luyện và đánh giá mô hình.
+Phương pháp thực nghiệm và huấn luyện mô hình: Sử dụng YOLO để huấn luyện và phát hiện người, xe máy, mũ bảo hiểm; kết hợp OCR để nhận diện biển số và thử nghiệm trên hình ảnh, video thực tế.
+Phương pháp phân tích, thiết kế và xây dựng hệ thống: Phân tích yêu cầu, thiết kế kiến trúc, cơ sở dữ liệu và xây dựng hệ thống tiếp nhận video, phát hiện vi phạm, lưu trữ bằng chứng và quản lý thông tin trên Dashboard.
+Phương pháp kiểm thử và đánh giá kết quả: Kiểm thử khả năng phát hiện vi phạm, đánh giá độ chính xác YOLO và OCR, đồng thời kiểm tra hiệu suất, tính ổn định và khả năng lưu trữ dữ liệu của hệ thống.
+7.  Kết quả mong đợi
+Xây dựng thành công mô hình phát hiện đối tượng bằng Computer Vision:
+Xây dựng và huấn luyện mô hình YOLO có khả năng phát hiện các đối tượng người, xe máy và mũ bảo hiểm trong hình ảnh hoặc video.
+Phát hiện được người đang điều khiển xe máy trong điều kiện dữ liệu phù hợp. 
+Xác định được trường hợp người điều khiển xe máy không đội mũ bảo hiểm. 
+Đánh giá khả năng nhận diện của mô hình thông qua các chỉ số phù hợp như Precision, Recall, mAP.
+Triển khai chức năng phát hiện và ghi nhận vi phạm:
+Tiếp nhận hình ảnh hoặc video từ camera làm dữ liệu đầu vào.
+Tự động phát hiện trường hợp người điều khiển xe máy không đội mũ bảo hiểm. 
+Tự động chụp hoặc lưu lại hình ảnh bằng chứng khi phát hiện vi phạm. 
+Ghi nhận thời gian và thông tin liên quan đến trường hợp vi phạm.
+Xây dựng chức năng phát hiện và nhận diện biển số:
+Phát hiện chính xác vùng chứa biển số của phương tiện vi phạm.
+Thực hiện cắt và tiền xử lý hình ảnh biển số. 
+Sử dụng công nghệ OCR (Optical Character Recognition) để nhận diện các ký tự trên biển số. 
+Trả về kết quả biển số dưới dạng văn bản để phục vụ lưu trữ và tra cứu.
+Xây dựng cơ sở dữ liệu quản lý thông tin vi phạm: 
+Lưu trữ thông tin các trường hợp vi phạm, bao gồm hình ảnh bằng chứng, biển số xe, thời gian phát hiện và kết quả nhận diện. 
+Thiết kế cơ sở dữ liệu phù hợp với quy trình hoạt động của hệ thống. 
+Đảm bảo dữ liệu có thể được thêm, sửa, tìm kiếm và truy xuất một cách hiệu quả. 
+Xây dựng giao diện Dashboard quản lý: 
+Hiển thị danh sách các trường hợp vi phạm được hệ thống phát hiện. 
+Cho phép người quản trị xem hình ảnh bằng chứng và thông tin biển số. 
+Hỗ trợ tìm kiếm, lọc và xem chi tiết các trường hợp vi phạm. 
+Hiển thị thống kê cơ bản về số lượng trường hợp vi phạm được phát hiện. 
+Đánh giá và kiểm thử hệ thống: 
+Kiểm tra khả năng phát hiện người điều khiển xe máy không đội mũ bảo hiểm trên hình ảnh và video. 
+Đánh giá độ chính xác của quá trình nhận diện biển số bằng OCR. 
+Kiểm tra thời gian xử lý và khả năng hoạt động ổn định của hệ thống. 
+Xác định các trường hợp gây sai sót như thiếu sáng, biển số bị che khuất, góc camera không phù hợp, hình ảnh có độ phân giải thấp hoặc phương tiện bị che lấp. 
+Sản phẩm cuối cùng: 
+Một prototype hệ thống Computer Vision có khả năng phát hiện người điều khiển xe máy không đội mũ bảo hiểm. 
+Hệ thống có khả năng ghi nhận hình ảnh vi phạm và nhận diện biển số xe bằng OCR. 
+Dashboard quản lý và tra cứu thông tin các trường hợp vi phạm. 
+Bộ dữ liệu, mô hình đã huấn luyện và kết quả đánh giá thực nghiệm. 
+Báo cáo đầy đủ mô tả quá trình phân tích, thiết kế, xây dựng, huấn luyện, kiểm thử và đánh giá hệ thống.
+Kế hoạch thực hiện: 
+KẾ HOẠCH THỰC HIỆN CHI TIẾT (12 TUẦN)
+Tuần
+Khoảng thời gian
+Nội dung công việc triển khai
+Chi tiết kỹ thuật / Nghiệp vụ phân tích
+Sản phẩm đầu ra (Deliverables)
+Tuần 1
+01/10 – 07/10/2026
+Thống nhất định hướng & Khảo sát bài toán
+Làm việc với GVHD để thống nhất phạm vi đề tài. Khảo sát bài toán giám sát người điều khiển xe máy không đội mũ bảo hiểm. Tìm hiểu các phương pháp Computer Vision, Object Detection, YOLO và OCR. Xác định yêu cầu chức năng và phi chức năng của hệ thống.
+- Đề cương chi tiết được duyệt.- Tài liệu đặc tả yêu cầu hệ thống (SRS).- Xác định phạm vi và hướng triển khai đề tài.
+Tuần 2
+08/10 – 14/10/2026
+Phân tích hệ thống & Thiết kế quy trình xử lý
+Phân tích quy trình từ Camera/Video → phát hiện xe máy, người, mũ bảo hiểm → xác định người điều khiển → phát hiện không đội mũ → nhận diện biển số → OCR → lưu dữ liệu. Xây dựng Use Case, Activity Diagram và sơ đồ kiến trúc hệ thống.
+- Sơ đồ Use Case.- Activity Diagram.- Sơ đồ kiến trúc tổng thể hệ thống.- Đặc tả các chức năng chính.
+Tuần 3
+15/10 – 21/10/2026
+Thu thập & Chuẩn bị dữ liệu
+Tìm kiếm và thu thập dataset hình ảnh/video giao thông. Phân loại dữ liệu người, xe máy, mũ bảo hiểm và biển số. Thực hiện tiền xử lý, lọc ảnh lỗi và chuẩn hóa dữ liệu. Chuẩn bị dữ liệu phục vụ gán nhãn và huấn luyện mô hình.
+- Dataset ban đầu.- Dataset được phân loại và tiền xử lý.- Cấu trúc thư mục dữ liệu huấn luyện/validation/test.
+Tuần 4
+22/10 – 28/10/2026
+Gán nhãn dữ liệu & Xây dựng Dataset
+Sử dụng công cụ LabelImg/Roboflow/CVAT để gán nhãn các đối tượng: person, motorcycle, helmet và vùng biển số. Kiểm tra chất lượng bounding box, chuẩn hóa nhãn và chia dataset theo tỷ lệ Train/Validation/Test.
+- Dataset đã gán nhãn.- File annotation YOLO.- Dataset Train/Validation/Test hoàn chỉnh.- Báo cáo thống kê dữ liệu.
+Tuần 5
+29/10 – 04/11/2026
+Huấn luyện mô hình phát hiện người, xe máy và mũ bảo hiểm
+Cài đặt môi trường huấn luyện. Huấn luyện mô hình YOLO trên dataset đã chuẩn bị. Theo dõi Loss, Precision, Recall, mAP. Thực hiện điều chỉnh tham số và đánh giá kết quả nhận diện.
+- Mô hình YOLO phiên bản đầu tiên.- Kết quả huấn luyện.- Biểu đồ Loss, Precision, Recall, mAP.- File trọng số mô hình (.pt).
+Tuần 6
+05/11 – 11/11/2026
+Xây dựng thuật toán phát hiện người không đội mũ
+Tích hợp mô hình YOLO vào chương trình xử lý hình ảnh/video. Xây dựng logic xác định người điều khiển xe máy dựa trên vị trí các bounding box. Phân tích mối quan hệ giữa người, xe máy và mũ bảo hiểm để xác định trường hợp không đội mũ.
+- Module Object Detection.- Module xác định người điều khiển.- Module phát hiện không đội mũ bảo hiểm.- Video demo phát hiện vi phạm.
+Tuần 7
+12/11 – 18/11/2026
+Phát hiện vùng biển số xe
+Nghiên cứu và xây dựng module License Plate Detection. Thu thập/gán nhãn dữ liệu biển số. Huấn luyện hoặc tích hợp mô hình phát hiện biển số. Thực hiện crop vùng biển số từ phương tiện được xác định là vi phạm.
+- Mô hình phát hiện biển số.- Module License Plate Detection.- Hình ảnh biển số được crop tự động.- Kết quả đánh giá mô hình.
+Tuần 8
+19/11 – 25/11/2026
+Nhận diện biển số bằng OCR
+Tiền xử lý ảnh biển số: resize, chuyển grayscale, threshold và loại bỏ nhiễu. Tích hợp công nghệ OCR để nhận dạng ký tự. Kiểm thử với nhiều điều kiện hình ảnh và tối ưu kết quả nhận dạng biển số.
+- Module OCR.- Chức năng nhận diện biển số dạng text.- Kết quả kiểm thử OCR.- Ví dụ kết quả: 61A-123.45.
+Tuần 9
+26/11 – 02/12/2026
+Xây dựng Backend & Cơ sở dữ liệu
+Thiết kế cơ sở dữ liệu lưu thông tin vi phạm. Xây dựng API phục vụ lưu hình ảnh, biển số, thời gian và trạng thái vi phạm. Tích hợp module Computer Vision với Backend để tự động gửi kết quả nhận diện lên hệ thống.
+- Thiết kế Database/ERD.- Backend API.- Database lưu thông tin vi phạm.- API kết nối mô hình AI với hệ thống.
+Tuần 10
+03/12 – 09/12/2026
+Xây dựng Dashboard & Tích hợp hệ thống
+Thiết kế giao diện Dashboard quản lý vi phạm. Hiển thị danh sách trường hợp vi phạm, hình ảnh bằng chứng, biển số và thời gian phát hiện. Tích hợp toàn bộ quy trình: Camera/Video → YOLO → phát hiện vi phạm → biển số → OCR → Database → Dashboard.
+- Dashboard quản lý.- Giao diện xem chi tiết vi phạm.- Hệ thống tích hợp End-to-End.- Demo phiên bản Beta.
+Tuần 11
+10/12 – 16/12/2026
+Kiểm thử, đánh giá & tối ưu hệ thống
+Xây dựng bộ Test Case và thực hiện kiểm thử trên nhiều hình ảnh/video. Đánh giá Precision, Recall, mAP của mô hình phát hiện và độ chính xác OCR. Kiểm tra các trường hợp khó: thiếu sáng, đông phương tiện, che khuất, biển số nhỏ hoặc nghiêng. Tối ưu mô hình và xử lý lỗi.
+- Bộ Test Case.- Báo cáo kết quả kiểm thử.- Kết quả đánh giá mô hình.- Phiên bản hệ thống Stable.
+Tuần 12
+17/12 – 23/12/2026
+Hoàn thiện sản phẩm & Báo cáo đồ án
+Hoàn thiện toàn bộ hệ thống và mã nguồn. Hoàn thiện báo cáo đồ án, hình ảnh minh họa và kết quả thực nghiệm. Chuẩn bị slide thuyết trình, video demo và kịch bản trình bày. Tiếp nhận góp ý từ GVHD và chỉnh sửa lần cuối.
+- Source Code hoàn chỉnh.- Mô hình AI hoàn chỉnh.- Báo cáo đồ án hoàn chỉnh.- Slide thuyết trình.- Video Demo hệ thống.- Phiên bản sản phẩm cuối cùng.
+LÃNH ĐẠO KHOA
+(Ký tên và ghi rõ họ tên)
+Thành phố Hồ Chí Minh, ngày 26.tháng 09 năm2026 
+GV HƯỚNG DẪN
+ (Ký tên và ghi rõ họ tên)
+ThS. Nguyễn Hồ Hải
+NHẬN XÉT CỦA GIẢNG VIÊN HƯỚNG DẪN
+…………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………
+Thành phố Hồ Chí Minh, ngày … tháng … năm 2026
+GIẢNG VIÊN HƯỚNG DẪN
+(Ký và ghi rõ họ tên)
+NHẬN XÉT CỦA GIẢNG VIÊN PHẢN BIỆN
+…………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………
+Thành phố Hồ Chí Minh, ngày…. tháng … năm 2026
+GIẢNG VIÊN PHẢN BIỆN
+(Ký và ghi rõ họ tên)
+LỜI CẢM ƠN
+Chặng hành trình 4 năm đại học của em đã trải qua rất nhiều thăng trầm. Giảng đường đại học là nơi nhiều điều mới mẻ, thú vị chực chờ được khám phá, song song với đó thì cũng có những câu hỏi, những vấn đề phức tạp cần được giải đáp. Trong suốt chặng hành trình ấy, người nâng đỡ, dìu dắt em về mặt tư duy nhiều nhất chính là thầy NGUYỄN HỒ HẢI. Thầy không trực tiếp đưa ra lời giải cho bài toán mà chỉ hướng dẫn cho em cách suy nghĩ, tư duy, phương pháp để suy luận ra cách giải quyết vấn đề, sau đó thì nhắc nhở và góp ý để những ý tưởng của em trở nên gần hơn với thực tế. Với em, những kỹ năng, kinh nghiệm ấy là một trong những hành trang quan trọng nhất đời người.
+Em xin cảm ơn thầy NGUYỄN HỒ HẢI đã tận tình giúp đỡ em hiện thực hóa đồ án từ những ý tưởng mơ hồ ban đầu cho đến khi nó được hoàn thiện. Sẽ rất khó để có thể có một sản phẩm chất lượng thế này nếu không có sự dìu dắt của thầy.
+Một lần nữa, em xin cảm ơn thầy.
+MỤC LỤC
+LỜI CẢM ƠNi
+MỤC LỤC CÁC HÌNH VẼvii
+DANH MỤC BẢNG BIỂUix
+MỞ ĐẦUxi
+CHƯƠNG 1. GIỚI THIỆU TỔNG QUAN1
+1.1.Lý do thực hiện đề tài1
+1.2 Các hệ thống tương tự1
+Phát biểu bài toán5
+Mục tiêu5
+Phạm vi5
+Sản phẩm5
+Ràng buộc về nghiệp vụ và công nghệ6
+Giả định và phụ thuộc6
+Kết quả cần đạt7
+CHƯƠNG 2. CƠ SỞ LÝ THUYẾT9
+Cơ sở lý thuyết9
+Tổng quan về trí tuệ nhân tạo (AI)9
+Mô hình YOLO trong phát hiện đối tượng11
+Công nghệ nhận dạng ký tự quang học (OCR)15
+Lý thuyết về cơ sở dữ liệu17
+Công nghệ sử dụng18
+Mô hình tiếp cận20
+Phương pháp phát triển hệ thống21
+Quy trình thực hiện21
+CHƯƠNG 3. PHÂN TÍCH – THIẾT KẾ22
+Khảo sát và phân tích yêu cầu22
+Khảo sát bài toán thực tế22
+MỤC LỤC CÁC HÌNH VẼ
+Hình 21: Các nhánh của trí tuệ nhân tạo7
+Hình 22: Minh họa bài toán nhận diện khung xương8
+Hình 23: Sơ lược về mô hình BlazePose9
+Hình 24: Kiến trúc BlazePose9
+Hình 25: Minh họa cấu trúc hourglass10
+Hình 26: Minh họa nhiều hourglass được xếp chồng lên nhau để dự đoán heatmap các khớp trên cơ thể10
+Hình 27: Minh họa hoạt động dự đoán các khớp10
+Hình 28: Mô tả cấu trúc của hệ chuyên gia.11
+Hình 29: Minh họa một ứng dụng sử dụng công nghệ AR12
+Hình 210: Cơ chế hoạt động của web14
+Hình 211: Mô hình MVC14
+Hình 212: Mô tả mô hình Agile17
+Hình 213: Các pha của tiến trình RUP18
+Hình 31: Sơ đồ ngữ cảnh19
+Hình 32: Sơ đồ use case chính20
+Hình 33: Mô hình hệ thống21
+Hình 34: Mô hình chi tiết hệ chuyên gia lập lịch22
+Hình 35: Mô hình chi tiết hệ giám sát tập luyện22
+Hình 36: Sơ đồ lớp thực thể hệ xử lý các chức năng thông thường23
+Hình 37: Công thức cho hàm arctan224
+Hình 38: Minh họa hàm ReLU25
+Hình 39: Minh họa hàm softmax25
+Hình 310: Sơ đồ phân rã use case quản lý tài khoản (người tập)27
+Hình 311: Sơ đồ phân rã use case quản lý tài khoản (người dùng)29
+Hình 312: Sơ đồ phân rã use case lên lịch tập luyện theo hướng cá nhân hóa (người tập)30
+Hình 313: Sơ đồ phân rã use case thống kê – phân tích kết quả tập luyện (người dùng)33
+Hình 314: Sơ đồ phân rã use case phân tích kết quả tập luyện (người tập)33
+Hình 315: Sơ đồ phân rã use case quản lý bài tập (admin)34
+Hình 316: Sơ đồ phân rã use case xem động tác mẫu bằng công nghệ 3D hoặc AR (người tập)39
+Hình 317: Sơ đồ phân rã use case giám sát tập luyện (người tập)40
+Hình 318: Sơ đồ tuần tự use case đăng nhập (người dùng)42
+Hình 319: Sơ đồ tuần tự use case đăng ký (người tập)42
+Hình 320: Sơ đồ tuần tự use case tạo lịch tập hàng tuần (người tập)43
+Hình 321: Sơ đồ tuần tự use case thống kê kết quả tập luyện (người dùng)43
+Hình 322: Sơ đồ tuần tự use case phân tích kết quả tập luyện (người tập)44
+Hình 323: Sơ đồ tuần tự use case thêm bài tập (admin)44
+Hình 324: Sơ đồ tuần tự use case xem động tác mẫu (người tập)45
+Hình 325: Sơ đồ hoạt động use case đăng nhập (người dùng)46
+Hình 326: Sơ đồ hoạt động use case huấn luyện mô hình (admin)47
+Hình 327: Sơ đồ hoạt động use case ra lệnh giám sát tập luyện (người tập)48
+Hình 328: Giao diện đăng nhập, đăng ký, quên mật khẩu, cập nhật mật khẩu49
+Hình 329: Nguyên mẫu giao diện use case cập nhật tài khoản admin49
+Hình 330: Nguyên mẫu giao diện cập nhật bài tập.50
+Hình 331: Nguyên mẫu giao diện trang chủ51
+Hình 332: Nguyên mẫu giao diện use case ra lệnh giám sát tập luyện52
+Hình 333: Nguyên mẫu giao diện use case quản lý tài khoản53
+Hình 334: Nguyên mẫu giao diện use case xem động tác mẫu bằng công nghệ 3D hoặc AR54
+Hình 335: Mô hình phân loại động tác55
+Hình 336: Mô hình xử lý57
+Hình 337: Thiết kế cơ sở dữ liệu mức luận lý60
+Hình 41: Minh họa use case thêm bài tập66
+Hình 42: Minh họa use case xóa bài tập: yêu cầu xác nhận.67
+Hình 43: Minh họa use case xóa bài tập: không còn xuất hiện sau khi xóa.67
+Hình 44: Minh họa use case thống kê và use case phân tích.67
+Hình 45: Xử lý trường hợp ngoại lệ cho use case ra lệnh giám sát tập luyện68
+Hình 46: Xử lý trường hợp ngoại lệ cho use case đăng ký68
+Hình 47: Xử lý trường hợp ngoại lệ cho use case xóa tài khoản69
+Hình 48: Xử lý trường hợp ngoại lệ cho use case ra lệnh giám sát tập luyện69
+DANH MỤC BẢNG BIỂU
+Bảng 11: Bảng giả định4
+Bảng 12: Bảng phụ thuộc4
+Bảng 13: Bảng kết quả cần đạt5
+Bảng 31: Bảng danh sách use case19
+Bảng 32: Bảng đặc tả use case đăng nhập (người dùng)26
+Bảng 33: Bảng đặc tả use case đăng ký (người tập)27
+Bảng 34: Bảng đặc tả use case cập nhật thông tin cá nhân (người dùng)28
+Bảng 35: Bảng đặc tả use case xóa tài khoản (người tập)29
+Bảng 36: Bảng đặc tả use case cài đặt tài khoản (người dùng)29
+Bảng 37: Bảng đặc tả use case tạo lịch tập hàng tuần (người tập)31
+Bảng 38: Bảng đặc tả use case điều chỉnh lịch tập (người tập)31
+Bảng 39: Bảng đặc tả use case xóa lịch tập (người tập)32
+Bảng 310: Bảng đặc tả use case thống kê kết quả tập luyện (người dùng)33
+Bảng 311: Bảng đặc tả use case phân tích kết quả tập luyện (người tập)33
+Bảng 312: Bảng đặc tả use case thêm bài tập (admin)34
+Bảng 313: Bảng đặc tả use case xóa bài tập (admin)35
+Bảng 314: Bảng đặc tả use case cập nhật mô tả bài tập (admin)36
+Bảng 315: Bảng đặc tả use case cập nhật thông tin cấp độ (admin)36
+Bảng 316: Bảng đặc tả use case cập nhật tiêu chí (admin)37
+Bảng 317: Bảng đặc tả use case huấn luyện mô hình (admin)38
+Bảng 318: Bảng đặc tả use case xem động tác mẫu (người tập)39
+Bảng 319: Bảng đặc tả use case ra lệnh giám sát tập luyện (người tập)40
+Bảng 320: Nhóm luật 1: Ảnh hưởng của BMI và mục tiêu đến cường độ tập luyện57
+Bảng 321: Nhóm luật 2: Ảnh hưởng của mục tiêu và số ngày đến phân bổ lịch58
+Bảng 41: Danh sách mô hình phân loại động tác được chọn61
+Bảng 42: Kịch bản thử nghiệm với hệ chuyên gia tạo lịch tập61
+Bảng 43: Kịch bản thử nghiệm với hệ chuyên gia phản hồi lỗi.62
+Bảng 44: Các kịch bản thử nghiệm use case đăng ký62
+Bảng 45: Các kịch bản thử nghiệm use case xóa tài khoản63
+Bảng 46: Các kịch bản thử nghiệm use case xóa lịch tập63
+Bảng 47: Các kịch bản thử nghiệm use case tạo bài tập64
+Bảng 48: Các kịch bản thử nghiệm use case xóa bài tập64
+Bảng 49: Các kịch bản thử nghiệm use case xem động tác mẫu64
+Bảng 410: Các kịch bản thử nghiệm use case thống kê kết quả tập luyện65
+Bảng 411: Các kịch bản thử nghiệm use case phân tích kết quả tập luyện65
+Bảng 412: Kết quả thử nghiệm các kịch bản trên các mô hình phân loại động tác65
+Bảng 413: Kết quả thử nghiệm các kịch bản trên các use case thông thường66
+Bảng 51: Bảng kết quả đối chiếu với mục tiêu70
+DANH MỤC CÁC KÝ HIỆU VÀ TỪ VIẾT TẮT
+STT
+Ký hiệu chữ viết tắt
+Giải thích
+1
+AI
+Artificial Intelligence, trí tuệ nhân tạo
+2
+AR
+Augmented Reality, thực tế tăng cường
+3
+BMI
+Body Mass Index, chỉ số khối cơ thể
+4
+Backend
+Phần xử lý của một ứng dụng
+5
+Controller
+Phần điều khiển Model và View tương tác với nhau trong mô hình MVC
+6
+CNN
+Convolutional neural network, mạng nơ-ron tích chập
+7
+Database
+Cơ sở dữ liệu, phần lưu trữ dữ liệu
+8
+ERD
+Entity-relationship diagram, biểu đồ thực thể - quan hệ
+9
+Frame
+Từng hình ảnh của một đoạn video
+10
+Frontend
+Phần giao diện của một ứng dụng
+11
+GUI
+Graphical user interface, giao diện đồ họa người dùng
+12
+Heatmap
+Biểu đồ nhiệt, trong bối cảnh đề tài, heatmap chỉ vị trí các khớp trên cơ thể
+13
+Keypoint
+Các điểm chính, hay các khớp của một người được trích xuất từ một hình ảnh
+14
+Model
+Mô hình lập trình hoặc mô hình máy học
+15
+MVC
+Model-View-Controller, một mô hình lập trình
+16
+Model (trong MVC)
+Phần tương tác với cơ sở dữ liệu trong mô hình MVC
+17
+Marker
+Điểm đánh dấu, trong bối cảnh đồ án, đây là thứ để hiển thị các mô hình lên không gian thật bằng công nghệ AR
+18
+Parametered query
+Truy vấn tham số hóa, một kỹ thuật để khiến dữ liệu nhập vào không được tính là một phần của lệnh truy vấn mà chỉ được xem là dữ liệu đơn thuần
+19
+Responsive
+Đề cập đến việc giao diện của một ứng dụng được thiết kế cho nhiều thiết bị
+20
+Rep
+Repetition, một lần lặp lại khi thực hiện một động tác thể dục
+21
+UML
+Unified Modeling Language, ngôn ngữ mô hình hợp nhất
+22
+View
+Phần giao diện trong mô hình MVC
+ 
+ 
+MỞ ĐẦU
+Tên đề tài: Hệ thống phát hiện người điều khiển xe máy không đội mũ bảo hiểm và nhận diện biển số bằng computer vision.
+Sinh viên thực hiện: PHẠM HOÀNG PHƯƠNG - 22050042.
+Trong những năm gần đây, xe máy vẫn là phương tiện giao thông phổ biến tại Việt Nam. Tuy nhiên, tình trạng người điều khiển xe máy không đội mũ bảo hiểm vẫn còn xảy ra, tiềm ẩn nhiều nguy cơ mất an toàn giao thông. Việc giám sát và phát hiện vi phạm bằng phương pháp thủ công còn hạn chế do phụ thuộc vào nhân lực và thời gian.
+Trước thực tế đó, đề tài ứng dụng Trí tuệ nhân tạo (AI) và Thị giác máy tính (Computer Vision), sử dụng mô hình YOLO để phát hiện người điều khiển xe máy không đội mũ bảo hiểm, kết hợp công nghệ OCR để nhận diện biển số phương tiện. Hệ thống đồng thời trích xuất hình ảnh bằng chứng và lưu trữ thông tin vi phạm, hướng đến hỗ trợ tự động hóa quá trình giám sát, nâng cao hiệu quả quản lý và tra cứu các trường hợp được ghi nhận.
+Quyển báo cáo gồm 5 chương:
+Chương 1. Giới thiệu tổng quan: Trình bày lý do lựa chọn đề tài, mục tiêu nghiên cứu, phạm vi thực hiện, các nghiên cứu và hệ thống có liên quan, phát biểu bài toán và những kết quả cần đạt.
+Chương 2. Cơ sở lý thuyết: Nói về các lý thuyết mà sản phẩm của đề tài sử dụng.
+Chương 3. Phân tích – thiết kế: Lập bảng danh sách use case; viết đặc tả các use case nhằm mô tả cách mà use case hoạt động; phân tích các use case thành các bảng vẽ/biểu đồ UML; trình bày cơ sở toán học và cách chúng được ứng dụng vào đề tài; thiết kế giao diện cho hệ thống; thiết kế cơ sở dữ liệu và mô hình AI; thiết kế hệ thống chi tiết.
+Chương 4. Kết quả và thực nghiệm: Trình bày kết quả thử nghiệm của các use case thông thường và thống kê số lượng use case hoạt động đúng; trình bày và so sánh độ chính xác giữa các mô hình AI với nhau; xử lý các trường hợp ngoại lệ dựa.
+Chương 5. Kết luận – hướng phát triển: Đối chiếu kết quả so với mục tiêu của đề tài; chỉ ra các hạn chế và hướng phát triển cho đồ án.
+GIỚI THIỆU TỔNG QUAN
+Lý do thực hiện đề tài
+Trong những năm gần đây, cùng với sự phát triển của khoa học và công nghệ, trí tuệ nhân tạo (Artificial Intelligence – AI) ngày càng được ứng dụng rộng rãi trong nhiều lĩnh vực của đời sống. Việc ứng dụng công nghệ vào giám sát giao thông góp phần nâng cao hiệu quả quản lý, hỗ trợ phát hiện các hành vi vi phạm và cải thiện ý thức chấp hành pháp luật của người tham gia giao thông.
+Tại Việt Nam, xe máy là một trong những phương tiện giao thông phổ biến nhất. Tuy nhiên, tình trạng người điều khiển xe máy không đội mũ bảo hiểm vẫn còn xảy ra, tiềm ẩn nguy cơ gây chấn thương nghiêm trọng khi xảy ra tai nạn giao thông. Việc phát hiện các trường hợp vi phạm bằng phương pháp quan sát thủ công đòi hỏi nhiều thời gian và nhân lực, đồng thời có thể gặp khó khăn khi lưu lượng phương tiện lớn hoặc khi cần xem lại dữ liệu từ camera giám sát.
+Bên cạnh đó, việc xác định phương tiện liên quan đến một trường hợp vi phạm cũng là một vấn đề cần được quan tâm. Công nghệ nhận diện biển số xe có thể hỗ trợ trích xuất thông tin biển số từ hình ảnh hoặc video, giúp quá trình tra cứu và đối chiếu thông tin phương tiện thuận tiện hơn. Khi kết hợp công nghệ phát hiện đối tượng với công nghệ nhận diện ký tự quang học (OCR), hệ thống có thể hỗ trợ tự động hóa một số công đoạn trong quá trình giám sát và phân tích dữ liệu giao thông.
+Computer Vision (thị giác máy tính) là lĩnh vực thuộc trí tuệ nhân tạo, cho phép máy tính phân tích và trích xuất thông tin từ hình ảnh, video. Thông qua các mô hình phát hiện đối tượng như YOLO và các kỹ thuật xử lý ảnh, hệ thống có thể xác định người điều khiển xe máy không đội mũ bảo hiểm, hỗ trợ nhận diện biển số xe, đồng thời trích xuất hình ảnh bằng chứng và ghi nhận thời gian phát hiện. Những thông tin này giúp người quản lý thuận tiện hơn trong việc xem xét và kiểm tra các trường hợp được hệ thống phát hiện.
+Xuất phát từ những vấn đề trên, đề tài “Hệ thống phát hiện người điều khiển xe máy không đội mũ bảo hiểm và nhận diện biển số bằng Computer Vision” được thực hiện nhằm nghiên cứu và xây dựng một hệ thống ứng dụng thị giác máy tính trong phân tích video giao thông. Hệ thống hướng đến việc hỗ trợ phát hiện hành vi không đội mũ bảo hiểm, nhận diện biển số xe và hiển thị kết quả kèm hình ảnh bằng chứng, thời gian phát hiện để người quản lý có thể kiểm tra và đánh giá.
+1.2 Các hệ thống tương tự
+1.2.1. Các nghiên cứu liên quan đến phát hiện người điều khiển xe máy không đội mũ bảo hiểm
+Thứ nhất, nghiên cứu “Real-time license plate detection for non-helmeted motorcyclist using YOLO” (2021).
+Nghiên cứu được công bố trên tạp chí ICT Express năm 2021, tập trung vào việc phát hiện biển số xe của người điều khiển xe máy không đội mũ bảo hiểm theo thời gian thực. Phương pháp đề xuất sử dụng mô hình YOLO để phát hiện biển số trong luồng video, kết hợp phương pháp theo dõi đối tượng dựa trên tâm (centroid tracking) và đường tham chiếu ngang nhằm hạn chế các trường hợp phát hiện sai. Theo kết quả được công bố, tỷ lệ phát hiện biển số đạt 98,52%. Nghiên cứu cho thấy khả năng kết hợp giữa phát hiện vi phạm và xác định biển số phương tiện trong hệ thống giám sát giao thông tự động.
+Thứ hai, nghiên cứu “Real-Time Helmet Violation Detection Using YOLOv5 and Ensemble Learning” (2023).
++ Nghiên cứu này đề xuất hệ thống phát hiện vi phạm đội mũ bảo hiểm theo thời gian thực bằng mô hình YOLOv5 và phương pháp học kết hợp (Ensemble Learning). Dữ liệu được xây dựng từ các video có người điều khiển và người ngồi trên xe máy, nhằm xác định tình trạng đội hoặc không đội mũ bảo hiểm. Nghiên cứu báo cáo kết quả mAP đạt 0,5267 trên tập dữ liệu kiểm thử và cho thấy tiềm năng ứng dụng các mô hình phát hiện đối tượng trong giám sát giao thông. Tuy nhiên, kết quả cũng cho thấy việc nâng cao độ chính xác và khả năng phát hiện trong các điều kiện thực tế vẫn là vấn đề cần tiếp tục nghiên cứu.
+Thứ ba, nghiên cứu “Computer-vision based automatic rider helmet violation detection and vehicle identification in Indian smart city scenarios using NVIDIA TAO toolkit and YOLOv8” (2025).
++ Nghiên cứu được công bố trên tạp chí Frontiers in Artificial Intelligence, đề xuất phương pháp gồm hai giai đoạn để phát hiện người đi xe hai bánh, xác định tình trạng đội mũ bảo hiểm và nhận diện biển số. Giai đoạn đầu sử dụng mô hình DetectNet_v2 thuộc NVIDIA TAO để phát hiện đối tượng; giai đoạn tiếp theo sử dụng YOLOv8 để xác định mũ bảo hiểm và hỗ trợ phát hiện biển số, kết hợp công nghệ OCR để trích xuất ký tự. Kết quả thực nghiệm được công bố đạt độ chính xác phát hiện mũ bảo hiểm 98,56% và độ chính xác phát hiện biển số 97,6% trong điều kiện thử nghiệm của nghiên cứu. Công trình này có liên quan trực tiếp đến đề tài vì kết hợp phát hiện vi phạm đội mũ bảo hiểm với nhận diện biển số xe. 
+Thứ tư, dự án mã nguồn mở “Helmet-Violations” của P-Darabi.
++ Bên cạnh các công trình nghiên cứu học thuật, dự án mã nguồn mở Helmet-Violations trên GitHub xây dựng ứng dụng phát hiện người đi xe máy không đội mũ bảo hiểm từ video, đồng thời trích xuất thông tin biển số bằng PaddleOCR. Dự án sử dụng YOLO để phát hiện vi phạm, OpenCV để xử lý video và PaddleOCR để nhận diện ký tự trên biển số. Kết quả đầu ra bao gồm video có đánh dấu các đối tượng được phát hiện và tệp văn bản chứa thông tin biển số. Đây là nguồn tham khảo thực tiễn hữu ích về cách tổ chức quy trình xử lý video, tích hợp mô hình phát hiện đối tượng với OCR và xuất kết quả phân tích.
+Từ các nghiên cứu trên có thể nhận thấy, việc ứng dụng YOLO trong phát hiện người điều khiển xe máy không đội mũ bảo hiểm và kết hợp OCR để nhận diện biển số là hướng tiếp cận có tính khả thi. Tuy nhiên, hiệu quả của hệ thống còn phụ thuộc vào chất lượng video, góc quan sát, điều kiện ánh sáng, kích thước biển số và mức độ che khuất của đối tượng.
+1.2.2. Các nghiên cứu liên quan đến nhận diện biển số xe bằng Computer Vision
+Thứ nhất, nghiên cứu “Automated license plate recognition: a survey on methods and techniques” (2021).
++ Nghiên cứu của Shashirangana và cộng sự được công bố trên tạp chí IEEE Access, tập trung khảo sát các phương pháp và kỹ thuật nhận diện biển số xe tự động. Công trình phân tích các giai đoạn chính của hệ thống ALPR, bao gồm phát hiện biển số, xử lý hình ảnh và nhận dạng ký tự. Nghiên cứu cũng đề cập đến những khó khăn trong điều kiện thực tế như ánh sáng yếu, thời tiết không thuận lợi, góc chụp khác nhau và sự che khuất của biển số. Đây là tài liệu tổng quan hữu ích để tìm hiểu cơ sở lý thuyết, các phương pháp tiếp cận và những thách thức trong việc xây dựng hệ thống nhận diện biển số xe bằng Computer Vision.
+Thứ hai, nghiên cứu “Ứng dụng máy học trong xác định vị trí biển số xe” (2022).
++ Nghiên cứu của Trần Xuân Thắng và Phan Thị Đài Trang tập trung vào bài toán xác định vị trí biển số xe trên hình ảnh bằng phương pháp học máy. Công trình sử dụng mô hình YOLOv4, thuộc nhóm mô hình phát hiện đối tượng dựa trên mạng nơ-ron tích chập, để xác định vùng chứa biển số. Nghiên cứu cho thấy tiềm năng ứng dụng các mô hình học sâu vào việc tự động phát hiện biển số, tạo cơ sở cho bước cắt vùng ảnh biển số và nhận diện ký tự tiếp theo. Công trình này có liên quan đến đề tài ở khâu phát hiện và trích xuất vùng biển số từ các khung hình video giao thông.
+Thứ ba, nghiên cứu “Nghiên cứu các phiên bản YOLOv8 và YOLO-NAS trong phát hiện biển số xe” (2024).
++ Nghiên cứu của Đặng Thị Dung và cộng sự được công bố trên Tạp chí Khoa học và Công nghệ – Đại học Thái Nguyên. Công trình tiến hành so sánh các phiên bản YOLOv8 và YOLO-NAS trong bài toán phát hiện biển số xe tại Việt Nam, dựa trên các tiêu chí đánh giá như Accuracy, Precision, Recall và F1-score. Theo kết quả được công bố, YOLO-NAS-S đạt Accuracy 83,92%, Precision 0,9125, Recall 0,9125 và F1-score 0,9125 trong điều kiện thực nghiệm của nghiên cứu. Trong khi đó, YOLOv8n có số lượng tham số ít hơn và được xem xét trong trường hợp cần cân bằng giữa tốc độ xử lý và độ chính xác. Nghiên cứu cung cấp cơ sở tham khảo cho việc lựa chọn mô hình phát hiện biển số phù hợp với điều kiện triển khai hệ thống [3].
+1.2.3. Điểm mới của đề tài
+Thứ nhất, đề tài kết hợp chức năng phát hiện người điều khiển xe máy không đội mũ bảo hiểm với chức năng nhận diện biển số xe. Thay vì chỉ xác định tình trạng đội mũ bảo hiểm hoặc chỉ phát hiện biển số, hệ thống hướng đến việc thực hiện đồng thời hai nhiệm vụ trên video đầu vào, giúp cung cấp thông tin liên quan đến trường hợp nghi ngờ vi phạm.
+Thứ hai, đề tài ứng dụng mô hình phát hiện đối tượng YOLO để phân tích hình ảnh và video, kết hợp công nghệ nhận dạng ký tự quang học (OCR) để trích xuất nội dung biển số xe. Việc tích hợp các công nghệ này giúp tự động hóa một số công đoạn xử lý dữ liệu, giảm sự phụ thuộc vào việc quan sát và ghi nhận thông tin hoàn toàn thủ công.
+Thứ ba, hệ thống hướng đến việc cung cấp hình ảnh bằng chứng kèm thời gian phát hiện cho từng trường hợp được nhận diện. Những thông tin này giúp người quản lý dễ dàng xem lại khung hình liên quan, kiểm tra kết quả nhận diện và đánh giá tính phù hợp của thông tin do hệ thống cung cấp.
+Thứ tư, đề tài tập trung xây dựng một hệ thống có phạm vi triển khai phù hợp với điều kiện thực hiện đồ án tốt nghiệp. Người dùng có thể tải video lên hệ thống, thực hiện phân tích và xem kết quả phát hiện trên giao diện. Phạm vi này cho phép tập trung đánh giá khả năng hoạt động của các mô hình Computer Vision và tính khả thi của quy trình xử lý video mà không yêu cầu triển khai trên hệ thống camera giao thông quy mô lớn.
+1.3. Phát biểu bài toán
+1.3.1. Mục tiêu
+Đề tài hướng đến việc xây dựng một hệ thống ứng dụng Trí tuệ nhân tạo (AI) và Thị giác máy tính (Computer Vision) nhằm tự động phát hiện người điều khiển xe máy không đội mũ bảo hiểm và nhận diện biển số phương tiện thông qua hình ảnh hoặc video từ camera. Hệ thống sử dụng mô hình YOLO để phát hiện các đối tượng như người, xe máy và mũ bảo hiểm, từ đó phân tích tình trạng đội mũ bảo hiểm của người điều khiển. Khi phát hiện trường hợp vi phạm, hệ thống tiếp tục thực hiện nhận diện biển số bằng công nghệ OCR, trích xuất hình ảnh bằng chứng và lưu trữ thông tin vào cơ sở dữ liệu để phục vụ việc quản lý, tra cứu và thống kê.
+1.3.2. Phạm vi
+Phạm vi nghiên cứu: Đề tài tập trung nghiên cứu bài toán phát hiện người điều khiển xe máy không đội mũ bảo hiểm và nhận diện biển số phương tiện trong hình ảnh hoặc video. Phạm vi xử lý giới hạn ở các đối tượng gồm người, xe máy, mũ bảo hiểm và biển số xe. Hệ thống tập trung phân tích mối quan hệ giữa người và phương tiện để xác định tình trạng đội mũ bảo hiểm, đồng thời thực hiện nhận diện biển số đối với các trường hợp được xác định là nghi ngờ vi phạm.
+Phạm vi công việc: Đề tài được triển khai thông qua các giai đoạn khảo sát, phân tích, thiết kế, xây dựng và kiểm thử hệ thống. Trong đó, quá trình nghiên cứu tập trung tìm hiểu các mô hình phát hiện đối tượng, phương pháp xử lý hình ảnh và công nghệ nhận diện ký tự. Dữ liệu được thu thập, phân loại, tiền xử lý và gán nhãn để phục vụ huấn luyện mô hình YOLO. Tiếp theo, hệ thống được phân tích yêu cầu, thiết kế kiến trúc, cơ sở dữ liệu và giao diện Dashboard. Quá trình lập trình tập trung xây dựng các chức năng tiếp nhận video, phát hiện vi phạm, nhận diện biển số, trích xuất bằng chứng và quản lý thông tin. Cuối cùng, hệ thống được kiểm thử trên các tập dữ liệu và video thực tế nhằm đánh giá độ chính xác cũng như khả năng hoạt động.
+1.3.3. Sản phẩm
+Sản phẩm của đề tài là một hệ thống phần mềm ứng dụng Computer Vision hỗ trợ phát hiện và quản lý các trường hợp người điều khiển xe máy không đội mũ bảo hiểm. Hệ thống được xây dựng với các chức năng chính nhằm tự động hóa quy trình phân tích hình ảnh, nhận diện biển số và lưu trữ thông tin.
+Trước tiên, hệ thống cho phép người dùng tải video lên để thực hiện phân tích hoặc tiếp nhận hình ảnh từ nguồn camera phù hợp. Dữ liệu đầu vào được xử lý thông qua mô hình YOLO nhằm phát hiện các đối tượng cần thiết như người, xe máy và mũ bảo hiểm. Dựa trên kết quả phát hiện, hệ thống phân tích mối quan hệ giữa người và xe máy để xác định trường hợp người điều khiển không đội mũ bảo hiểm.
+Đối với các trường hợp vi phạm, hệ thống thực hiện trích xuất hình ảnh bằng chứng và xác định thời điểm phát hiện trong video. Đồng thời, vùng chứa biển số phương tiện được phát hiện, cắt và xử lý trước khi đưa qua công nghệ OCR để nhận dạng các ký tự trên biển số. Kết quả nhận diện cùng hình ảnh bằng chứng và thời gian phát hiện được tổng hợp thành thông tin của từng trường hợp.
+Bên cạnh chức năng phát hiện và nhận diện, hệ thống còn tích hợp cơ sở dữ liệu để lưu trữ thông tin các trường hợp được ghi nhận. Giao diện Dashboard cho phép người quản trị theo dõi danh sách vi phạm, xem hình ảnh bằng chứng, tra cứu biển số, kiểm tra thời gian phát hiện và thống kê số lượng trường hợp được hệ thống ghi nhận.
+1.3.4. Ràng buộc về nghiệp vụ và công nghệ
+Ràng buộc về nghiệp vụ: Hệ thống chỉ tập trung phát hiện hành vi người điều khiển xe máy không đội mũ bảo hiểm, không mở rộng sang các hành vi vi phạm giao thông khác. Việc ghi nhận trường hợp vi phạm phải dựa trên kết quả phân tích hình ảnh của mô hình và cần có hình ảnh bằng chứng đi kèm để người quản trị kiểm tra, đánh giá. Chức năng nhận diện biển số được thực hiện đối với phương tiện liên quan đến trường hợp nghi ngờ vi phạm. Kết quả do hệ thống cung cấp chỉ mang tính chất hỗ trợ giám sát và nghiên cứu, không được xem là căn cứ pháp lý để xử phạt.
+Ràng buộc về công nghệ: Hệ thống sử dụng mô hình YOLO để phát hiện đối tượng và công nghệ OCR để nhận diện ký tự trên biển số xe. Dữ liệu đầu vào được cung cấp thông qua hình ảnh, video hoặc camera có khả năng kết nối với hệ thống. Quá trình xử lý yêu cầu thiết bị có cấu hình phù hợp để vận hành mô hình AI. Ngoài ra, hệ thống cần có cơ sở dữ liệu để lưu trữ thông tin và giao diện Dashboard để phục vụ việc quản lý, tra cứu kết quả.
+1.3.5. Giả định và phụ thuộc
+Dưới đây là bảng giả định:
+Bảng 11: Bảng giả định
+STT
+Giả định
+Ghi chú
+1
+Video đầu vào có chất lượng hình ảnh phù hợp
+Đảm bảo khả năng nhận diện
+2
+Thiết bị có khả năng xử lý mô hình AI
+Máy tính hoặc GPU
+3
+Camera có thể ghi nhận người, xe máy và biển số
+Góc quay phù hợp
+4
+Điều kiện ánh sáng tương đối đầy đủ
+Hạn chế hình ảnh thiếu sáng
+Dưới đây là bảng phụ thuộc:
+Bảng 12: Bảng phụ thuộc
+STT
+Phụ thuộc
+Ghi chú
+1
+Bộ dữ liệu huấn luyện
+Phục vụ huấn luyện YOLO
+2
+Mô hình YOLO và OCR
+Phục vụ phát hiện và nhận diện
+3
+Cơ sở dữ liệu
+Lưu trữ thông tin và bằng chứng
+4
+Thiết bị camera và môi trường xử lý
+Cung cấp dữ liệu đầu vào
+1.4. Kết quả cần đạt
+Dưới đây là danh sách kết quả cần đạt cùng tiêu chí đánh giá:
+Bảng 13: Bảng kết quả cần đạt
+Kết quả cần đạt
+Tiêu chí đánh giá
+Mô hình AI
+- Huấn luyện mô hình YOLO phát hiện người, xe máy và mũ bảo hiểm.
+- Đánh giá bằng Precision, Recall và mAP.
+Chức năng phát hiện vi phạm
+- Xác định người điều khiển xe máy không đội mũ bảo hiểm.
+- Kết quả phát hiện phù hợp với dữ liệu kiểm thử.
+Chức năng nhận diện biển số
+- Phát hiện vùng biển số xe.
+- Nhận dạng ký tự bằng OCR và trả về kết quả dạng văn bản.
+Chức năng lưu trữ
+- Lưu hình ảnh bằng chứng, biển số và thời gian phát hiện.
+- Dữ liệu được lưu trữ và truy xuất thành công.
+Giao diện hệ thống
+- Có giao diện tải video và hiển thị kết quả phân tích.
+- Có Dashboard quản lý và tra cứu thông tin vi phạm.
+Hiệu suất hệ thống
+- Kiểm tra thời gian xử lý video.
+- Đánh giá tính ổn định và khả năng hoạt động của hệ thống.
+Sản phẩm cuối cùng của đề tài là một hệ thống thử nghiệm ứng dụng Computer Vision có khả năng phát hiện người điều khiển xe máy không đội mũ bảo hiểm, nhận diện biển số phương tiện và lưu trữ hình ảnh bằng chứng. Thông qua giao diện Dashboard, người quản trị có thể theo dõi, tìm kiếm và quản lý các trường hợp được hệ thống ghi nhận. Đề tài góp phần nghiên cứu khả năng ứng dụng trí tuệ nhân tạo vào giám sát giao thông, đồng thời tạo nền tảng để phát triển các hệ thống hỗ trợ quản lý giao thông thông minh trong tương lai.
+CƠ SỞ LÝ THUYẾT
+2.1. Cơ sở lý thuyết
+2.1.1. Tổng quan về trí tuệ nhân tạo (AI)
+2.1.1.1. Khái niệm trí tuệ nhân tạo
+Trí tuệ nhân tạo (Artificial Intelligence – AI) là một lĩnh vực thuộc khoa học máy tính, tập trung vào việc nghiên cứu và phát triển các hệ thống máy tính có khả năng thực hiện những nhiệm vụ thường đòi hỏi trí thông minh của con người. Các nhiệm vụ này bao gồm học tập, phân tích dữ liệu, nhận dạng, xử lý thông tin, suy luận và đưa ra quyết định dựa trên những dữ liệu được cung cấp.
+AI được ứng dụng rộng rãi trong nhiều lĩnh vực khác nhau như y tế, giáo dục, giao thông, sản xuất và thương mại. Thông qua các thuật toán và phương pháp xử lý dữ liệu, hệ thống AI có thể hỗ trợ con người tự động hóa các công việc, nâng cao hiệu quả xử lý và giảm sự phụ thuộc vào các thao tác thủ công.
+Một số lĩnh vực ứng dụng tiêu biểu của trí tuệ nhân tạo bao gồm:
+Xử lý ngôn ngữ tự nhiên (Natural Language Processing – NLP): Giúp máy tính phân tích, hiểu và xử lý ngôn ngữ của con người.
+Thị giác máy tính (Computer Vision): Giúp máy tính phân tích và trích xuất thông tin từ hình ảnh hoặc video.
+Học máy (Machine Learning): Cho phép hệ thống học hỏi từ dữ liệu để nhận biết quy luật và đưa ra dự đoán.
+Hệ chuyên gia (Expert Systems): Sử dụng tập hợp tri thức và các quy tắc để hỗ trợ giải quyết những vấn đề thuộc một lĩnh vực cụ thể.
+Robot học (Robotics): Nghiên cứu và phát triển các hệ thống robot có khả năng thực hiện những nhiệm vụ tự động hoặc bán tự động.
+Trong đề tài "Hệ thống phát hiện người điều khiển xe máy không đội mũ bảo hiểm và nhận diện biển số bằng Computer Vision", trí tuệ nhân tạo đóng vai trò là nền tảng công nghệ để xây dựng hệ thống phân tích hình ảnh và video giao thông. Cụ thể, đề tài ứng dụng các kỹ thuật Thị giác máy tính và mô hình YOLO nhằm phát hiện người điều khiển xe máy, phương tiện, mũ bảo hiểm và biển số. Bên cạnh đó, công nghệ OCR được sử dụng để nhận dạng các ký tự xuất hiện trên biển số xe.
+2.1.1.2. Thị giác máy tính (Computer Vision)
+Thị giác máy tính (Computer Vision) là một lĩnh vực thuộc trí tuệ nhân tạo, tập trung vào việc nghiên cứu các phương pháp giúp máy tính có khả năng tiếp nhận, phân tích và trích xuất thông tin từ hình ảnh hoặc video. Mục tiêu của lĩnh vực này là giúp hệ thống máy tính nhận biết các đối tượng, xác định vị trí, phân loại và hiểu được những thông tin có trong dữ liệu hình ảnh.
+Thông qua các thuật toán xử lý ảnh và mô hình nhận diện, Computer Vision có thể thực hiện nhiều nhiệm vụ khác nhau, bao gồm:
+Phân loại hình ảnh (Image Classification): Xác định hình ảnh thuộc nhóm hoặc loại đối tượng nào.
+Phát hiện đối tượng (Object Detection): Xác định loại đối tượng và vị trí xuất hiện của chúng trong hình ảnh.
+Phân đoạn hình ảnh (Image Segmentation): Phân chia hình ảnh thành các vùng hoặc đối tượng riêng biệt ở mức độ điểm ảnh.
+Theo dõi đối tượng (Object Tracking): Theo dõi vị trí và sự di chuyển của đối tượng qua các khung hình video.
+Nhận dạng ký tự (Optical Character Recognition – OCR): Trích xuất và chuyển đổi các ký tự xuất hiện trong hình ảnh thành dữ liệu văn bản.
+Trong phạm vi đề tài, Computer Vision được sử dụng để phân tích hình ảnh và video giao thông nhằm phát hiện các đối tượng liên quan đến bài toán, bao gồm người điều khiển xe máy, xe máy, mũ bảo hiểm và biển số xe. Hệ thống sử dụng mô hình YOLO để phát hiện và xác định vị trí các đối tượng. Đối với những trường hợp được xác định không đội mũ bảo hiểm, hệ thống tiếp tục xử lý vùng biển số và sử dụng công nghệ OCR để nhận diện ký tự.
+2.1.1.3. Phát hiện đối tượng (Object Detection)
+Phát hiện đối tượng (Object Detection) là một kỹ thuật thuộc lĩnh vực Thị giác máy tính (Computer Vision), cho phép hệ thống xác định và định vị các đối tượng xuất hiện trong hình ảnh hoặc video. Khác với phân loại hình ảnh chỉ xác định hình ảnh thuộc nhóm nào, Object Detection có khả năng xác định đối tượng là gì và vị trí của đối tượng đó ở đâu trong khung hình.
+Kết quả phát hiện đối tượng thường bao gồm các thành phần chính sau:
+Class Label (Nhãn đối tượng): Xác định loại đối tượng được phát hiện, chẳng hạn như người, xe máy, mũ bảo hiểm hoặc biển số xe.
+Bounding Box (Khung giới hạn): Một hình chữ nhật bao quanh đối tượng, thể hiện vị trí và kích thước của đối tượng trong hình ảnh.
+Confidence Score (Độ tin cậy): Giá trị thể hiện mức độ tin cậy của mô hình đối với kết quả dự đoán. Giá trị này thường nằm trong khoảng từ 0 đến 1.
+Hiện nay, các phương pháp phát hiện đối tượng thường được chia thành hai nhóm chính:
+Two-stage Detector: Thực hiện phát hiện theo hai giai đoạn: đề xuất vùng có khả năng chứa đối tượng, sau đó phân loại và xác định vị trí đối tượng.
+One-stage Detector: Thực hiện dự đoán vị trí và phân loại đối tượng trực tiếp trên hình ảnh, giúp quá trình phát hiện diễn ra nhanh hơn. YOLO là một mô hình tiêu biểu thuộc nhóm này.
+Trong đề tài, kỹ thuật Object Detection được sử dụng để phát hiện các đối tượng xuất hiện trong video giao thông, bao gồm người điều khiển xe máy, xe máy và mũ bảo hiểm. Dựa trên kết quả nhận diện, hệ thống xác định trường hợp người điều khiển xe máy có hoặc không đội mũ bảo hiểm. Đồng thời, hệ thống thực hiện phát hiện vùng chứa biển số xe để chuyển sang bước nhận dạng ký tự bằng công nghệ OCR.
+Hình 2-1: Kết quả phát hiện đối tượng (Object Detection)
+2.2. Mô hình YOLO trong phát hiện đối tượng
+2.2.1. Khái niệm YOLO
+YOLO (You Only Look Once) là một mô hình phát hiện đối tượng thuộc nhóm One-stage Detector trong lĩnh vực Thị giác máy tính (Computer Vision). Mô hình có khả năng xác định vị trí và phân loại các đối tượng xuất hiện trong hình ảnh hoặc video thông qua một lần xử lý hình ảnh.
+Khác với các phương pháp phát hiện đối tượng thực hiện theo nhiều giai đoạn, YOLO thực hiện đồng thời việc dự đoán vị trí đối tượng và xác định nhãn phân loại. Nhờ đó, mô hình có tốc độ xử lý nhanh, phù hợp với các ứng dụng cần phân tích hình ảnh và video gần thời gian thực.
+YOLO được ứng dụng trong nhiều lĩnh vực như giám sát giao thông, nhận diện phương tiện, phát hiện người, giám sát an ninh và kiểm soát các hành vi vi phạm.
+Trong đề tài, YOLO được sử dụng để phát hiện các đối tượng liên quan đến giao thông, bao gồm người điều khiển xe máy, xe máy và mũ bảo hiểm. Ngoài ra, mô hình còn được sử dụng để xác định vị trí vùng biển số xe, làm cơ sở chuyển sang bước nhận dạng ký tự bằng công nghệ OCR.
+Hình 2-2: Minh họa mô hình YOLO phát hiện đối tượng
+2.2.2. Nguyên lý hoạt động
+Về cơ bản, YOLO hoạt động bằng cách tiếp nhận hình ảnh đầu vào, thực hiện quá trình xử lý và dự đoán các đối tượng xuất hiện trong hình ảnh. Quá trình này có thể được mô tả qua các bước chính sau:
+Bước 1: Tiếp nhận hình ảnh đầu vào: Hình ảnh được đưa vào mô hình YOLO. Đối với hệ thống xử lý video, từng khung hình (Frame) sẽ lần lượt được trích xuất để phân tích.
+Bước 2: Trích xuất đặc trưng: Mô hình tiến hành xử lý hình ảnh để trích xuất những đặc trưng quan trọng, phục vụ cho việc nhận diện các đối tượng.
+Bước 3: Dự đoán đối tượng: Dựa trên các đặc trưng đã trích xuất, mô hình dự đoán vị trí đối tượng, nhãn phân loại và độ tin cậy của từng kết quả.
+Bước 4: Lọc kết quả phát hiện: Các kết quả dự đoán được xử lý bằng phương pháp lọc như Non-Maximum Suppression (NMS) nhằm loại bỏ những khung giới hạn trùng lặp không cần thiết.
+Bước 5: Xuất kết quả: Hệ thống hiển thị các đối tượng được phát hiện thông qua nhãn phân loại, khung giới hạn và độ tin cậy tương ứng.
+Hình 2.2: Sơ đồ nguyên lý hoạt động của YOLO 8
+Hình 2.3: Sơ đồ nguyên lý hoạt động của YOLO 11
+2.2.3. Bounding Box và Confidence Score
+     Bounding Box (Khung giới hạn)
+Bounding Box là khung hình chữ nhật được vẽ bao quanh đối tượng được phát hiện trong hình ảnh. Khung này giúp xác định vị trí và kích thước của đối tượng, thường được biểu diễn thông qua tọa độ tâm, chiều rộng và chiều cao của khung giới hạn.
+Thông qua Bounding Box, hệ thống có thể xác định chính xác hơn vị trí của từng đối tượng trong khung hình, chẳng hạn như người điều khiển xe máy, mũ bảo hiểm hoặc biển số xe.
+Hình 2.4: Minh họa Bounding Box
+Confidence Score (Độ tin cậy)
+Confidence Score là giá trị thể hiện mức độ tin cậy của mô hình đối với kết quả dự đoán. Giá trị này thường nằm trong khoảng từ 0 đến 1 hoặc được biểu diễn dưới dạng phần trăm.
+Giá trị Confidence Score càng cao thì mô hình càng tự tin vào kết quả dự đoán. Trong quá trình xử lý, hệ thống có thể thiết lập ngưỡng Confidence Threshold để loại bỏ những kết quả có độ tin cậy thấp, qua đó hạn chế các trường hợp nhận diện không phù hợp.
+Hình 2.5: Minh họa Confidence Score
+2.3. Công nghệ nhận dạng ký tự quang học (OCR)
+2.3.1. Khái niệm OCR
+OCR (Optical Character Recognition) là công nghệ nhận dạng ký tự quang học, cho phép máy tính nhận diện và chuyển đổi các ký tự xuất hiện trong hình ảnh thành dữ liệu văn bản có thể đọc, xử lý và lưu trữ. Công nghệ này được ứng dụng rộng rãi trong việc số hóa tài liệu, nhận dạng văn bản trên hình ảnh, đọc thông tin giấy tờ và nhận diện biển số phương tiện giao thông.
+Trong lĩnh vực thị giác máy tính (Computer Vision), OCR đóng vai trò quan trọng trong việc trích xuất thông tin dạng văn bản từ hình ảnh. Thông qua các thuật toán xử lý ảnh và mô hình nhận dạng ký tự, hệ thống có thể xác định các ký tự, chữ cái và chữ số xuất hiện trong một vùng ảnh nhất định, sau đó chuyển đổi chúng thành chuỗi văn bản tương ứng.
+Đối với đề tài này, OCR được sử dụng để nhận dạng các ký tự trên biển số xe máy. Sau khi mô hình phát hiện đối tượng xác định được vị trí biển số trong hình ảnh, vùng chứa biển số sẽ được cắt ra và đưa vào quá trình nhận dạng ký tự. Kết quả thu được là chuỗi ký tự biển số, phục vụ cho việc hiển thị, lưu trữ và tra cứu các trường hợp nghi ngờ vi phạm.
+2.3.2. Nguyên lý hoạt động OCR
+Tiếp nhận hình ảnh đầu vào: Hệ thống tiếp nhận dữ liệu hình ảnh từ video giao thông hoặc các khung hình được trích xuất trong quá trình phân tích video. Hình ảnh đầu vào chứa thông tin về phương tiện và biển số, làm cơ sở để thực hiện quá trình phát hiện và nhận dạng.
+Phát hiện và trích xuất vùng biển số: Sau khi tiếp nhận hình ảnh, mô hình YOLO thực hiện phát hiện và xác định vị trí biển số phương tiện thông qua tọa độ Bounding Box. Dựa trên tọa độ được xác định, hệ thống tiến hành cắt vùng ảnh chứa biển số nhằm loại bỏ những khu vực không cần thiết và tập trung vào vùng thông tin cần nhận dạng.
+Tiền xử lý hình ảnh: Vùng ảnh biển số sau khi trích xuất được đưa qua bước tiền xử lý nhằm cải thiện chất lượng hình ảnh trước khi nhận dạng. Một số kỹ thuật có thể được áp dụng như thay đổi kích thước, điều chỉnh độ tương phản và giảm nhiễu. Quá trình này giúp các ký tự trên biển số trở nên rõ ràng hơn, hỗ trợ nâng cao hiệu quả nhận dạng.
+Nhận dạng ký tự: Hình ảnh biển số sau khi tiền xử lý được đưa vào mô hình OCR để phân tích và nhận dạng các ký tự xuất hiện trên biển số. Mô hình thực hiện việc xác định chữ cái và chữ số, sau đó sắp xếp chúng theo thứ tự phù hợp để tạo thành chuỗi văn bản hoàn chỉnh. Kết quả thu được là thông tin biển số được chuyển đổi từ hình ảnh sang dữ liệu có thể xử lý trên máy tính.
+Xử lý và xuất kết quả: Sau khi hoàn thành quá trình nhận dạng, hệ thống tiến hành xử lý và chuẩn hóa chuỗi ký tự thu được nhằm đảm bảo tính thống nhất của dữ liệu. Kết quả biển số được hiển thị trên giao diện và lưu trữ cùng các thông tin liên quan như thời điểm phát hiện, hình ảnh bằng chứng và kết quả phân tích. Những dữ liệu này phục vụ việc tra cứu, quản lý và theo dõi các trường hợp nghi ngờ vi phạm trong hệ thống.
+Hình 2.6: Quy trình hoạt động của OCR trong nhận diện biển số xe máy.
+Ứng dụng OCR trong nhận diện biển số
+Công nghệ OCR được ứng dụng trong các hệ thống giao thông thông minh nhằm tự động nhận dạng và trích xuất thông tin biển số phương tiện từ hình ảnh hoặc video. Khi kết hợp với mô hình phát hiện đối tượng YOLO, hệ thống có thể xác định vị trí biển số, nhận dạng các ký tự và chuyển đổi nội dung thành dữ liệu văn bản.
+Trong đề tài này, OCR được sử dụng để nhận dạng chữ cái và chữ số trên biển số xe máy sau khi vùng biển số được YOLO phát hiện và trích xuất. Kết quả nhận dạng được kết hợp với thời gian phát hiện và hình ảnh bằng chứng, sau đó hiển thị và lưu trữ trong cơ sở dữ liệu MongoDB. Qua đó, hệ thống hỗ trợ tra cứu, quản lý và theo dõi các trường hợp nghi ngờ vi phạm giao thông.
+2.4. Lý thuyết về cơ sở dữ liệu
+2.4.1. Khái niệm cơ sở dữ liệu
+Cơ sở dữ liệu (Database) là tập hợp các dữ liệu được tổ chức và lưu trữ có hệ thống nhằm phục vụ việc quản lý, truy xuất, cập nhật và xử lý thông tin. Cơ sở dữ liệu giúp dữ liệu được quản lý tập trung, hạn chế trùng lặp và đảm bảo tính nhất quán trong quá trình sử dụng.
+Trong các hệ thống phần mềm, cơ sở dữ liệu đóng vai trò quan trọng trong việc lưu trữ thông tin và hỗ trợ các chức năng quản lý. Tùy theo đặc điểm và yêu cầu của hệ thống, cơ sở dữ liệu có thể được tổ chức theo nhiều mô hình khác nhau, phổ biến là cơ sở dữ liệu quan hệ (SQL) và cơ sở dữ liệu phi quan hệ (NoSQL).
+2.4.2. Cơ sở dữ liệu NoSQL
+NoSQL (Not Only SQL) là mô hình cơ sở dữ liệu phi quan hệ được thiết kế để lưu trữ và xử lý dữ liệu với cấu trúc linh hoạt. Khác với cơ sở dữ liệu quan hệ sử dụng các bảng và mối quan hệ giữa các bảng, NoSQL có thể tổ chức dữ liệu dưới nhiều dạng như tài liệu (Document), khóa – giá trị (Key-Value), dạng cột (Column-Family) và đồ thị (Graph).
+Một trong những ưu điểm của NoSQL là khả năng mở rộng linh hoạt, hỗ trợ lưu trữ dữ liệu có cấu trúc và bán cấu trúc, đồng thời dễ dàng thay đổi các trường thông tin khi yêu cầu hệ thống phát triển. Mô hình này phù hợp với các ứng dụng cần xử lý nhiều loại dữ liệu khác nhau và có cấu trúc thay đổi thường xuyên.
+2.4.3. Hệ quản trị cơ sở dữ liệu MongoDB
+MongoDB là hệ quản trị cơ sở dữ liệu NoSQL mã nguồn mở, sử dụng mô hình lưu trữ dữ liệu dạng tài liệu (Document) với định dạng BSON (Binary JSON). Thay vì tổ chức dữ liệu thành các bảng như cơ sở dữ liệu quan hệ, MongoDB lưu trữ thông tin trong các Collection, mỗi Collection bao gồm nhiều Document chứa các cặp trường và giá trị tương ứng.
+MongoDB cung cấp các chức năng cơ bản như thêm, đọc, cập nhật và xóa dữ liệu (CRUD), hỗ trợ truy vấn linh hoạt và tạo chỉ mục (Index) nhằm cải thiện hiệu suất tìm kiếm. Nhờ cấu trúc dữ liệu linh hoạt, MongoDB phù hợp với các hệ thống cần lưu trữ nhiều loại thông tin và thường xuyên cập nhật dữ liệu.
+Trong phạm vi đề tài, MongoDB được sử dụng để lưu trữ thông tin video, kết quả phân tích, dữ liệu biển số, thời điểm phát hiện và đường dẫn hình ảnh bằng chứng. Việc sử dụng MongoDB giúp hệ thống quản lý dữ liệu tập trung, thuận tiện cho việc truy xuất, hiển thị và tra cứu các trường hợp nghi ngờ vi phạm.
+Hình 2-7: Hệ quản trị cơ sở dữ liệu MongoDB
+2.5. Công nghệ sử dụng
+- Nền tảng: Hệ thống được xây dựng dưới dạng ứng dụng web, cho phép người dùng truy cập thông qua trình duyệt để tải video, thực hiện phân tích và theo dõi kết quả phát hiện các trường hợp nghi ngờ vi phạm.
+- Ngôn ngữ lập trình:
+Python: Được sử dụng làm ngôn ngữ lập trình chính để xây dựng các chức năng xử lý hình ảnh, video, huấn luyện và triển khai mô hình trí tuệ nhân tạo.
+JavaScript: Được sử dụng trong quá trình phát triển giao diện và các chức năng tương tác của hệ thống.
+- Thư viện xử lý hình ảnh và video:
+OpenCV: Thư viện mã nguồn mở hỗ trợ đọc video, trích xuất từng khung hình, xử lý hình ảnh và lưu lại hình ảnh bằng chứng tại thời điểm phát hiện trường hợp nghi ngờ vi phạm.
+-  Mô hình AI và công nghệ nhận dạng:
+YOLO (You Only Look Once): Sử dụng để phát hiện và xác định vị trí các đối tượng trong video, bao gồm xe máy, người điều khiển, mũ bảo hiểm và biển số xe. Mô hình hỗ trợ phân loại trạng thái đội hoặc không đội mũ bảo hiểm.
+OCR (Optical Character Recognition): Công nghệ nhận dạng ký tự quang học, được sử dụng để đọc và trích xuất thông tin ký tự trên biển số xe từ hình ảnh sau khi YOLO xác định được vị trí biển số.
+Các chỉ số đánh giá mô hình: Sử dụng Precision, Recall và mAP để đánh giá khả năng phát hiện đối tượng và hiệu quả của mô hình YOLO.
+Lập trình:
+Frontend: Sử dụng ReactJS để xây dựng giao diện người dùng, hỗ trợ tải video, hiển thị quá trình phân tích, kết quả nhận diện và danh sách các trường hợp nghi ngờ vi phạm.
+Backend: Sử dụng Node.js để xử lý các yêu cầu từ giao diện, kết nối với cơ sở dữ liệu và hỗ trợ trao đổi dữ liệu giữa các thành phần của hệ thống.
+Xử lý AI: Sử dụng Python để thực hiện quá trình phân tích video, phát hiện đối tượng, nhận dạng biển số và trả về kết quả cho hệ thống.
+Công cụ phát triển:
+Visual Studio Code: Được sử dụng làm môi trường lập trình chính, hỗ trợ viết mã nguồn, quản lý dự án, cài đặt thư viện và kiểm tra hoạt động của hệ thống.
+Google Colab: Được sử dụng để chuẩn bị dữ liệu, huấn luyện và đánh giá mô hình YOLO trên môi trường điện toán đám mây.
+GitHub: Hỗ trợ lưu trữ mã nguồn, quản lý phiên bản và theo dõi các thay đổi trong quá trình phát triển dự án.
+- Cơ sở dữ liệu: Sử dụng MongoDB, một hệ quản trị cơ sở dữ liệu NoSQL với mô hình lưu trữ dữ liệu dạng tài liệu. MongoDB được lựa chọn để lưu trữ thông tin video, quá trình phân tích, các trường hợp nghi ngờ vi phạm và hình ảnh bằng chứng, giúp thuận tiện cho việc quản lý, truy xuất và mở rộng dữ liệu trong hệ thống.
+2.6. Mô hình tiếp cận 
+Đồ án áp dụng mô hình Agile (phát triển phần mềm linh hoạt) kết hợp hai phương pháp Iterative (phát triển lặp) và Incremental (phát triển tăng trưởng). Mô hình này cho phép hệ thống được xây dựng theo từng giai đoạn, kiểm thử và điều chỉnh liên tục nhằm đáp ứng các yêu cầu đặt ra.
+Phát triển lặp (Iterative): Thực hiện thử nghiệm, đánh giá và điều chỉnh mô hình YOLO, OCR qua nhiều lần để cải thiện khả năng phát hiện đối tượng và nhận dạng biển số. Đồng thời, tiến hành kiểm thử các chức năng để phát hiện và khắc phục lỗi trong quá trình phát triển.
+Phát triển tăng trưởng (Incremental): Xây dựng hệ thống theo từng nhóm chức năng, bao gồm tải video, phát hiện người điều khiển xe máy và tình trạng đội mũ bảo hiểm, nhận diện biển số, lưu trữ dữ liệu và hiển thị kết quả phân tích.
+Việc kết hợp hai mô hình giúp quá trình phát triển hệ thống linh hoạt, dễ dàng kiểm soát tiến độ và khắc phục những vấn đề phát sinh. Đối với đề tài, Agile được áp dụng xuyên suốt quá trình xây dựng, từ chuẩn bị dữ liệu, huấn luyện mô hình AI đến phát triển và hoàn thiện các chức năng của hệ thống.
+Hình 2-8: Mô tả mô hình Agile
+2.6.1. Phương pháp phát triển hệ thống
+Đề tài áp dụng phương pháp phát triển hệ thống hướng đối tượng (Object-Oriented Development) kết hợp với phương pháp phát triển ứng dụng trí tuệ nhân tạo. Phương pháp hướng đối tượng được sử dụng để phân tích yêu cầu, thiết kế cấu trúc và mô tả mối quan hệ giữa các thành phần trong hệ thống thông qua ngôn ngữ mô hình hóa UML.
+Các biểu đồ UML được sử dụng để mô tả hệ thống gồm:
+Use Case: Mô tả chức năng và sự tương tác giữa người dùng với hệ thống.
+Activity: Mô tả luồng xử lý các chức năng.
+Sequence: Mô tả trình tự trao đổi dữ liệu giữa các thành phần.
+Class: Mô tả cấu trúc các lớp và mối quan hệ giữa chúng.
+Bên cạnh đó, phương pháp phát triển ứng dụng trí tuệ nhân tạo được áp dụng trong quá trình chuẩn bị dữ liệu, huấn luyện và đánh giá mô hình YOLO. Mô hình sau khi huấn luyện được tích hợp với OpenCV để xử lý video và kết hợp OCR để nhận dạng ký tự biển số xe. Qua đó, hệ thống có thể phân tích video, phát hiện các trường hợp nghi ngờ vi phạm và lưu trữ kết quả phục vụ tra cứu.
+2.6.2. Quy trình thực hiện
+Đồ án tham khảo tiến trình RUP (Rational Unified Process – Quy trình phát triển phần mềm hợp nhất) để tổ chức các hoạt động phân tích, thiết kế, xây dựng và kiểm thử hệ thống. Tiến trình này được chia thành bốn pha chính, phù hợp với quá trình triển khai đề tài như sau:
+Pha khởi đầu (Inception): Khảo sát bài toán, xác định mục tiêu, phạm vi, đối tượng sử dụng và các yêu cầu chức năng của hệ thống.
+Pha triển khai (Elaboration): Phân tích yêu cầu, thiết kế kiến trúc hệ thống, xây dựng các biểu đồ UML và thiết kế cơ sở dữ liệu MongoDB.
+Pha xây dựng (Construction): Chuẩn bị dữ liệu, huấn luyện mô hình YOLO, xây dựng chức năng xử lý video bằng OpenCV, nhận dạng biển số bằng OCR và phát triển giao diện web.
+Pha chuyển giao (Transition): Tích hợp các thành phần, kiểm thử hệ thống trên video giao thông, đánh giá kết quả nhận diện, khắc phục lỗi và hoàn thiện sản phẩm.
+Hình 2. xxx
+PHÂN TÍCH – THIẾT KẾ
+3.1. Khảo sát và phân tích yêu cầu
+3.1.1. Khảo sát bài toán thực tế
+Hiện nay, việc ứng dụng công nghệ thông tin và trí tuệ nhân tạo trong lĩnh vực giao thông đang ngày càng được quan tâm. Một trong những vấn đề cần được hỗ trợ xử lý là phát hiện người điều khiển xe máy không đội mũ bảo hiểm và xác định thông tin biển số của phương tiện liên quan.
+Trong phương pháp giám sát truyền thống, việc phát hiện hành vi vi phạm thông qua hình ảnh hoặc video thường đòi hỏi người quản lý phải quan sát và kiểm tra dữ liệu thủ công. Quá trình này có thể tốn nhiều thời gian, đặc biệt khi video có thời lượng dài hoặc chứa nhiều phương tiện di chuyển. Ngoài ra, việc xác định chính xác thời điểm xảy ra sự việc và trích xuất hình ảnh phục vụ kiểm tra cũng gây khó khăn nếu không có công cụ hỗ trợ phù hợp.
+Để giải quyết vấn đề trên, đề tài đề xuất xây dựng hệ thống ứng dụng Computer Vision nhằm tự động phân tích video được cung cấp. Hệ thống sử dụng mô hình phát hiện đối tượng để xác định người điều khiển xe máy và tình trạng đội mũ bảo hiểm, đồng thời kết hợp công nghệ nhận diện ký tự quang học (OCR) để nhận diện biển số xe.
+Sau khi phân tích, hệ thống hiển thị các trường hợp nghi ngờ không đội mũ bảo hiểm, thông tin biển số nhận diện được, hình ảnh bằng chứng và thời gian phát hiện tương ứng. Người quản lý có thể xem lại kết quả để kiểm tra và đánh giá.
+Trong phạm vi đồ án, hệ thống xử lý video do người dùng tải lên, chưa triển khai trực tiếp trên camera giao thông theo thời gian thực và không tự động đưa ra quyết định xử phạt. Kết quả nhận diện chỉ mang tính hỗ trợ, cần được kiểm tra lại khi sử dụng trong thực tế.
+3.1.2. Xác định tác nhân của hệ thống
+Bảng 3-1: Danh sách Use Case của hệ thống
+Mã
+Use Case
+Actor sử dụng
+Mô tả Use Case
+F01
+Tải video lên hệ thống
+Cán bộ quản lý
+Cho phép người dùng chọn và tải video giao thông từ máy tính lên hệ thống.
+F02
+Phân tích video bằng YOLO
+Cán bộ quản lý
+Yêu cầu hệ thống phân tích video, phát hiện xe máy, người điều khiển và trạng thái đội mũ bảo hiểm.
+F03
+Nhận diện biển số xe
+Cán bộ quản lý
+Cho phép hệ thống phát hiện vùng biển số và nhận dạng các ký tự trên biển số xe.
+F05
+Trích xuất hình ảnh bằng chứng
+Cán bộ quản lý
+Lưu hình ảnh tại thời điểm phát hiện trường hợp nghi ngờ vi phạm, kèm theo thời gian tương ứng trong video.
+F06
+Xem kết quả phân tích
+Cán bộ quản lý
+Hiển thị video, kết quả nhận diện và danh sách các trường hợp nghi ngờ vi phạm.
+F07
+Quản lý dữ liệu MongoDB
+Cán bộ quản lý
+Lưu trữ và truy xuất thông tin video, kết quả phân tích và hình ảnh bằng chứng.
+F08
+Xuất báo cáo PDF
+Cán bộ quản lý
+Cho phép xuất báo cáo PDF bao gồm thông tin và hình ảnh bằng chứng của các trường hợp nghi ngờ vi phạm.
+F09
+Thông báo qua Email
+Cán bộ quản lý
+Gửi thông báo khi quá trình phân tích hoàn tất hoặc gửi báo cáo qua Email.
+Xác định tác nhân của hệ thống: Trong phạm vi đề tài, hệ thống xác định một tác nhân chính là cán bộ quản lý người sử dụng hệ thống để tải video giao thông lên, yêu cầu phân tích video, theo dõi quá trình xử lý và xem kết quả phát hiện. Người dùng có thể kiểm tra thông tin biển số xe được nhận diện, hình ảnh bằng chứng, thời điểm phát hiện, xuất báo cáo PDF và nhận thông báo qua Email nhằm phục vụ việc xem xét các trường hợp nghi ngờ vi phạm.
+Các chức năng mà tác nhân có thể thực hiện bao gồm:
+Tải video giao thông lên hệ thống.
+Yêu cầu hệ thống phân tích video.
+Xem kết quả phát hiện người điều khiển xe máy không đội mũ bảo hiểm.
+Xem thông tin biển số xe được nhận diện.
+Xem hình ảnh bằng chứng và thời điểm phát hiện.
+Xem lại dữ liệu phân tích đã lưu trữ.
+Xuất báo cáo kết quả phân tích dưới dạng PDF.
+Nhận thông báo qua Email khi quá trình phân tích hoàn tất hoặc khi có báo cáo được gửi.
+Trong phạm vi triển khai, hệ thống không yêu cầu đăng nhập tài khoản và không phân chia quyền sử dụng thành Admin và người dùng thông thường.
+Hình 31: Sơ đồ Use Case tổng quát của hệ thống
+3.2. Xác định yêu cầu phi chức năng
+Yêu cầu về hiệu năng: Hệ thống cần xử lý video và hiển thị kết quả trong thời gian phù hợp với cấu hình máy tính thử nghiệm. Thời gian xử lý có thể thay đổi tùy theo độ dài, độ phân giải của video, cấu hình phần cứng và mô hình AI được sử dụng.
+Yêu cầu về độ chính xác: Hệ thống cần phát hiện người điều khiển xe máy không đội mũ bảo hiểm và nhận diện biển số xe với độ chính xác phù hợp. Hiệu quả của các chức năng này cần được đánh giá thông qua dữ liệu kiểm thử thực tế.
+Yêu cầu về giao diện: Giao diện cần được thiết kế đơn giản, trực quan và dễ sử dụng. Các chức năng tải video, thực hiện phân tích và xem kết quả cần được bố trí rõ ràng. Hình ảnh bằng chứng, biển số nhận diện và thời điểm phát hiện cần được hiển thị thuận tiện cho việc quan sát, kiểm tra.
+Yêu cầu về tính ổn định: Hệ thống cần có khả năng kiểm tra tính hợp lệ của video đầu vào và xử lý các trường hợp như tệp không được hỗ trợ, video bị lỗi hoặc không thể đọc dữ liệu. Khi xảy ra sự cố, hệ thống cần hiển thị thông báo phù hợp để người dùng biết và thực hiện lại thao tác khi cần thiết.
+Yêu cầu về lưu trữ dữ liệu: Kết quả phân tích, hình ảnh bằng chứng và thời điểm phát hiện cần được tổ chức và cung cấp để người dùng có thể xem lại. Việc lưu trữ dữ liệu cần phù hợp với thiết kế và phạm vi triển khai của hệ thống.
+3.3. Đặc tả yêu cầu phần mềm (Software Requirements Specification)
+3.3.1 Mô hình tổng quát
+Hình 32: Mô hình tổng quát hệ thống
+Mô hình tổng quát của hệ thống gồm các phần sau đây:
+Phần giao diện: Dùng để người dùng tương tác với hệ thống, thực hiện tải video lên, yêu cầu phân tích, theo dõi quá trình xử lý và xem kết quả nhận diện.
+Phần xử lý nghiệp vụ: Tiếp nhận yêu cầu từ giao diện, điều phối quá trình phân tích video, kết nối với thành phần xử lý AI, quản lý dữ liệu và trả kết quả về giao diện.
+Phần xử lý AI: Sử dụng OpenCV để đọc video và trích xuất các khung hình. Mô hình YOLO thực hiện phát hiện xe máy, người điều khiển và trạng thái đội mũ bảo hiểm. Đồng thời, hệ thống phát hiện vùng biển số và sử dụng công nghệ OCR để nhận dạng ký tự trên biển số xe.
+Phần lưu trữ dữ liệu: Sử dụng MongoDB để lưu thông tin video, kết quả phân tích, các trường hợp nghi ngờ vi phạm và hình ảnh bằng chứng.
+Phần xuất kết quả: Hiển thị kết quả phân tích trên giao diện, hỗ trợ xuất báo cáo PDF và gửi thông báo qua Email.
+Các bước thực hiện:
+Bước 1: Cán bộ quản lý tương tác với giao diện, chọn và tải video giao thông từ máy tính lên hệ thống.
+Bước 2: Phần xử lý nghiệp vụ tiếp nhận video và chuyển dữ liệu đến thành phần xử lý AI để thực hiện phân tích.
+Bước 3: Thành phần xử lý AI sử dụng OpenCV, YOLO và OCR để xử lý video, phát hiện tình trạng đội mũ bảo hiểm và nhận diện biển số xe.
+Bước 4: Hệ thống trích xuất hình ảnh bằng chứng, ghi nhận thời điểm phát hiện và lưu trữ thông tin phân tích vào cơ sở dữ liệu MongoDB.
+Bước 5: Kết quả được trả về giao diện để người dùng xem xét. Hệ thống đồng thời hỗ trợ xuất báo cáo PDF và gửi thông báo qua Email.
+3.3.2. Thiết kế cơ sở dữ liệu
+Hình 3.3: Sơ đồ các thực thể dữ liệu trong hệ thống
+Bảng 3-1: Thực thể 1 – VIDEO
+Trường
+Kiểu dữ liệu
+Mô tả
+_id
+ObjectId
+Mã định danh video.
+ten_video
+String
+Tên video được tải lên.
+duong_dan_video
+String
+Đường dẫn lưu trữ video.
+thoi_luong
+Number
+Thời lượng video tính bằng giây.
+ngay_tai_len
+Date
+Thời điểm tải video lên hệ thống.
+Bảng 3-2: Thực thể 2 – PHAN_TICH
+Trường
+Kiểu dữ liệu
+Mô tả
+_id
+ObjectId
+Mã định danh lần phân tích.
+video_id
+ObjectId
+Thông tin định danh video đầu vào.
+thoi_gian_phan_tich
+Date
+Thời điểm thực hiện phân tích.
+trang_thai
+String
+Trạng thái xử lý video.
+Bảng 3-3: Thực thể 3 – TRUONG_HOP_VI_PHAM
+Trường
+Kiểu dữ liệu
+Mô tả
+_id
+ObjectId
+Mã định danh trường hợp vi phạm.
+phan_tich_id
+ObjectId
+Thông tin định danh lần phân tích.
+bien_so
+String
+Biển số xe nhận diện được, có thể để trống.
+thoi_diem_phat_hien_giay
+Number
+Thời điểm phát hiện tính từ đầu video.
+do_tin_cay
+Number
+Điểm tin cậy của mô hình nhận diện.
+Bảng 3-4: Thực thể 4 – BANG_CHUNG_HINH_ANH
+Trường
+Kiểu dữ liệu
+Mô tả
+_id
+ObjectId
+Mã định danh hình ảnh bằng chứng.
+truong_hop_id
+ObjectId
+Thông tin định danh trường hợp vi phạm.
+duong_dan_hinh_anh
+String
+Đường dẫn lưu hình ảnh bằng chứng.
+thoi_diem_video_giay
+Number
+Thời điểm hình ảnh được trích xuất trong video.
+ngay_tao
+Date
+Thời điểm tạo hình ảnh bằng chứng.
+Hệ thống sử dụng MongoDB làm hệ quản trị cơ sở dữ liệu NoSQL. Dữ liệu được tổ chức theo mô hình Document, lưu trữ dưới dạng các tài liệu BSON trong từng Collection.
+Các Collection được thiết kế độc lập, mỗi Collection đảm nhiệm chức năng lưu trữ một nhóm thông tin riêng biệt. Mỗi tài liệu sử dụng trường _id làm định danh duy nhất do MongoDB quản lý.
+Cụ thể:
+VIDEO: Lưu trữ thông tin video đầu vào, bao gồm tên video, đường dẫn, thời lượng và thời điểm tải lên.
+PHAN_TICH: Lưu trữ thông tin các lần phân tích video, bao gồm thời gian thực hiện và trạng thái xử lý.
+TRUONG_HOP_VI_PHAM: Lưu trữ kết quả phát hiện người điều khiển xe máy không đội mũ bảo hiểm, thông tin biển số xe, thời điểm phát hiện và độ tin cậy.
+BANG_CHUNG_HINH_ANH: Lưu trữ thông tin hình ảnh bằng chứng được trích xuất từ video, bao gồm đường dẫn hình ảnh và thời điểm xuất hiện trong video.
+3.4 Mô hình hoạt động của hệ thống
+3.4.1 Đặc tả chi tiết các Use Case
+3.4.1.1 Use Case: Tải video lên hệ thống
+Hình 3.x :Sơ đồ chức năng tải video lên hệ thống
+Bảng 3.xx: Sơ đồ chức năng tải video lên hệ thống
+Thông tin
+Mô tả
+Tên Use Case
+Tải video lên hệ thống
+Tác nhân chính
+Cán bộ quản lý
+Điều kiện tiên quyết
+- Người dùng truy cập được giao diện hệ thống.
+- Người dùng có video lưu trên máy tính để tải lên.
+Điều kiện thành công
+Video hợp lệ được hệ thống tiếp nhận và hiển thị thông tin trên giao diện, sẵn sàng cho bước phân tích.
+Kích hoạt
+Cán bộ quản lý chọn chức năng tải video lên hệ thống.
+Luồng sự kiện chính
+B-1: Cán bộ quản lý chọn chức năng tải video lên hệ thống.
+B-2: Người dùng chọn tệp video từ máy tính.
+B-3: Hệ thống kiểm tra định dạng, khả năng đọc và tính hợp lệ của video.
+B-4: Nếu video hợp lệ, hệ thống tiếp nhận video và hiển thị thông tin video trên giao diện.
+B-5: Cán bộ quản lý có thể tiếp tục thực hiện chức năng phân tích video.
+Ngoại lệ
+B-2.a: Người dùng chưa chọn tệp video.
+    - B-2.a.1: Hệ thống yêu cầu người dùng chọn video trước khi tiếp tục.
+B-3.a: Video có định dạng không được hỗ trợ hoặc không thể đọc.
+    - B-3.a.1: Hệ thống hiển thị thông báo video không hợp lệ.
+    - B-3.a.2: Người dùng chọn lại video, quay về bước B-2.
+B-4.a: Quá trình tải video xảy ra lỗi.
+    - B-4.a.1: Hệ thống thông báo không thể tiếp nhận video.
+    - B-4.a.2: Người dùng có thể thực hiện lại thao tác tải video.
+Ràng buộc dữ liệu
+- Tệp đầu vào phải là video có định dạng được hệ thống hỗ trợ.
+- Video phải có thể đọc và xử lý được.
+- Video cần có nội dung phù hợp với bài toán phát hiện người điều khiển xe máy không đội mũ bảo hiểm và nhận diện biển số.
+- Dung lượng và thời lượng video phải nằm trong giới hạn mà hệ thống cho phép, nếu có quy định giới hạn.
+3.4.1.2 Use Case: Phân tích video
+Hình 3.xx: Sơ đồ chức năng Phân tích video
+Bảng 3-…: Bảng đặc tả Use Case: Phân tích video
+Thông tin
+Mô tả
+Tên Use Case
+Phân tích video
+Tác nhân chính
+Cán bộ quản lý
+Điều kiện tiên quyết
+- Cán bộ quản lý đã truy cập giao diện hệ thống.
+- Video đã được tải lên thành công và có thể đọc được.
+Điều kiện thành công
+Hệ thống hoàn tất quá trình phân tích video và hiển thị kết quả phát hiện người điều khiển xe máy không đội mũ bảo hiểm, thông tin biển số nhận diện được, hình ảnh bằng chứng và thời điểm phát hiện.
+Kích hoạt
+Cán bộ quản lý nhấn nút Phân tích video trên giao diện.
+Luồng sự kiện chính
+B-1: Cán bộ quản lý chọn chức năng phân tích video.
+B-2: Hệ thống kiểm tra video đầu vào và khởi tạo quá trình xử lý.
+B-3: Hệ thống đọc video và trích xuất các khung hình để phân tích.
+B-4: Mô hình AI phát hiện xe máy, người điều khiển và tình trạng đội mũ bảo hiểm trong các khung hình.
+B-5: Đối với trường hợp có dấu hiệu không đội mũ bảo hiểm, hệ thống thực hiện phát hiện và nhận diện biển số xe nếu hình ảnh đáp ứng điều kiện.
+B-6: Hệ thống ghi nhận thời điểm tương ứng trong video và trích xuất hình ảnh bằng chứng cho các trường hợp phát hiện được.
+B-7: Hệ thống tổng hợp kết quả và hiển thị trên giao diện để cán bộ quản lý kiểm tra.
+Ngoại lệ
+B-2.a: Không có video đầu vào hoặc video không hợp lệ.
+    - B-2.a.1: Hệ thống thông báo video chưa được tải lên hoặc không thể xử lý.
+    - B-2.a.2: Người dùng tải video hợp lệ và thực hiện lại thao tác.
+B-3.a: Hệ thống không thể đọc hoặc giải mã video.
+    - B-3.a.1: Hệ thống thông báo lỗi xử lý video.
+    - B-3.a.2: Quá trình phân tích kết thúc.
+B-5.a: Không nhận diện được biển số xe.
+    - B-5.a.1: Hệ thống tiếp tục xử lý video nếu có thể.
+    - B-5.a.2: Kết quả biển số được thể hiện là chưa nhận diện được, không tự tạo ra thông tin biển số.
+B-6.a: Không phát hiện trường hợp có dấu hiệu không đội mũ bảo hiểm.
+    - B-6.a.1: Hệ thống hoàn tất phân tích và thông báo không phát hiện trường hợp phù hợp trong video.
+Ràng buộc dữ liệu
+- Video phải có định dạng được hệ thống hỗ trợ và có thể đọc được.
+- Chất lượng hình ảnh cần đáp ứng mức phù hợp để phát hiện đối tượng và tình trạng đội mũ bảo hiểm.
+- Biển số chỉ có thể được nhận diện khi vùng biển số đủ rõ để xử lý.
+- Thời điểm phát hiện phải tương ứng với vị trí thời gian của khung hình trong video.
+- Kết quả phân tích phụ thuộc vào chất lượng video, điều kiện ánh sáng, góc quay và hiệu quả của mô hình AI.
+3.4.1.3 Use Case: Phát hiện người điều khiển xe máy không đội mũ bảo hiểm
+Hình 3-…: Sơ đồ chức năng phát hiện người điều khiển xe máy 
+không đội mũ bảo hiểm
+Bảng 3…: Bảng đặc tả Use Case: Phát hiện người điều khiển xe máy không đội mũ bảo hiểm
+Thành phần
+Mô tả
+Tên Use Case
+Phát hiện người điều khiển xe máy không đội mũ bảo hiểm
+Tác nhân
+Cán bộ quản lý
+Mục đích
+Phát hiện các trường hợp người điều khiển xe máy có dấu hiệu không đội mũ bảo hiểm thông qua video đầu vào.
+Điều kiện tiên quyết
+Video đã được tải lên hệ thống và có thể đọc, xử lý.
+Điều kiện thành công
+Hệ thống xác định được khung hình có trường hợp nghi ngờ không đội mũ bảo hiểm và chuyển kết quả sang bước nhận diện biển số, trích xuất bằng chứng.
+Sự kiện kích hoạt
+Cán bộ quản lý yêu cầu phân tích video.
+Luồng sự kiện chính
+B1: Cán bộ quản lý yêu cầu hệ thống phân tích video đã tải lên.
+B2: Hệ thống trích xuất các khung hình từ video để xử lý.
+B3: Mô hình trí tuệ nhân tạo phân tích khung hình, phát hiện xe máy và người điều khiển.
+B4: Hệ thống xác định tình trạng đội hoặc không đội mũ bảo hiểm của người điều khiển dựa trên kết quả nhận diện.
+B5: Nếu phát hiện trường hợp có dấu hiệu không đội mũ bảo hiểm, hệ thống ghi nhận khung hình và thời điểm tương ứng trong video.
+B6: Hệ thống chuyển thông tin phát hiện sang chức năng nhận diện biển số và tổng hợp kết quả phân tích.
+Luồng sự kiện ngoại lệ
+E1: Nếu video không thể đọc hoặc xử lý, hệ thống thông báo lỗi và kết thúc chức năng phân tích video.
+E2: Nếu không phát hiện được xe máy hoặc người điều khiển trong khung hình, hệ thống bỏ qua khung hình đó và tiếp tục phân tích.
+E3: Nếu hình ảnh không rõ hoặc mô hình không đủ cơ sở xác định tình trạng đội mũ, hệ thống không kết luận chắc chắn mà bỏ qua hoặc đánh dấu kết quả chưa xác định, tùy theo cách triển khai.
+E4: Nếu không phát hiện trường hợp nghi ngờ không đội mũ bảo hiểm trong video, hệ thống thông báo không tìm thấy trường hợp phù hợp.
+Điều kiện ràng buộc
+- Chất lượng phát hiện phụ thuộc vào độ phân giải video, góc quay, ánh sáng và mức độ che khuất.
+- Hệ thống chỉ hỗ trợ phát hiện các trường hợp nghi ngờ; kết quả cần được cán bộ quản lý kiểm tra lại.
+- Thời điểm phát hiện phải tương ứng với vị trí khung hình trong video.
+3.4.1.4 Use Case: Nhận diện biển số xe
+Hình 3.xxxx: Sơ đồ chức năng nhận diện biển số xe
+Bảng 3…: Bảng đặc tả Use Case: Nhận diện biển số xe
+Thành phần
+Mô tả
+Tên Use Case
+Nhận diện biển số xe
+Tác nhân
+Cán bộ quản lý (gián tiếp thông qua chức năng phân tích video)
+Mục đích
+Tự động phát hiện vùng biển số và nhận diện ký tự trên biển số xe máy từ khung hình video.
+Điều kiện tiên quyết
+Video đã được tải lên và hệ thống đang thực hiện phân tích; khung hình có xe máy cần xử lý.
+Điều kiện thành công
+Hệ thống nhận diện được biển số và trả về chuỗi ký tự cùng khung hình tương ứng để hiển thị trong kết quả phân tích.
+Sự kiện kích hoạt
+Hệ thống phát hiện trường hợp vi phạm người điều khiển xe máy không đội mũ bảo hiểm và thực hiện nhận diện biển số.
+Luồng sự kiện chính
+B1: Hệ thống nhận khung hình chứa xe máy từ chức năng phân tích video.
+B2: Hệ thống xác định vùng có khả năng chứa biển số xe.
+B3: Hệ thống trích xuất vùng biển số từ khung hình.
+B4: Hệ thống xử lý hình ảnh biển số để hỗ trợ nhận diện ký tự.
+B5: Mô hình OCR nhận diện các ký tự xuất hiện trên biển số.
+B6: Hệ thống tổng hợp chuỗi ký tự nhận diện được và liên kết với thời điểm, hình ảnh tương ứng trong video.
+B7: Hệ thống chuyển kết quả sang chức năng hiển thị kết quả phân tích.
+Luồng sự kiện ngoại lệ
+E1: Nếu không phát hiện được vùng biển số, hệ thống ghi nhận kết quả chưa nhận diện được biển số.
+E2: Nếu biển số bị mờ, che khuất hoặc không đủ độ phân giải, hệ thống có thể không nhận diện chính xác các ký tự.
+E3: Nếu OCR không đọc được ký tự, hệ thống hiển thị trạng thái chưa nhận diện được thay vì tự suy đoán biển số.
+E4: Nếu có nhiều kết quả nhận diện không nhất quán giữa các khung hình, hệ thống cần tránh khẳng định kết quả là chính xác tuyệt đối.
+Điều kiện ràng buộc
+- Chất lượng nhận diện phụ thuộc vào độ rõ nét, góc quay, ánh sáng và mức độ che khuất của biển số.
+- Biển số nhận diện được phải gắn với đúng khung hình và thời điểm tương ứng.
+- Kết quả nhận diện chỉ mang tính hỗ trợ và cần được cán bộ quản lý kiểm tra lại trước khi sử dụng.
+- Chức năng này được hệ thống tự động thực hiện trong quá trình phân tích video, không yêu cầu cán bộ quản lý nhập biển số thủ công.
+3.4.1.5 Use Case: Xem kết quả và hình ảnh bằng chứng
+Hình 3….: Sơ đồ chức năng Xem kết quả và hình ảnh bằng chứng
+Bảng 3…: Bảng đặc tả Use Case: Xem kết quả và hình ảnh bằng chứng
+Thành phần
+Mô tả
+Tên Use Case
+Nhận diện biển số xe
+Tác nhân
+Cán bộ quản lý (gián tiếp thông qua chức năng phân tích video)
+Mục đích
+Tự động phát hiện vùng biển số và nhận diện ký tự trên biển số xe máy từ khung hình video.
+Điều kiện tiên quyết
+Video đã được tải lên và hệ thống đang thực hiện phân tích; khung hình có xe máy cần xử lý.
+Điều kiện thành công
+Hệ thống nhận diện được biển số và trả về chuỗi ký tự cùng khung hình tương ứng để hiển thị trong kết quả phân tích.
+Sự kiện kích hoạt
+Hệ thống phát hiện trường hợp nghi ngờ người điều khiển xe máy không đội mũ bảo hiểm và thực hiện nhận diện biển số.
+Luồng sự kiện chính
+B1: Hệ thống nhận khung hình chứa xe máy từ chức năng phân tích video.
+B2: Hệ thống xác định vùng có khả năng chứa biển số xe.
+B3: Hệ thống trích xuất vùng biển số từ khung hình.
+B4: Hệ thống xử lý hình ảnh biển số để hỗ trợ nhận diện ký tự.
+B5: Mô hình OCR nhận diện các ký tự xuất hiện trên biển số.
+B6: Hệ thống tổng hợp chuỗi ký tự nhận diện được và liên kết với thời điểm, hình ảnh tương ứng trong video.
+B7: Hệ thống chuyển kết quả sang chức năng hiển thị kết quả phân tích.
+Luồng sự kiện ngoại lệ
+E1: Nếu không phát hiện được vùng biển số, hệ thống ghi nhận kết quả chưa nhận diện được biển số.
+E2: Nếu biển số bị mờ, che khuất hoặc không đủ độ phân giải, hệ thống có thể không nhận diện chính xác các ký tự.
+E3: Nếu OCR không đọc được ký tự, hệ thống hiển thị trạng thái chưa nhận diện được thay vì tự suy đoán biển số.
+E4: Nếu có nhiều kết quả nhận diện không nhất quán giữa các khung hình, hệ thống cần tránh khẳng định kết quả là chính xác tuyệt đối.
+Điều kiện ràng buộc
+- Chất lượng nhận diện phụ thuộc vào độ rõ nét, góc quay, ánh sáng và mức độ che khuất của biển số.
+- Biển số nhận diện được phải gắn với đúng khung hình và thời điểm tương ứng.
+- Kết quả nhận diện chỉ mang tính hỗ trợ và cần được cán bộ quản lý kiểm tra lại trước khi sử dụng.
+- Chức năng này được hệ thống tự động thực hiện trong quá trình phân tích video, không yêu cầu cán bộ quản lý nhập biển số thủ công.
+3.5 Thiết kế quy trình xử lý
+3.5.1 Sơ đồ tuần tự tải video lên hệ thống  
+Hình 3…
+Bước 1: Truy cập chức năng tải video
+Cán bộ quản lý chọn chức năng tải video trên giao diện hệ thống. Sau khi tiếp nhận yêu cầu, giao diện hiển thị khu vực cho phép người dùng lựa chọn tệp video từ máy tính.
+Bước 2: Lựa chọn tệp video
+Cán bộ quản lý tiến hành chọn tệp video cần phân tích. Sau khi nhận được thao tác lựa chọn, giao diện hệ thống kiểm tra xem tệp video đã được chọn hay chưa.
+Trường hợp chưa chọn video: Giao diện hiển thị thông báo yêu cầu cán bộ quản lý chọn video. Quy trình chưa thể tiếp tục cho đến khi người dùng cung cấp tệp đầu vào.
+Trường hợp đã chọn video: Giao diện gửi video đến bộ xử lý video để tiến hành kiểm tra tính hợp lệ.
+Bước 3: Kiểm tra tính hợp lệ của video
+Bộ xử lý video tiếp nhận tệp được gửi từ giao diện và thực hiện kiểm tra định dạng, đồng thời xác định video có thể được mở và đọc hay không. Đây là bước nhằm hạn chế việc đưa các tệp không phù hợp vào quá trình phân tích.
+Bước 4: Xử lý kết quả kiểm tra
+Sau khi kiểm tra, quy trình được chia thành hai trường hợp:
+Trường hợp video hợp lệ: Bộ xử lý video gửi thông báo kết quả hợp lệ về giao diện hệ thống. Giao diện thông báo tải video thành công và hiển thị thông tin video để cán bộ quản lý kiểm tra trước khi thực hiện phân tích.
+Trường hợp video không hợp lệ: Bộ xử lý video gửi thông báo lỗi về giao diện. Hệ thống hiển thị thông tin lỗi và yêu cầu cán bộ quản lý chọn lại video phù hợp.
+Bước 5: Kết thúc quy trình
+Quy trình tải video kết thúc khi video được chấp nhận và thông tin video được hiển thị trên giao diện, hoặc khi hệ thống thông báo lỗi để người dùng thực hiện lại thao tác. Video hợp lệ có thể được sử dụng làm đầu vào cho chức năng phân tích video ở bước tiếp theo.
+3.5.2 Sơ đồ tuần tự phát hiện người điều khiển xe máy không đội mũ bảo hiểm  
+Hình 3….
+Bước 1: Khởi tạo quá trình phân tích video
+Cán bộ quản lý chọn chức năng phân tích video trên giao diện hệ thống. Sau đó, giao diện gửi video đã được tải lên đến bộ xử lý video để bắt đầu quá trình phân tích.
+Bước 2: Kiểm tra video đầu vào
+Bộ xử lý video kiểm tra tính hợp lệ và khả năng đọc của video.
+Nếu video không hợp lệ hoặc không thể đọc, hệ thống gửi thông báo lỗi đến giao diện để hiển thị cho cán bộ quản lý.
+Nếu video hợp lệ, hệ thống tiếp tục đọc video và trích xuất các khung hình phục vụ quá trình nhận diện.
+Bước 3: Trích xuất và xử lý khung hình
+Bộ xử lý video lần lượt trích xuất các khung hình từ video đầu vào. Mỗi khung hình được gửi đến mô hình YOLO để thực hiện nhận diện đối tượng. Quá trình này được lặp lại cho đến khi các khung hình cần xử lý đã được phân tích.
+Bước 4: Phát hiện người điều khiển xe máy không đội mũ bảo hiểm
+Mô hình YOLO phân tích từng khung hình nhằm phát hiện xe máy, người điều khiển và tình trạng đội mũ bảo hiểm dựa trên các đối tượng mà mô hình được huấn luyện nhận diện. Sau khi xử lý, mô hình trả kết quả về bộ xử lý video.
+Nếu kết quả cho thấy có trường hợp nghi ngờ người điều khiển xe máy không đội mũ bảo hiểm, hệ thống ghi nhận khung hình tương ứng, thời điểm phát hiện và thông tin nhận diện cần thiết. Nếu không phát hiện trường hợp nghi ngờ, hệ thống tiếp tục xử lý các khung hình tiếp theo.
+Bước 5: Tổng hợp kết quả phân tích
+Sau khi hoàn tất quá trình xử lý video, hệ thống tổng hợp các trường hợp nghi ngờ đã phát hiện. Các thông tin này được sử dụng cho những chức năng tiếp theo, chẳng hạn như nhận diện biển số xe và hiển thị hình ảnh bằng chứng.
+Bước 6: Hiển thị kết quả
+Bộ xử lý video gửi kết quả phân tích đến giao diện hệ thống. Giao diện hiển thị các trường hợp nghi ngờ để cán bộ quản lý xem xét và kiểm tra lại.
+3.5.3 Sơ đồ tuần tự nhận diện biển số xe  
+Hình 3….
+Bước 1: Khởi tạo quá trình phân tích
+Cán bộ quản lý yêu cầu phân tích video thông qua giao diện hệ thống. Giao diện chuyển yêu cầu và video đầu vào đến bộ xử lý video để thực hiện các bước nhận diện.
+Bước 2: Phát hiện vùng biển số xe
+Khi hệ thống phát hiện trường hợp nghi ngờ không đội mũ bảo hiểm, bộ xử lý video gửi khung hình tương ứng đến mô hình YOLO để xác định vị trí vùng biển số xe. Mô hình YOLO trả về vị trí biển số được phát hiện trong khung hình.
+Bước 3: Trích xuất vùng ảnh biển số
+Nếu phát hiện được vùng biển số, bộ xử lý video tiến hành trích xuất vùng ảnh tương ứng. Hình ảnh này được sử dụng làm dữ liệu đầu vào cho mô hình OCR nhằm nhận diện các ký tự trên biển số.
+Bước 4: Nhận diện ký tự bằng OCR
+Mô hình OCR tiếp nhận ảnh biển số, thực hiện xử lý hình ảnh cần thiết và nhận diện các ký tự xuất hiện trên biển số. Sau đó, mô hình trả về chuỗi ký tự đã nhận diện cho bộ xử lý video.
+Bước 5: Xử lý các trường hợp nhận diện
+Quy trình xử lý được chia thành các trường hợp:
+Nhận diện thành công: Hệ thống chuyển chuỗi ký tự biển số, hình ảnh bằng chứng và thời điểm phát hiện đến bộ tổng hợp kết quả. Các thông tin được liên kết với cùng trường hợp nghi ngờ để phục vụ việc hiển thị.
+Không đọc được ký tự: Nếu ảnh biển số bị mờ, thiếu sáng hoặc bị che khuất, hệ thống ghi nhận trạng thái chưa nhận diện được biển số.
+Không phát hiện được vùng biển số: Nếu mô hình YOLO không xác định được vùng biển số trong khung hình, hệ thống ghi nhận trạng thái không tìm thấy vùng biển số, thay vì tự suy đoán ký tự.
+Bước 6: Tổng hợp và hiển thị kết quả
+Sau khi xử lý, bộ tổng hợp kết quả gửi thông tin nhận diện về giao diện hệ thống. Giao diện hiển thị biển số nếu nhận diện được, hình ảnh bằng chứng và thời điểm phát hiện để cán bộ quản lý kiểm tra.
+3.5.4 Sơ đồ tuần tự trích xuất hình ảnh bằng chứng và thời gian phát hiện  
+Hình 3…
+Bước 1: Yêu cầu phân tích video
+Cán bộ quản lý yêu cầu phân tích video thông qua giao diện hệ thống. Giao diện gửi video đến bộ xử lý video để thực hiện quá trình đọc và phân tích các khung hình.
+Bước 2: Đọc và xử lý khung hình
+Bộ xử lý video đọc video đầu vào và trích xuất lần lượt các khung hình. Mỗi khung hình được gửi đến mô hình YOLO để nhận diện xe máy, người điều khiển và tình trạng đội mũ bảo hiểm.
+Bước 3: Xác định trường hợp nghi ngờ
+Sau khi nhận kết quả từ mô hình YOLO, hệ thống kiểm tra xem khung hình có xuất hiện trường hợp người điều khiển xe máy nghi ngờ không đội mũ bảo hiểm hay không. Nếu không phát hiện trường hợp nghi ngờ, bộ xử lý tiếp tục phân tích các khung hình tiếp theo. Nếu phát hiện trường hợp nghi ngờ, hệ thống chuyển sang bước trích xuất bằng chứng.
+Bước 4: Trích xuất hình ảnh và xác định thời điểm
+Đối với khung hình có trường hợp nghi ngờ, bộ xử lý video trích xuất hình ảnh làm bằng chứng và xác định thời điểm tương ứng trong video. Thời điểm này được xác định dựa trên vị trí khung hình trong video, chẳng hạn hiển thị theo định dạng giờ, phút, giây (HH:MM).
+Bước 5: Tổng hợp kết quả
+Hình ảnh bằng chứng và thời điểm phát hiện được gửi đến bộ tổng hợp kết quả để liên kết với trường hợp nghi ngờ tương ứng. Quá trình này được lặp lại cho đến khi video được phân tích hoàn tất.
+Bước 6: Hiển thị kết quả
+Sau khi hoàn tất quá trình xử lý, hệ thống trả về danh sách kết quả cùng hình ảnh bằng chứng và thời điểm phát hiện trên giao diện. Cán bộ quản lý có thể xem xét các thông tin này để kiểm tra lại từng trường hợp nghi ngờ.
+3.5.5 Sơ đồ tuần tự hiển thị kết quả phân tích
+Hình 3….
+Bước 1: Yêu cầu xem kết quả phân tích
+Cán bộ quản lý gửi yêu cầu xem kết quả thông qua giao diện hệ thống. Giao diện tiếp nhận yêu cầu và gửi đến bộ tổng hợp kết quả để lấy danh sách kết quả phân tích.
+Bước 2: Tổng hợp kết quả phân tích
+Bộ tổng hợp kết quả tập hợp thông tin nhận diện từ quá trình xử lý video, bao gồm các trường hợp nghi ngờ, biển số xe nếu nhận diện được, hình ảnh bằng chứng và thời điểm phát hiện.
+Bước 3: Hiển thị danh sách kết quả
+Nếu có kết quả phân tích, hệ thống hiển thị danh sách các trường hợp nghi ngờ trên giao diện. Nếu không có kết quả phù hợp, hệ thống thông báo chưa phát hiện trường hợp nghi ngờ trong video đã phân tích.
+Bước 4: Yêu cầu xem thông tin chi tiết
+Cán bộ quản lý chọn một trường hợp trong danh sách để xem chi tiết. Giao diện gửi yêu cầu lấy thông tin tương ứng đến bộ tổng hợp kết quả.
+Bước 5: Hiển thị thông tin chi tiết
+Hệ thống hiển thị biển số xe nếu nhận diện thành công, hình ảnh bằng chứng và thời điểm phát hiện của trường hợp được chọn. Cán bộ quản lý sử dụng các thông tin này để kiểm tra và đánh giá kết quả nhận diện.
+3.6 Sơ đồ hoạt động
+3.6.1. Sơ đồ hoạt động use case tải video lên hệ thống
+Hình 3….
+Mô tả sơ đồ hoạt động use case tải video lên hệ thống:
+Đầu tiên, cán bộ quản lý chọn chức năng tải video lên hệ thống và chọn tệp video từ máy tính. Sau đó, hệ thống kiểm tra xem người dùng đã chọn tệp hay chưa. Nếu chưa chọn, hệ thống hiển thị thông báo yêu cầu chọn video và người dùng thực hiện lại thao tác.
+Khi đã có tệp video, hệ thống tiếp tục kiểm tra định dạng và khả năng đọc video. Nếu video không hợp lệ, hệ thống hiển thị thông báo lỗi và yêu cầu cán bộ quản lý chọn lại tệp khác. Nếu video hợp lệ, hệ thống tiếp nhận video, hiển thị thông báo tải video thành công và cung cấp thông tin của video đã tải lên.
+Quy trình kết thúc khi video được tiếp nhận thành công và sẵn sàng làm dữ liệu đầu vào cho chức năng phân tích video. Trường hợp video chưa được chọn hoặc không hợp lệ, người dùng cần thực hiện lại thao tác cho đến khi cung cấp được video phù hợp.
+3.6.2 Sơ đồ hoạt động use case phát hiện người điều khiển xe máy không đội mũ bảo hiểm
+Mô tả sơ đồ hoạt động use case phát hiện người điều khiển xe máy không đội mũ bảo hiểm:
+Đầu tiên, hệ thống kiểm tra tính hợp lệ của video. Nếu video không hợp lệ, hệ thống hiển thị thông báo lỗi và yêu cầu tải video phù hợp. Nếu video hợp lệ, hệ thống đọc video và trích xuất các khung hình để đưa vào mô hình YOLO xử lý.
+Tiếp theo, mô hình YOLO nhận diện xe máy, người điều khiển và tình trạng đội mũ bảo hiểm trong từng khung hình. Nếu phát hiện trường hợp nghi ngờ không đội mũ bảo hiểm, hệ thống ghi nhận kết quả, trích xuất hình ảnh bằng chứng, xác định thời điểm phát hiện và chuyển thông tin đến bộ tổng hợp kết quả. Nếu không phát hiện trường hợp nghi ngờ, hệ thống tiếp tục phân tích các khung hình tiếp theo.
+Quá trình xử lý được lặp lại cho đến khi video được phân tích hoàn tất. Sau đó, hệ thống tổng hợp và hiển thị danh sách các trường hợp nghi ngờ trên giao diện để cán bộ quản lý xem xét.
+Kết thúc quy trình, hệ thống cung cấp kết quả nhận diện kèm hình ảnh bằng chứng và thời điểm phát hiện nếu có. Các trường hợp do hệ thống phát hiện chỉ mang tính nghi ngờ và cần được cán bộ quản lý kiểm tra, đánh giá trước khi đưa ra kết luận.
+3.6.3 Sơ đồ hoạt động use case nhận diện biển số xe
+Mô tả sơ đồ hoạt động use case nhận diện biển số xe:
+Đầu tiên, hệ thống tiếp nhận hình ảnh có trường hợp nghi ngờ và sử dụng mô hình YOLO để xác định vị trí vùng biển số xe. Nếu không phát hiện được biển số, hệ thống ghi nhận trạng thái không tìm thấy biển số và tiếp tục xử lý theo quy trình phân tích.
+Nếu phát hiện được vùng biển số, hệ thống trích xuất vùng ảnh tương ứng và chuyển đến mô hình OCR để nhận diện các ký tự trên biển số. Sau đó, hệ thống kiểm tra kết quả nhận diện. Nếu đọc được ký tự, biển số được liên kết với trường hợp nghi ngờ tương ứng. Nếu không đọc được hoặc kết quả không rõ ràng, hệ thống ghi nhận trạng thái chưa nhận diện được biển số, không tự suy đoán ký tự.
+Cuối cùng, hệ thống tổng hợp thông tin nhận diện và chuyển kết quả đến giao diện để cán bộ quản lý xem xét. Kết quả bao gồm biển số xe nếu nhận diện thành công, hình ảnh bằng chứng và thời điểm phát hiện tương ứng.
+3.6.4 Sơ đồ hoạt động use case trích xuất hình ảnh bằng chứng và thời gian phát hiện
+Hình 3…
+Mô tả sơ đồ hoạt động use case trích xuất hình ảnh bằng chứng và thời gian phát hiện:
+Đầu tiên, cán bộ quản lý yêu cầu phân tích video đã tải lên hệ thống. Hệ thống đọc video, trích xuất các khung hình và đưa từng khung hình vào mô hình YOLO để nhận diện các đối tượng liên quan và phát hiện trường hợp nghi ngờ.
+Nếu phát hiện trường hợp nghi ngờ, hệ thống trích xuất khung hình tương ứng làm hình ảnh bằng chứng, đồng thời xác định thời điểm phát hiện dựa trên vị trí khung hình trong video. Sau đó, hình ảnh bằng chứng và thời điểm phát hiện được liên kết với cùng một trường hợp và chuyển đến bộ tổng hợp kết quả.
+Nếu không phát hiện trường hợp nghi ngờ, hệ thống tiếp tục xử lý các khung hình tiếp theo. Quá trình này được lặp lại cho đến khi video được phân tích hoàn tất.
+Cuối cùng, hệ thống tổng hợp danh sách kết quả và hiển thị hình ảnh bằng chứng cùng thời điểm phát hiện trên giao diện để cán bộ quản lý kiểm tra, đánh giá.
+3.6.5 Sơ đồ hoạt động use case hiển thị kết quả phân tích  
+Hình 3…
+Mô tả sơ đồ hoạt động use case hiển thị kết quả phân tích
+Đầu tiên, cán bộ quản lý yêu cầu hiển thị kết quả phân tích. Hệ thống truy xuất dữ liệu kết quả từ quá trình xử lý video và kiểm tra xem có trường hợp nghi ngờ nào được phát hiện hay không.
+Nếu không có trường hợp nghi ngờ, hệ thống hiển thị thông báo không phát hiện trường hợp nghi ngờ trong video. Nếu có kết quả, hệ thống hiển thị danh sách các trường hợp nghi ngờ kèm thông tin liên quan.
+Tiếp theo, cán bộ quản lý có thể chọn một trường hợp để xem chi tiết. Hệ thống hiển thị hình ảnh bằng chứng, thời điểm phát hiện và biển số xe nếu nhận diện thành công. Nếu không có nhu cầu xem chi tiết, cán bộ quản lý có thể tiếp tục xem danh sách kết quả.
+Sau khi xem xét kết quả, quy trình kết thúc. Chức năng này giúp cán bộ quản lý thuận tiện theo dõi và kiểm tra kết quả phân tích. Các trường hợp do hệ thống phát hiện chỉ mang tính nghi ngờ và cần được kiểm tra trước khi đưa ra kết luận.

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Camera trực tiếp{% endblock %}
+{% block body %}
+<h1>Camera trực tiếp</h1>
+<div class="grid g2" style="grid-template-columns:2fr 1fr">
+  <div class="card">
+    <img class="stream" id="stream" alt="" style="display:none;min-height:240px">
+    <p class="mut" id="idle">Chưa chạy. Chọn nguồn rồi bấm “Bắt đầu”.</p>
+    <p class="mut" id="err" style="color:var(--err)"></p>
+  </div>
+  <div>
+    <div class="card">
+      <label>Nguồn camera</label>
+      <input id="source" value="0" placeholder="0 = webcam, hoặc rtsp://user:pass@ip:554/stream">
+      <p class="mut">Webcam/camera là của <b>máy chạy server</b>. Camera IP: nhập URL RTSP hoặc HTTP.</p>
+      <label>Mô hình</label>
+      <select id="model">
+        {% if 'best' in models %}<option value="best">best.pt</option>{% endif %}
+        {% if 'last' in models %}<option value="last">last.pt</option>{% endif %}
+        {% if models|length==2 %}<option value="both">Cả hai (chậm hơn)</option>{% endif %}
+      </select>
+      <div class="row"><div style="flex:1"><label>Ngưỡng</label><input id="conf" type="number" value="{{ conf }}" step="0.05" min="0.05" max="0.95"></div>
+      <div style="flex:1"><label>Lấy mẫu 1/N</label><input id="stride" type="number" value="{{ stride }}" min="1" max="30"></div></div>
+      <p class="row" style="margin-top:14px"><button id="go">Bắt đầu</button><button id="stop" class="danger" disabled>Dừng</button></p>
+    </div>
+    <div class="card"><h2>Vi phạm trong phiên (<span id="n">0</span>)</h2><div id="list" class="mut">Chưa có.</div>
+      <p id="link" style="display:none"><a id="alink" href="#">Mở kết quả đầy đủ →</a></p></div>
+  </div>
+</div>
+{% endblock %}
+{% block js %}
+<script>
+let timer=null;
+const fd=()=>{const f=new FormData();f.set('source',source.value);f.set('model',model.value);f.set('conf',conf.value);f.set('stride',stride.value);return f};
+function ui(run){go.disabled=run;stop.disabled=!run;stream.style.display=run?'block':'none';idle.style.display=run?'none':'block'}
+go.onclick=async()=>{err.textContent='';const r=await fetch('/live/start',{method:'POST',body:fd()});const j=await r.json();
+  if(!j.ok){err.textContent=j.error;return}ui(true);stream.src='/live/stream?'+Date.now();tick()};
+stop.onclick=async()=>{await fetch('/live/stop',{method:'POST'});setTimeout(tick,600)};
+async function tick(){clearTimeout(timer);try{const s=await (await fetch('/api/live/status')).json();
+  ui(s.running);if(s.error)err.textContent=s.error;n.textContent=s.violations;
+  if(s.analysis_id){link.style.display='block';alink.href='/analysis/'+s.analysis_id}
+  if(s.items.length)list.innerHTML=s.items.map(i=>`<div class="row" style="margin-bottom:8px"><img class="ev thumb" src="/media/${i.image}"><div><b>#${i.index}</b> <span class="plate" style="font-size:14px">${i.plate||'?'}</span><div class="mut">${i.time.toFixed(0)}s</div></div></div>`).join('');
+  if(s.running)timer=setTimeout(tick,2000)}catch(e){timer=setTimeout(tick,3000)}}
+tick();
+</script>
+{% endblock %}

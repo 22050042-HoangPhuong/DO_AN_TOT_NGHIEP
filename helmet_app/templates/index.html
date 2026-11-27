@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="card">
+  <h2>Tải video giao thông lên phân tích</h2>
+  <form action="/upload" method="post" enctype="multipart/form-data" id="upform">
+    <div class="grid g3">
+      <div><label>Video (mp4, avi, mov, mkv, webm)</label><input type="file" name="video" accept="video/*" required></div>
+      <div><label>Mô hình YOLO</label>
+        <select name="model">
+          <option value="both" selected>YOLO11s + MobileNetV3 Re-ID [Khuyên dùng - Chuẩn xác nhất, không nhận nhầm]</option>
+          <option value="best">best_cap_plate.pt (YOLOv8 phân biệt Mũ chuẩn vs Nón lưỡi trai/vải &amp; Biển số)</option>
+          <option value="yolo11s">best_helmet_plate_yolo11s.pt (YOLO11s Google Drive - Nhận diện Biển số cực mạnh)</option>
+          <option value="best_cap">best_cap_plate.pt (Chuyên biệt phân loại Mũ lưỡi trai / Mũ vải)</option>
+          <option value="legacy_3cls">best.pt (Mô hình gốc 3 lớp ban đầu)</option>
+        </select></div>
+      <div class="row" style="align-items:flex-end;flex-wrap:nowrap">
+        <div style="flex:1"><label>Ngưỡng tin cậy (Mặc định 0.8, có thể tuỳ chỉnh)</label><input type="number" name="conf" value="{{ conf }}" min="0.05" max="0.95" step="0.05"></div>
+        <div style="flex:1"><label>Lấy mẫu 1/N khung</label><input type="number" name="stride" value="{{ stride }}" min="1" max="30"></div>
+      </div>
+    </div>
+    <p class="row" style="margin-top:14px"><button id="upbtn">Tải lên &amp; phân tích</button>
+      <span class="mut">Số N càng lớn càng nhanh nhưng dễ bỏ sót xe chạy nhanh.</span></p>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Lịch sử phân tích</h2>
+  {% if analyses %}
+  <table>
+    <tr><th>Video</th><th>Nguồn</th><th>Model</th><th>Trạng thái</th><th>Vi phạm</th><th>Thời gian</th><th></th></tr>
+    {% for a in analyses %}
+    <tr>
+      <td><a href="/analysis/{{ a._id }}">{{ a.video.original_name }}</a></td>
+      <td>{{ 'Camera' if a.source=='live' else 'Video' }}</td>
+      <td>{{ a.model }}</td>
+      <td><span class="tag {{ a.status }}">{{ {'queued':'Đang chờ','processing':'Đang xử lý '+(a.progress|string)+'%','done':'Hoàn tất','error':'Lỗi'}[a.status] }}</span></td>
+      <td><b>{{ a.violations }}</b></td>
+      <td class="mut">{{ a.created_at|dt }}</td>
+      <td><a href="/analysis/{{ a._id }}">Xem →</a></td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}<p class="mut">Chưa có lần phân tích nào. Hãy tải một video lên.</p>{% endif %}
+</div>
+{% endblock %}
+{% block js %}<script>upform.addEventListener('submit',()=>{upbtn.disabled=true;upbtn.textContent='Đang tải lên…'})</script>{% endblock %}

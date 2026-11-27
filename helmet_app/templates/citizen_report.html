@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}Cổng tiếp nhận tin báo phản ánh vi phạm giao thông{% endblock %}
+{% block body %}
+<div class="card">
+  <h2>Cổng Tiếp Nhận Tin Báo Phản Ánh Vi Phạm Giao Thông</h2>
+  <p class="mut">Hệ thống ứng dụng Trí tuệ Nhân tạo (YOLO) và OCR tự động xác minh video ngắn, kiểm tra hành vi không đội nón bảo hiểm và đối soát biển số xe theo phản ánh của người dân.</p>
+
+  <form action="/citizen-report" method="post" enctype="multipart/form-data" id="reportForm">
+    <div class="grid g2">
+      <!-- Cột 1: Thông tin người báo & đối tượng -->
+      <div>
+        <h3 style="font-size:15px;margin-bottom:6px">1. Thông tin người báo tin &amp; người bị phản ánh</h3>
+        
+        <label>Họ tên người báo tin (Anh A) <span style="color:var(--err)">*</span></label>
+        <input type="text" name="reporter_name" placeholder="Ví dụ: Nguyễn Văn A" value="Anh A" required>
+
+        <div class="row" style="gap:10px;margin-top:6px">
+          <div style="flex:1">
+            <label>Số điện thoại liên hệ</label>
+            <input type="text" name="reporter_phone" placeholder="0901234567" value="0901234567">
+          </div>
+          <div style="flex:1">
+            <label>Email nhận kết quả xác nhận</label>
+            <input type="email" name="reporter_email" placeholder="anha@example.com">
+          </div>
+        </div>
+
+        <label style="margin-top:14px">Đối tượng có hành vi vi phạm (Anh B) <span style="color:var(--err)">*</span></label>
+        <input type="text" name="suspect_name" placeholder="Ví dụ: Anh B / Người đi xe máy" value="Anh B" required>
+
+        <label style="margin-top:10px">Tên / Loại phương tiện điều khiển (có hoặc không có)</label>
+        <input type="text" name="reported_vehicle" placeholder="Ví dụ: xe Wave, Honda Vision, Exciter..." value="xe Wave">
+
+        <label style="margin-top:10px">Biển số xe quan sát được (có thể để trống nếu không nhìn kịp)</label>
+        <input type="text" name="reported_plate" placeholder="Ví dụ: 59-X1 123.45 hoặc để trống" style="font-weight:600;letter-spacing:0.04em">
+        <span class="mut" style="font-size:12px">Hệ thống sẽ đối chiếu biển số này với biển số thực tế AI đọc được qua OCR.</span>
+      </div>
+
+      <!-- Cột 2: Video bằng chứng & Cấu hình AI -->
+      <div>
+        <h3 style="font-size:15px;margin-bottom:6px">2. Video ngắn bằng chứng &amp; Tham số AI</h3>
+
+        <label>Tệp video ngắn bằng chứng (10s – 60s, định dạng mp4, avi, mov, mkv, webm) <span style="color:var(--err)">*</span></label>
+        <input type="file" name="video" accept="video/*" required style="padding:12px;background:var(--card)">
+
+        <label style="margin-top:14px">Mô hình YOLO phát hiện mũ bảo hiểm &amp; biển số</label>
+        <select name="model">
+          <option value="both" selected>YOLO11s + MobileNetV3 Re-ID [Khuyên dùng - Chuẩn xác nhất, không nhận nhầm]</option>
+          <option value="best">best_cap_plate.pt (YOLOv8 phân biệt Mũ chuẩn vs Nón lưỡi trai/vải &amp; Biển số)</option>
+          <option value="yolo11s">best_helmet_plate_yolo11s.pt (YOLO11s Google Drive - Nhận diện Biển số cực mạnh)</option>
+          <option value="best_cap">best_cap_plate.pt (Chuyên biệt phân loại Mũ lưỡi trai / Mũ vải)</option>
+          <option value="legacy_3cls">best.pt (Mô hình gốc 3 lớp ban đầu)</option>
+        </select>
+
+        <div class="row" style="margin-top:10px">
+          <div style="flex:1">
+            <label>Ngưỡng tin cậy (Mặc định 0.8, có thể tuỳ chỉnh)</label>
+            <input type="number" name="conf" value="{{ conf }}" min="0.05" max="0.95" step="0.05">
+          </div>
+          <div style="flex:1">
+            <label>Lấy mẫu khung hình (1/N)</label>
+            <input type="number" name="stride" value="2" min="1" max="10">
+          </div>
+        </div>
+
+        <div class="step-card" style="margin-top:18px">
+          <h3>Quy trình xử lý tự động 2 bước:</h3>
+          <p class="mut" style="margin:4px 0 0;font-size:13px;line-height:1.5">
+            <b>Bước 1:</b> Quét video xác định có người không đội nón bảo hiểm hay không.<br>
+            <b>Bước 2:</b> Nếu có, AI khoanh vùng biển số và chạy OCR đối soát: báo đúng biển số, sai so với tin báo, hoặc không phát hiện được biển số.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="row" style="margin-top:20px;justify-content:flex-end">
+      <a href="/citizen-reports" class="btn sec" style="margin-right:8px">Xem danh sách tin báo</a>
+      <button type="submit" id="submitBtn">Gửi tin báo &amp; Bắt đầu thẩm định AI</button>
+    </div>
+  </form>
+</div>
+{% endblock %}
+
+{% block js %}
+<script>
+const f = document.getElementById('reportForm');
+const btn = document.getElementById('submitBtn');
+f.addEventListener('submit', () => {
+  btn.disabled = true;
+  btn.textContent = 'Đang tải video & khởi tạo thẩm định AI...';
+});
+</script>
+{% endblock %}

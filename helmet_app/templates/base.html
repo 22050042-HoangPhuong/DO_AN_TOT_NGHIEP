@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Giám sát mũ bảo hiểm{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header><div class="bar">
+  <a class="brand" href="/">Hệ thống Giám sát Mũ bảo hiểm &amp; Biển số xe</a>
+  <nav>
+    <a href="/citizen-report" class="{{ 'on' if request.path.startswith('/citizen-report') }}">Cổng Tin Báo Người Dân</a>
+    <a href="/" class="{{ 'on' if request.path=='/' }}">Phân tích video</a>
+    <a href="/live" class="{{ 'on' if request.path=='/live' }}">Camera trực tiếp</a>
+    <a href="/notifications" class="{{ 'on' if request.path=='/notifications' }}">Thông báo{% if unread %}<span class="badge">{{ unread }}</span>{% endif %}</a>
+  </nav>
+  <span class="mut">CSDL: {{ db_kind }}</span>
+</div></header>
+<main>
+{% with msgs = get_flashed_messages(with_categories=true) %}{% for c,m in msgs %}<div class="flash {{ c }}">{{ m }}</div>{% endfor %}{% endwith %}
+{% block body %}{% endblock %}
+</main>
+<dialog id="zoom"><img id="zoomimg" alt=""></dialog>
+<script>
+document.addEventListener('click',e=>{const t=e.target.closest('img.ev');if(t){zoomimg.src=t.src;zoom.showModal()}else if(e.target===zoom)zoom.close()});
+</script>
+{% block js %}{% endblock %}
+</body></html>
