@@ -1,5 +1,12 @@
 """Hệ thống phát hiện người điều khiển xe máy không đội mũ bảo hiểm + nhận diện biển số.
 Chạy:  python app.py   ->  http://localhost:5000"""
+import sys
+from pathlib import Path
+
+_app_dir = Path(__file__).resolve().parent
+if str(_app_dir) not in sys.path:
+    sys.path.insert(0, str(_app_dir))
+
 import time
 import uuid
 from concurrent.futures import ThreadPoolExecutor
