@@ -1,3 +1,13 @@
+---
+title: He Thong Giam Sat Vi Pham Mu Bao Hiem
+emoji: 🛡️
+colorFrom: blue
+colorTo: cyan
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # Hệ Thống Giám Sát Vi Phạm Mũ Bảo Hiểm & Biển Số Xe Giao Thông
 
 Hệ thống ứng dụng Thị giác Máy tính (AI Computer Vision), học sâu YOLOv8/YOLO11, mô hình Re-Identification (MobileNetV3) và nhận diện ký tự quang học (OCR) để tự động phát hiện, phân tích và lập hồ sơ xử phạt vi phạm giao thông theo quy định tại Nghị định 100/2019/NĐ-CP và Nghị định 123/2021/NĐ-CP.
