@@ -23,7 +23,7 @@ from core.store import store, now
 app = Flask(__name__)
 app.config["SECRET_KEY"] = config.SECRET_KEY
 app.config["MAX_CONTENT_LENGTH"] = config.MAX_UPLOAD_MB * 1024 * 1024
-pool = ThreadPoolExecutor(max_workers=1)  # phân tích lần lượt để không quá tải CPU/GPU
+pool = ThreadPoolExecutor(max_workers=2)  # xử lý đa luồng để không bị nghẽn hàng đợi
 
 ALLOWED = {".mp4", ".avi", ".mov", ".mkv", ".webm", ".m4v"}
 
@@ -250,16 +250,48 @@ def edit_plate(vid):
 @app.post("/analysis/<aid>/delete")
 def delete_analysis(aid):
     a = store.get("analyses", aid) or abort(404)
-    v = store.get("videos", a["video_id"]) or {}
+    v = store.get("videos", a.get("video_id", "")) or {}
     store.delete("violations", {"analysis_id": aid})
     store.delete("analyses", {"_id": aid})
     if v.get("filename"):
-        (config.VIDEO_DIR / v["filename"]).unlink(missing_ok=True)
+        try:
+            (config.VIDEO_DIR / v["filename"]).unlink(missing_ok=True)
+        except Exception:
+            pass
     import shutil
-    shutil.rmtree(config.EVIDENCE_DIR / aid, ignore_errors=True)
-    (config.ANNOTATED_DIR / f"{aid}.mp4").unlink(missing_ok=True)
+    try:
+        shutil.rmtree(config.EVIDENCE_DIR / aid, ignore_errors=True)
+    except Exception:
+        pass
+    try:
+        (config.ANNOTATED_DIR / f"{aid}.mp4").unlink(missing_ok=True)
+    except Exception:
+        pass
     flash("Đã xoá lần phân tích.", "ok")
     return redirect(url_for("index"))
+
+
+@app.post("/citizen-report/<rid>/delete")
+def delete_citizen_report(rid):
+    r = store.get("citizen_reports", rid) or abort(404)
+    store.delete("citizen_reports", {"_id": rid})
+    if r.get("video_filename"):
+        try:
+            (config.VIDEO_DIR / r["video_filename"]).unlink(missing_ok=True)
+        except Exception:
+            pass
+    import shutil
+    try:
+        shutil.rmtree(config.EVIDENCE_DIR / "reports" / rid, ignore_errors=True)
+    except Exception:
+        pass
+    try:
+        (config.ANNOTATED_DIR / f"rep_{rid}.mp4").unlink(missing_ok=True)
+        (config.ANNOTATED_DIR / f"rep_{rid}_raw.mp4").unlink(missing_ok=True)
+    except Exception:
+        pass
+    flash("Đã xoá tin báo phản ánh.", "ok")
+    return redirect(url_for("citizen_reports_list"))
 
 
 # ---------------- F08 PDF ----------------
