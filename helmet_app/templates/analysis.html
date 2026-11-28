@@ -29,7 +29,7 @@
       {% set total_viol_hits = (a.detections.no_helmet or 0) + (a.detections.invalid_helmet or 0) %}
       {% if total_vios > 0 %}
         <div class="confirm-box danger" style="margin:12px 0;padding:12px 14px">
-          <b>KẾT LUẬN THẨM ĐỊNH:</b> Phát hiện <b>{{ total_vios }} trường hợp</b> người điều khiển xe máy <b>VI PHẠM QUY ĐỊNH MŨ BẢO HIỂM</b> (Bao gồm không đội mũ bảo hiểm hoặc đội mũ lưỡi trai/mũ vải không đạt quy chuẩn kỹ thuật theo NĐ 100/2019/NĐ-CP &amp; NĐ 123/2021/NĐ-CP).
+          <b>KẾT LUẬN THẨM ĐỊNH:</b> Phát hiện <b>{{ total_vios }} trường hợp</b> người điều khiển xe máy <b>VI PHẠM QUY ĐỊNH MŨ BẢO HIỂM</b> (Bao gồm không đội mũ bảo hiểm hoặc đội mũ lưỡi trai/mũ vải không đạt quy chuẩn kỹ thuật theo Nghị định 168/2024/NĐ-CP &amp; Luật số 36/2024/QH15).
         </div>
       {% elif total_viol_hits > 0 %}
         <div class="confirm-box" style="margin:12px 0;padding:12px 14px;background:#fff3e0;border-left:4px solid #ff9800;color:#e65100">

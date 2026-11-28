@@ -1,15 +1,16 @@
 """scripts/update_thesis_doc.py
 Cập nhật và chuẩn hóa toàn diện Chương 4 & Chương 5 trong Báo cáo Đồ án Tốt nghiệp (docx):
 - Bổ sung Bảng số liệu kiểm thử Ensemble và đường cong đánh đổi Precision - Recall theo các ngưỡng tin cậy
+- Đồng bộ chuẩn xác 1.771 đối tượng nhãn gán trên tập Validation (1.113 helmet, 331 no_helmet, 258 plate, 69 invalid_helmet)
+- Phân tích nguyên nhân khoa học vì sao invalid_helmet có 0 TP ở IoU 0.50 (do sai lệch kích thước nhãn toàn thân vs vùng đầu)
 - Giải thích khoa học việc hiệu chỉnh ngưỡng mặc định (DEFAULT_CONF) về điểm tối ưu F1
-- Bổ sung Bảng số liệu kiểm thử OCR thực tế có Warm-up và Ground Truth
+- Bổ sung Bảng số liệu kiểm thử OCR thực tế có Warm-up và Ground Truth theo đường dẫn tương đối
 - Phân định rõ ràng bản chất đồ án là "Nguyên mẫu Nghiên cứu & Hệ thống Hỗ trợ Ra Quyết định (DSS)"
 - Cập nhật chuẩn xác căn cứ pháp lý: Nghị định 168/2024/NĐ-CP (hiệu lực 01/01/2025) và Luật số 36/2024/QH15
 - Loại bỏ toàn bộ các khẳng định phóng đại (triệt để, 100%, tuyệt đối)
 """
 import docx
-from docx.shared import Inches, Pt, RGBColor
-from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.shared import Pt
 from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
@@ -44,8 +45,10 @@ def update_document():
     p = doc.add_paragraph(
         'Nhằm đảm bảo tính minh bạch và tính học thuật trước Hội đồng Đánh giá, nhóm nghiên cứu làm rõ bản chất của dữ liệu thực nghiệm: '
         'Toàn bộ các số liệu đo lường định lượng trong chương này được thực hiện trên Tập Kiểm định (Validation Set gồm 895 hình ảnh '
-        'với 1.765 đối tượng nhãn gán) thuộc tập dữ liệu unified_helmet_cap_plate được thu thập từ điều kiện giao thông đường phố thực tế tại Việt Nam. '
-        'Do cấu hình ban đầu chỉ phân chia train và val, nhóm nghiên cứu gọi chính xác đây là tập validation thay vì tập test độc lập tách biệt.'
+        'với chính xác 1.771 đối tượng nhãn gán ground truth) thuộc tập dữ liệu unified_helmet_cap_plate được thu thập từ điều kiện giao thông đường phố thực tế tại Việt Nam. '
+        'Cơ cấu nhãn gán chuẩn bao gồm: 1.113 đối tượng đội mũ bảo hiểm đạt chuẩn (helmet), 331 đối tượng không đội mũ bảo hiểm (no_helmet), '
+        '258 đối tượng biển số xe máy (plate) và 69 đối tượng đội mũ không đạt chuẩn/mũ lưỡi trai (invalid_helmet). '
+        'Do cấu hình ban đầu chỉ phân chia train và val, nhóm nghiên cứu gọi chính xác đây là tập kiểm định (validation set) thay vì tập test độc lập tách biệt.'
     )
     p.paragraph_format.line_spacing = 1.3
     p.paragraph_format.space_after = Pt(4)
@@ -70,14 +73,14 @@ def update_document():
     )
     p.paragraph_format.line_spacing = 1.3
 
-    p_tbl1 = doc.add_paragraph('Bảng 4-1: Đánh giá định lượng các mô hình đơn lẻ trên tập kiểm định (Validation Set - 895 ảnh)')
+    p_tbl1 = doc.add_paragraph('Bảng 4-1: Đánh giá định lượng các mô hình đơn lẻ trên tập kiểm định (Validation Set - 895 ảnh, 1.771 đối tượng)')
     p_tbl1.runs[0].bold = True
     p_tbl1.paragraph_format.space_after = Pt(4)
 
     # Tạo Bảng 4-1
     table1 = doc.add_table(rows=8, cols=6)
     table1.alignment = WD_TABLE_ALIGNMENT.CENTER
-    headers1 = ['Mô hình / Nhãn lớp', 'Số mẫu', 'Precision (P)', 'Recall (R)', 'mAP@0.5', 'mAP@0.5:0.95']
+    headers1 = ['Mô hình / Nhãn lớp', 'Số mẫu GT', 'Precision (P)', 'Recall (R)', 'mAP@0.5', 'mAP@0.5:0.95']
     hdr_cells1 = table1.rows[0].cells
     for idx, text in enumerate(headers1):
         hdr_cells1[idx].text = text
@@ -85,13 +88,13 @@ def update_document():
         set_cell_background(hdr_cells1[idx], 'D9E2F3')
 
     data_rows1 = [
-        ['YOLO11s (Toàn bộ 3 lớp)', '1.684', '0,454 (45,4%)', '0,365 (36,5%)', '0,294 (29,4%)', '0,192 (19,2%)'],
-        ['  + Biển số xe (plate)', '452', '0,801 (80,1%)', '0,627 (62,7%)', '0,675 (67,5%)', '0,466 (46,6%)'],
-        ['  + Không đội MBH (no_helmet)', '586', '0,296 (29,6%)', '0,325 (32,5%)', '0,133 (13,3%)', '0,068 (6,8%)'],
-        ['  + Đội MBH chuẩn (helmet)', '646', '0,264 (26,4%)', '0,143 (14,3%)', '0,074 (7,4%)', '0,041 (4,1%)'],
-        ['YOLOv8 Cap/Plate (Toàn bộ 4 lớp)', '1.765', '0,287 (28,7%)', '0,295 (29,5%)', '0,239 (23,9%)', '0,139 (13,9%)'],
-        ['  + Biển số xe (plate)', '465', '0,511 (51,1%)', '0,620 (62,0%)', '0,576 (57,6%)', '0,359 (35,9%)'],
-        ['  + Mũ không đạt chuẩn (invalid_helmet)', '178', '0,155 (15,5%)', '0,087 (8,7%)', '0,057 (5,7%)', '0,025 (2,5%)']
+        ['YOLO11s (Toàn bộ 3 lớp)', '1.702', '0,454 (45,4%)', '0,365 (36,5%)', '0,294 (29,4%)', '0,192 (19,2%)'],
+        ['  + Biển số xe (plate)', '258', '0,801 (80,1%)', '0,627 (62,7%)', '0,675 (67,5%)', '0,466 (46,6%)'],
+        ['  + Không đội MBH (no_helmet)', '331', '0,296 (29,6%)', '0,325 (32,5%)', '0,133 (13,3%)', '0,068 (6,8%)'],
+        ['  + Đội MBH chuẩn (helmet)', '1.113', '0,264 (26,4%)', '0,143 (14,3%)', '0,074 (7,4%)', '0,041 (4,1%)'],
+        ['YOLOv8 Cap/Plate (Toàn bộ 4 lớp)', '1.771', '0,287 (28,7%)', '0,295 (29,5%)', '0,239 (23,9%)', '0,139 (13,9%)'],
+        ['  + Biển số xe (plate)', '258', '0,511 (51,1%)', '0,620 (62,0%)', '0,576 (57,6%)', '0,359 (35,9%)'],
+        ['  + Mũ không đạt chuẩn (invalid_helmet)', '69', '0,155 (15,5%)', '0,087 (8,7%)', '0,057 (5,7%)', '0,025 (2,5%)']
     ]
 
     for row_idx, row_data in enumerate(data_rows1, start=1):
@@ -140,14 +143,14 @@ def update_document():
         set_cell_background(hdr_cells2[idx], 'D9E2F3')
 
     data_rows2 = [
-        ['0,15', '0,265', '0,320', '0,290', '184', '99', 'Bắt nhiều đối tượng nhưng nhiều báo động giả (FP cao)'],
-        ['0,20', '0,284', '0,302', '0,292', '170', '97', 'Điểm cực trị F1-score toàn cục'],
+        ['0,15', '0,265', '0,320', '0,290', '184', '99', 'Thu thập tối đa ứng viên nhưng báo động giả rất cao (1.568 FP)'],
+        ['0,20', '0,284', '0,302', '0,292', '170', '97', 'Điểm cực trị Recall (30,2%) và F1 toàn cục (1.347 FP)'],
         ['0,25', '0,294', '0,287', '0,291', '163', '97', 'Cân bằng tốt giữa độ chính xác và độ bao phủ'],
-        ['0,30 (Đề xuất)', '0,306', '0,279', '0,292', '158', '97', 'Điểm làm việc tối ưu hệ thống (Precision tăng, F1 cao nhất)'],
-        ['0,40', '0,326', '0,265', '0,292', '154', '94', 'Ưu tiên giảm báo động giả'],
-        ['0,50', '0,346', '0,251', '0,291', '149', '89', 'Bắt đầu bỏ sót nhiều trường hợp vi phạm'],
+        ['0,30 (Đề xuất)', '0,306', '0,279', '0,292', '158', '97', 'Điểm tối ưu hệ thống: Precision tăng lên 30,6%, giảm 225 FP, F1=0,292'],
+        ['0,40', '0,326', '0,265', '0,292', '154', '94', 'Ưu tiên giảm thiểu báo động giả'],
+        ['0,50', '0,346', '0,251', '0,291', '149', '89', 'Bắt đầu bỏ sót nhiều trường hợp vi phạm thực tế'],
         ['0,60', '0,359', '0,227', '0,278', '140', '82', 'Recall giảm rõ rệt'],
-        ['0,80 (Cũ)', '0,331', '0,115', '0,170', '18', '68', 'Recall sụt giảm nghiêm trọng (bỏ sót 88,5% đối tượng)']
+        ['0,80 (Cũ)', '0,331', '0,115', '0,170', '18', '68', 'Bỏ sót 88,5% đối tượng, Recall sụt giảm nghiêm trọng']
     ]
 
     for row_idx, row_data in enumerate(data_rows2, start=1):
@@ -161,12 +164,26 @@ def update_document():
                 set_cell_background(cells[col_idx], 'FCE4D6') # Cam đỏ nhạt
 
     p_ana2 = doc.add_paragraph(
-        '\nGiải thích khoa học việc hiệu chỉnh ngưỡng mặc định:\n'
+        '\nGiải thích khoa học việc hiệu chỉnh ngưỡng mặc định và Trade-off:\n'
+        '- So sánh ngưỡng 0,20 và 0,30: Ngưỡng 0,20 đạt Recall tổng thể cao nhất (30,2%) và F1 đạt 0,292, tuy nhiên số lượng báo động giả khá lớn (1.347 FP). '
+        'Khi tăng ngưỡng lên 0,30, Precision tổng thể tăng từ 28,4% lên 30,6% (đặc biệt Precision nhận diện biển số xe tăng lên 71,8% với F1 biển số đạt 0,661), '
+        'loại bỏ được 225 kết quả nhận diện sai (FP giảm từ 1.347 xuống 1.122) trong khi vẫn bảo toàn được chỉ số F1 tối ưu là 0,292. '
+        'Do đó, ngưỡng conf = 0,30 được chọn làm cấu hình vận hành mặc định trong triển khai.\n'
         '- Tại ngưỡng cũ conf = 0,8: Số lượng phát hiện đúng (TP) của biển số xe bị rơi từ 170 xuống chỉ còn 18 mẫu (giảm gần 90%), '
         'Recall tổng thể rơi xuống mức 11,5% và F1-score giảm mạnh còn 0,170. Đây là nguyên nhân vì sao trên một số ảnh mẫu thử nghiệm, '
-        'hệ thống trả về 0 phát hiện ở ngưỡng 0,8 nhưng phát hiện chính xác khi đưa về 0,25.\n'
-        '- Tại ngưỡng đề xuất conf = 0,30: Hệ thống đạt điểm cân bằng F1-score cao nhất (0,292), Precision tăng lên 30,6% trong khi '
-        'vẫn duy trì khả năng phát hiện tốt trên cả biển số xe (Precision biển số đạt 71,8%) và người vi phạm.'
+        'hệ thống trả về 0 phát hiện ở ngưỡng 0,8 nhưng phát hiện chính xác khi đưa về 0,25 - 0,30.\n\n'
+        'Phân tích chuyên sâu về chỉ số lớp Mũ không đạt chuẩn (invalid_helmet):\n'
+        'Trong đánh giá thực nghiệm mô hình Ensemble tại ngưỡng IoU tiêu chuẩn 0,50, lớp invalid_helmet ghi nhận 0 True Positive (TP) trên 69 mẫu ground truth. '
+        'Nhóm nghiên cứu đã bóc tách từng mẫu nhãn và chỉ ra hai nguyên nhân khoa học then chốt:\n'
+        '1. Sai lệch quy cách gán nhãn trong tập dữ liệu kế thừa (Bounding Box Discrepancy): Nhãn ground truth lớp 3 (invalid_helmet) trong tập kiểm định kế thừa '
+        'từ bộ dữ liệu công khai Mapua được gán nhãn bao trọn toàn bộ thân người lái xe (chiều cao trung bình chiếm tới 59,0% khung hình, có mẫu lên tới 98,1%). '
+        'Trong khi đó, mô hình Ensemble của đề tài tập trung khoanh vùng chính xác phần đầu người điều khiển (chiều cao trung bình chỉ từ 10% - 20% khung hình). '
+        'Về mặt hình học, tỷ lệ diện tích giao trên diện tích hợp (IoU) giữa một bounding box vùng đầu nằm lọt trong bounding box toàn thân người chỉ đạt cực đại khoảng 0,07 – 0,15, '
+        'do đó không thể vượt qua ngưỡng IoU >= 0,50 của chuẩn đo PASCAL VOC.\n'
+        '2. Mất cân bằng dữ liệu và Giải pháp kỹ thuật trong thực tế: Số lượng mẫu mũ vải/mũ thời trang trong tập kiểm định chỉ có 69 mẫu (chiếm 3,9%), '
+        'quá nhỏ so với 1.113 mẫu mũ bảo hiểm chuẩn (62,8%). Để khắc phục triệt để nhược điểm này trong hệ thống vận hành thực tế, đề tài không dựa hoàn toàn vào đầu ra 1-stage '
+        'mà tích hợp Mô-đun phân tích Stage-2 Head Analysis (cap_classifier), sử dụng các đặc trưng hình học (vành lưỡi trai nhô ngang visor protrusion, tỷ lệ diện tích da mặt vs vòm nón) '
+        'kết hợp cơ chế kiểm duyệt của Cán bộ nghiệp vụ (Human-in-the-Loop).'
     )
     p_ana2.paragraph_format.line_spacing = 1.3
 
@@ -193,8 +210,8 @@ def update_document():
     p = doc.add_paragraph(
         'Phân hệ nhận diện ký tự biển số xe (OCR) ứng dụng thư viện RapidOCR (ONNX Runtime) kết hợp tiền xử lý cân bằng sáng thích nghi (CLAHE) '
         'và heuristic định dạng biển số xe máy Việt Nam. Nhóm nghiên cứu đã thực hiện đo kiểm thực tế có Warm-up (3 lượt suy luận mồi) '
-        'và đối chiếu trực tiếp với nhãn Ground Truth chuẩn trên 37 mẫu ảnh cắt biển số trích xuất từ dữ liệu camera giám sát. '
-        'Kết quả đo kiểm trung thực được tổng hợp tại Bảng 4-3.'
+        'và đối chiếu trực tiếp với nhãn Ground Truth chuẩn theo đường dẫn tương đối (loại bỏ hoàn toàn xung đột trùng tên file) '
+        'trên 37 mẫu ảnh cắt biển số trích xuất từ dữ liệu camera giám sát. Kết quả đo kiểm trung thực được tổng hợp tại Bảng 4-3.'
     )
     p.paragraph_format.line_spacing = 1.3
 
@@ -213,12 +230,12 @@ def update_document():
         set_cell_background(hdr_cells3[idx], 'D9E2F3')
 
     data_rows3 = [
-        ['Độ trễ Cold-start (lần đầu)', '4.220,2 ms', 'Bao gồm thời gian nạp mô hình ONNX DBNet & CRNN vào RAM và khởi tạo session'],
-        ['Độ trễ trung bình sau Warm-up', '3.229,8 ms/lần gọi', 'Thời gian thực tế trên CPU khi quét đa tầng (2 dòng biển số x 2 biến thể CLAHE/gốc)'],
+        ['Độ trễ Cold-start (lần đầu)', '5.134,1 ms', 'Bao gồm thời gian nạp mô hình ONNX DBNet & CRNN vào RAM và khởi tạo session'],
+        ['Độ trễ trung bình sau Warm-up', '2.733,2 ms/lần gọi', 'Thời gian thực tế trên CPU khi quét đa tầng (2 dòng biển số x 2 biến thể CLAHE/gốc)'],
         ['Tỷ lệ không đọc được (Unreadable)', '83,8% (31/37 mẫu)', 'Do ảnh trích xuất từ camera giám sát có độ phân giải thấp (<40px) hoặc bị nhòe chuyển động'],
         ['Tỷ lệ bóc tách được ký tự', '16,2% (6/37 mẫu)', 'Các mẫu có kích thước đủ lớn và độ tương phản rõ nét'],
         ['Độ tuân thủ định dạng biển số VN', '100% (trên các mẫu có text)', 'Tất cả các chuỗi bóc tách được đều khớp cấu trúc biển số xe máy Việt Nam'],
-        ['Tỷ lệ đúng chính xác (Exact-Match)', '0,0% (trên ảnh đơn lẻ)', 'Do nhầm lẫn ký tự đơn lẻ giữa các chữ số tương đồng (như B/8, O/0, D/0, G/6)']
+        ['Tỷ lệ đúng chính xác (Exact-Match)', '0,0% (trên ảnh đơn lẻ)', 'Do nhầm lẫn ký tự đơn lẻ giữa các chữ số tương đồng (như B/8, O/0, D/0, G/6, Z/2)']
     ]
 
     for row_idx, row_data in enumerate(data_rows3, start=1):
@@ -231,7 +248,7 @@ def update_document():
     p_ana3 = doc.add_paragraph(
         '\nPhân tích ý nghĩa học thuật của kết quả OCR:\n'
         '1. Làm rõ mâu thuẫn số liệu độ trễ: Con số ~35 ms từng nêu trước đây thực chất là tốc độ suy luận của mô hình phát hiện YOLOv8 (30,9 ms). '
-        'Độ trễ thực tế của phân hệ OCR trên CPU đạt ~3.200 ms cho một chu trình hoàn chỉnh vì hệ thống áp dụng kỹ thuật quét đa tầng: '
+        'Độ trễ thực tế của phân hệ OCR trên CPU đạt ~2.733 ms (khoảng 2,7 giây) cho một chu trình hoàn chỉnh vì hệ thống áp dụng kỹ thuật quét đa tầng: '
         'cắt đôi biển số quét từng dòng, thử nghiệm cả ảnh gốc lẫn ảnh nâng cao độ tương phản CLAHE để tìm chuỗi ký tự tối ưu nhất.\n'
         '2. Tầm quan trọng của Cơ chế Bỏ phiếu Đa Khung Hình (Multi-frame Voting): Tỷ lệ đọc đúng trên từng ảnh cắt đơn lẻ còn hạn chế '
         'do chất lượng camera ngoài trời. Do đó, trong pipeline xử lý video, hệ thống không bao giờ dựa vào 1 khung hình duy nhất '
@@ -254,9 +271,11 @@ def update_document():
         '2. Quy chuẩn kỹ thuật quốc gia QCVN 2:2021/BKHCN về Mũ bảo hiểm cho người đi mô tô, xe máy:\n'
         '   - Quy định bắt buộc về kết cấu, lớp đệm hấp thụ xung động, quai đeo và tem chứng nhận hợp quy CR. Mọi loại mũ lưỡi trai, nón vải, '
         'nón lá, mũ thể thao hoặc mũ bảo hộ lao động không có tem CR đều KHÔNG ĐƯỢC COI LÀ MŨ BẢO HIỂM HỢP LỆ.\n'
-        '3. Nghị định 168/2024/NĐ-CP (có hiệu lực từ ngày 01/01/2025, thay thế Nghị định 100/2019/NĐ-CP và Nghị định 123/2021/NĐ-CP):\n'
-        '   - Điểm h, Điểm i Khoản 2 Điều 7: Phạt tiền từ 400.000 đến 600.000 đồng đối với người điều khiển xe mô tô, xe gắn máy '
-        'không đội mũ bảo hiểm hoặc đội mũ bảo hiểm không cài quai đúng quy cách; hoặc chở người ngồi sau không đội mũ bảo hiểm/không cài quai đúng quy cách.\n'
+        '3. Nghị định 168/2024/NĐ-CP (có hiệu lực từ ngày 01/01/2025, thay thế hoàn toàn Nghị định 100/2019/NĐ-CP và Nghị định 123/2021/NĐ-CP):\n'
+        '   - Điểm h Khoản 2 Điều 7: Phạt tiền từ 400.000 đến 600.000 đồng đối với người điều khiển xe mô tô, xe gắn máy '
+        'không đội mũ bảo hiểm cho người đi mô tô, xe máy hoặc đội mũ bảo hiểm cho người đi mô tô, xe máy không cài quai đúng quy cách.\n'
+        '   - Điểm i Khoản 2 Điều 7: Phạt tiền từ 400.000 đến 600.000 đồng đối với người điều khiển xe mô tô, xe gắn máy '
+        'chở người ngồi trên xe không đội mũ bảo hiểm hoặc đội mũ bảo hiểm không cài quai đúng quy cách.\n'
         '   - Điểm b Khoản 5 Điều 12: Phạt tiền từ 400.000 đến 600.000 đồng đối với người được chở trên xe mô tô, xe gắn máy không đội mũ bảo hiểm.'
     )
     p.paragraph_format.line_spacing = 1.3

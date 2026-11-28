@@ -77,11 +77,18 @@
     "inference_speed_ms": 30.9
   },
   "OCR_Evaluation": {
-    "engine": "RapidOCR (ONNX Runtime) + Vietnam Plate Heuristic",
-    "total_test_samples": 38,
-    "text_detected_rate": 0.184,
-    "valid_format_rate": 0.857,
-    "avg_inference_ms": 3460.5
+    "engine": "RapidOCR (ONNX Runtime) + CLAHE + Vietnam Plate Heuristic",
+    "device": "CPU (Intel Core i5-13420H)",
+    "warmup_applied": true,
+    "total_test_samples": 37,
+    "samples_with_ground_truth": 37,
+    "text_detected_rate": 0.162,
+    "unreadable_rate": 0.838,
+    "exact_match_accuracy": 0.0,
+    "similar_match_rate_ge_65": 0.054,
+    "avg_inference_warmup_ms": 2733.2,
+    "cold_start_ms": 5134.1,
+    "academic_note": "Kết quả đo lường có Ground Truth theo đường dẫn tương đối trên 37 mẫu ảnh cắt biển số từ video camera giao thông thực tế. Độ trễ trung bình sau warm-up đạt ~2.73s/ảnh trên CPU do quy trình nhận diện đa tầng trên 2 dòng biển số xe máy."
   },
   "Training_Log_YOLOv8n_Epoch4_Reference": {
     "source": "runs/train/unified_helmet_cap_plate_v1/results.csv",

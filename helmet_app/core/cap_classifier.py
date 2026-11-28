@@ -8,11 +8,7 @@ Hỗ trợ phân biệt giữa:
 Quy tắc thẩm định:
 - Ưu tiên bảo vệ mũ bảo hiểm đạt chuẩn (đặc biệt là mũ nửa đầu phổ biến ở VN để lộ tai/cổ).
 - Chỉ thẩm định phân loại chi tiết cho các trường hợp đã được mô hình sơ bộ xác định là vi phạm.
-"""
-
-QUY TẮC AN TOÀN TUYỆT ĐỐI:
 - Tuyệt đối không biến Mũ bảo hiểm đạt chuẩn (đặc biệt là mũ nửa đầu phổ biến ở VN để lộ tai/cổ) thành vi phạm!
-- Chỉ thẩm định phân loại chi tiết (Mũ lưỡi trai vs Đầu trần) cho các trường hợp đã được mô hình xác định là vi phạm (no_helmet / invalid_helmet), hoặc trường hợp nghi vấn có vành lưỡi trai nhô rõ rệt.
 """
 import cv2
 import numpy as np
