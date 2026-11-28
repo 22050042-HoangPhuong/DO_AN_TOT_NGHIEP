@@ -170,8 +170,28 @@ def index():
     analyses = [a for a in store.find("analyses", sort=("created_at", -1), limit=50)]
     for a in analyses:
         a["video"] = store.get("videos", a["video_id"]) or {}
+
+    # Thống kê tổng quan phục vụ Dashboard
+    all_analyses = store.find("analyses")
+    citizen_reports = store.find("citizen_reports")
+    total_analyses = len(all_analyses)
+    total_violations = sum(a.get("violations", 0) for a in all_analyses)
+    total_citizen_reports = len(citizen_reports)
+    verified_citizen_violations = len([r for r in citizen_reports if r.get("status") == "verified_violation"])
+    total_system_violations = total_violations + verified_citizen_violations
+    processed_reports = len([r for r in citizen_reports if r.get("status") in ("verified_violation", "rejected_no_violation")])
+    audit_rate = int((processed_reports / total_citizen_reports * 100)) if total_citizen_reports else 100
+
+    stats = {
+        "total_analyses": total_analyses,
+        "total_system_violations": total_system_violations,
+        "total_citizen_reports": total_citizen_reports,
+        "verified_citizen_violations": verified_citizen_violations,
+        "audit_rate": audit_rate
+    }
+
     return render_template("index.html", analyses=analyses, models=detector.available_models(),
-                           conf=config.DEFAULT_CONF, stride=config.DEFAULT_STRIDE)
+                           conf=config.DEFAULT_CONF, stride=config.DEFAULT_STRIDE, stats=stats)
 
 
 @app.post("/upload")

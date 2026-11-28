@@ -1,5 +1,32 @@
 {% extends "base.html" %}
 {% block body %}
+<!-- 4 THẺ THỐNG KÊ DASHBOARD TỔNG QUAN -->
+<div class="grid g4" style="margin-bottom:20px">
+  <div class="stat-card pri">
+    <div class="stat-label">Tổng video đã phân tích</div>
+    <div class="stat-val" style="color:var(--pri)">{{ stats.total_analyses }}</div>
+    <div class="stat-sub">Phân tích từ camera và video tải lên</div>
+  </div>
+
+  <div class="stat-card danger">
+    <div class="stat-label">Vi phạm phát hiện</div>
+    <div class="stat-val" style="color:var(--err)">{{ stats.total_system_violations }}</div>
+    <div class="stat-sub">Không đội mũ hoặc mũ sai quy chuẩn NĐ 100 &amp; 123</div>
+  </div>
+
+  <div class="stat-card warn">
+    <div class="stat-label">Tin báo người dân</div>
+    <div class="stat-val" style="color:var(--warn)">{{ stats.total_citizen_reports }}</div>
+    <div class="stat-sub">Đã xác minh vi phạm: <b>{{ stats.verified_citizen_violations }}</b> hồ sơ</div>
+  </div>
+
+  <div class="stat-card ok">
+    <div class="stat-label">Tỷ lệ thẩm định AI</div>
+    <div class="stat-val" style="color:var(--ok)">{{ stats.audit_rate }}%</div>
+    <div class="stat-sub">Tự động đối chiếu video &amp; bóc tách bằng chứng</div>
+  </div>
+</div>
+
 <div class="card">
   <h2>Tải video giao thông lên phân tích</h2>
   <form action="/upload" method="post" enctype="multipart/form-data" id="upform">
