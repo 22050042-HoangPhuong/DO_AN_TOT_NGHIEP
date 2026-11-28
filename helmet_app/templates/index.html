@@ -5,7 +5,7 @@
   <div class="stat-card pri">
     <div class="stat-label">Tổng video đã phân tích</div>
     <div class="stat-val" style="color:var(--pri)">{{ stats.total_analyses }}</div>
-    <div class="stat-sub">Phân tích từ camera và video tải lên</div>
+    <div class="stat-sub">Phân tích từ video giám sát &amp; phạt nguội</div>
   </div>
 
   <div class="stat-card danger">
@@ -54,11 +54,10 @@
   <h2>Lịch sử phân tích</h2>
   {% if analyses %}
   <table>
-    <tr><th>Video</th><th>Nguồn</th><th>Model</th><th>Trạng thái</th><th>Vi phạm</th><th>Thời gian</th><th></th></tr>
+    <tr><th>Video</th><th>Mô hình</th><th>Trạng thái</th><th>Vi phạm</th><th>Thời gian</th><th></th></tr>
     {% for a in analyses %}
     <tr>
       <td><a href="/analysis/{{ a._id }}">{{ a.video.original_name }}</a></td>
-      <td>{{ 'Camera' if a.source=='live' else 'Video' }}</td>
       <td>{{ a.model }}</td>
       <td><span class="tag {{ a.status }}">{{ {'queued':'Đang chờ','processing':'Đang xử lý '+(a.progress|string)+'%','done':'Hoàn tất','error':'Lỗi'}[a.status] }}</span></td>
       <td><b>{{ a.violations }}</b></td>

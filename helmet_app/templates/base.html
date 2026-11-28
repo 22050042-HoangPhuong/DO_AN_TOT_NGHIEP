@@ -11,7 +11,6 @@
   <nav>
     <a href="/citizen-report" class="{{ 'on' if request.path.startswith('/citizen-report') }}">Cổng tiếp nhận thông tin</a>
     <a href="/" class="{{ 'on' if request.path=='/' }}">Phân tích video</a>
-    <a href="/live" class="{{ 'on' if request.path=='/live' }}">Camera trực tiếp</a>
     <a href="/notifications" class="{{ 'on' if request.path=='/notifications' }}">Thông báo{% if unread %}<span class="badge">{{ unread }}</span>{% endif %}</a>
   </nav>
   <span class="mut">CSDL: {{ db_kind }}</span>

@@ -17,7 +17,6 @@ from flask import (Flask, Response, abort, flash, jsonify, redirect, render_temp
 
 import config
 from core import citizen_pipeline, detector, notify, pipeline, report
-from core.live import live
 from core.store import store, now
 
 app = Flask(__name__)
@@ -338,44 +337,6 @@ def notifications():
 @app.route("/api/unread")
 def api_unread():
     return jsonify({"unread": len(store.find("notifications", {"read": False}))})
-
-
-# ---------------- F10 camera trực tiếp ----------------
-@app.route("/live")
-def live_page():
-    return render_template("live.html", models=detector.available_models(), conf=config.DEFAULT_CONF,
-                           stride=config.DEFAULT_STRIDE)
-
-
-@app.post("/live/start")
-def live_start():
-    try:
-        live.start(request.form.get("source", "0"), request.form.get("model", "best"),
-                   float(request.form.get("conf", config.DEFAULT_CONF)), int(request.form.get("stride", config.DEFAULT_STRIDE)))
-    except Exception as e:  # noqa
-        return jsonify({"ok": False, "error": str(e)}), 400
-    return jsonify({"ok": True})
-
-
-@app.post("/live/stop")
-def live_stop():
-    live.stop()
-    return jsonify({"ok": True})
-
-
-@app.route("/live/stream")
-def live_stream():
-    return Response(live.mjpeg(), mimetype="multipart/x-mixed-replace; boundary=frame")
-
-
-@app.route("/api/live/status")
-def live_status():
-    s = live.status()
-    s["items"] = []
-    if s["analysis_id"]:
-        s["items"] = [{"index": x["index"], "plate": x.get("plate"), "image": x["image"], "time": x["time_sec"]}
-                      for x in store.find("violations", {"analysis_id": s["analysis_id"]}, sort=("index", -1), limit=20)]
-    return jsonify(s)
 
 
 if __name__ == "__main__":

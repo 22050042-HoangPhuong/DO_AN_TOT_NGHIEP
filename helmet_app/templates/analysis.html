@@ -23,7 +23,7 @@
       <video id="vid" controls preload="metadata" src="/media/{{ a.annotated_video }}"></video>
     {% elif v.filename %}
       <video id="vid" controls preload="metadata" src="/media/videos/{{ v.filename }}"></video>
-    {% else %}<p class="mut">Phiên camera trực tiếp – không lưu video.</p>{% endif %}
+    {% endif %}
     {% if a.detections %}
       {% set total_vios = vios|length %}
       {% set total_viol_hits = (a.detections.no_helmet or 0) + (a.detections.invalid_helmet or 0) %}
