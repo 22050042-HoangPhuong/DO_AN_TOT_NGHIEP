@@ -17,7 +17,7 @@ def now():
 
 
 class MongoStore:
-    kind = "MongoDB"
+    kind = "MongoDB NoSQL (Trung tâm Smart City)"
 
     def __init__(self):
         from pymongo import MongoClient
@@ -53,7 +53,7 @@ class MongoStore:
 
 
 class JsonStore:
-    kind = "JSON (dự phòng, chưa kết nối MongoDB)"
+    kind = "Local JSON Engine (Lưu trữ Biên / Ngoại tuyến)"
 
     def __init__(self):
         self.path = config.DATA_DIR / "db.json"

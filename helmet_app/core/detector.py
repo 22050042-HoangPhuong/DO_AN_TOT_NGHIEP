@@ -1,8 +1,10 @@
 """core/detector.py
 Nạp các model YOLO và thực hiện phát hiện đối tượng:
-- Chế độ "best" / "both" / "ensemble": Sử dụng YOLO11s (mô hình tối ưu nhất trên dữ liệu giao thông Việt Nam).
-- Giải quyết triệt để xung đột giữa mũ và không mũ bằng Cross-Class Head NMS.
-- Lọc bỏ hoàn toàn các phát hiện lỗi, đảm bảo độ chính xác cao nhất.
+- Chế độ "best" / "yolo11s": Sử dụng YOLO11s tối ưu độ chính xác trên dữ liệu giao thông Việt Nam (3 lớp).
+- Chế độ "best_cap": Sử dụng mô hình chuyên sâu phân biệt mũ lưỡi trai / nón vải (4 lớp).
+- Chế độ "both" / "ensemble": Ensemble song song cả 2 mô hình (YOLO11s + YOLOv8 Cap/Plate),
+  tổng hợp phát hiện bằng Batched NMS và Cross-Class Head NMS.
+- Giải quyết triệt để xung đột giữa mũ, không mũ và nón vải bằng Cross-Class Head NMS.
 """
 import os
 import threading
@@ -37,19 +39,27 @@ def _run(model, frame, conf):
     return b.xyxy.cpu(), b.conf.cpu(), b.cls.cpu().long()
 
 
-def detect(frame, mode="best", conf=config.DEFAULT_CONF):
+def detect(frame, mode="both", conf=config.DEFAULT_CONF):
     """
     Phát hiện đối tượng trong frame:
     Gồm mũ bảo hiểm (0), không mũ (1), biển số (2), mũ không chuẩn (3).
-    Sử dụng mô hình YOLO11s chuẩn xác cao nhất.
+    Hỗ trợ chế độ Ensemble song song đa mô hình (YOLO11s + YOLOv8 Cap/Plate).
     """
     if mode in ("both", "ensemble"):
-        # Sử dụng mô hình chuẩn xác cao nhất yolo11s từ Google Drive
-        target_key = "yolo11s" if "yolo11s" in config.MODEL_PATHS and os.path.exists(config.MODEL_PATHS["yolo11s"]) else "best"
+        keys = []
+        # 1. Trọng số YOLO11s (chuyên sâu biển số và mũ chuẩn/không mũ)
+        p11 = config.MODEL_PATHS.get("yolo11s") or config.MODEL_PATHS.get("best")
+        if p11 and os.path.exists(p11):
+            keys.append("yolo11s" if "yolo11s" in config.MODEL_PATHS else "best")
+        # 2. Trọng số YOLOv8 Cap/Plate (chuyên sâu mũ lưỡi trai / nón vải vi phạm)
+        p_cap = config.MODEL_PATHS.get("best_cap")
+        if p_cap and os.path.exists(p_cap):
+            keys.append("best_cap")
+        if not keys:
+            keys = ["best"]
     else:
         target_key = mode if mode in config.MODEL_PATHS and os.path.exists(config.MODEL_PATHS[mode]) else "best"
-
-    keys = [target_key]
+        keys = [target_key]
 
     with _lock:
         outs = [_run(get_model(k), frame, conf) for k in keys]
@@ -61,12 +71,12 @@ def detect(frame, mode="best", conf=config.DEFAULT_CONF):
     if len(boxes) == 0:
         return []
 
-    # 1. NMS theo từng lớp để loại bỏ các box trùng nhau
+    # 1. NMS theo từng lớp để loại bỏ các box trùng nhau giữa các mô hình
     keep = batched_nms(boxes, scores, classes, 0.45)
     boxes, scores, classes = boxes[keep], scores[keep], classes[keep]
 
     # 2. Cross-Class Head NMS: Giải quyết xung đột giữa helmet (0), no_helmet (1), invalid_helmet (3)
-    # Nếu trên cùng 1 vùng đầu xuất hiện cả box helmet và box no_helmet -> Lớp có conf cao hơn sẽ chiến thắng!
+    # Lớp có conf cao hơn trong cùng 1 vùng đầu sẽ được ưu tiên giữ lại
     head_mask = (classes == config.CLS_HELMET) | (classes == config.CLS_NO_HELMET) | (classes == config.CLS_INVALID_HELMET)
     plate_mask = (classes == config.CLS_PLATE)
 
@@ -88,14 +98,12 @@ def detect(frame, mode="best", conf=config.DEFAULT_CONF):
     all_scores = torch.cat([head_scores, plate_scores])
     all_classes = torch.cat([head_classes, plate_classes])
 
-    primary_model = get_model(keys[0])
     std_names = {0: "helmet", 1: "no_helmet", 2: "plate", 3: "invalid_helmet"}
-    names = getattr(primary_model, "names", std_names)
 
     dets = []
     for b, s, c in zip(all_boxes, all_scores, all_classes):
         cid = int(c)
-        cname = names.get(cid, std_names.get(cid, f"class_{cid}"))
+        cname = std_names.get(cid, f"class_{cid}")
         dets.append({
             "cls": cid,
             "name": cname,

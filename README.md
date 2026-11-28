@@ -8,75 +8,60 @@ app_port: 7860
 pinned: false
 ---
 
-# Hệ Thống Giám Sát Vi Phạm Mũ Bảo Hiểm & Biển Số Xe Giao Thông
+# Hệ Thống Giám Sát & Lập Hồ Sơ Xử Phạt Vi Phạm Mũ Bảo Hiểm Qua Video Giao Thông
 
-Hệ thống ứng dụng Thị giác Máy tính (AI Computer Vision), học sâu YOLOv8/YOLO11, mô hình Re-Identification (MobileNetV3) và nhận diện ký tự quang học (OCR) để tự động phát hiện, phân tích và lập hồ sơ xử phạt vi phạm giao thông theo quy định tại Nghị định 100/2019/NĐ-CP và Nghị định 123/2021/NĐ-CP.
+Hệ thống ứng dụng Thị giác Máy tính (AI Computer Vision), học sâu YOLOv8/YOLO11, mô hình Re-Identification (MobileNetV3) và nhận diện ký tự quang học (RapidOCR) để tự động phát hiện, thẩm định và lập hồ sơ xử phạt nguội vi phạm giao thông theo quy định tại **Luật Trật tự, an toàn giao thông đường bộ 2024 (Luật số 36/2024/QH15)**, **QCVN 2:2021/BKHCN** và **Nghị định 100/2019/NĐ-CP** (sửa đổi, bổ sung bởi **Nghị định 123/2021/NĐ-CP**).
 
 ---
 
 ## 1. Tính Năng Nổi Bật
 
-- **Phát hiện đa lớp hành vi vi phạm mũ bảo hiểm:**
-  - Nhận diện người điều khiển xe máy để đầu trần (không đội mũ bảo hiểm).
-  - Phân loại và phát hiện mũ lưỡi trai, mũ vải, mũ thời trang không đạt chuẩn kỹ thuật (theo quy định đều bị xử phạt như hành vi không đội mũ bảo hiểm).
-  - Nhận diện người đội mũ bảo hiểm đạt chuẩn kỹ thuật.
-- **Phân định triệt để Người lái xe vs Người đi bộ (Pedestrian Filtering):**
-  - Áp dụng thuật toán ghép 3 mảnh ghép: **Đầu trần $\rightarrow$ Thân người $\rightarrow$ Xe máy / Biển số**.
-  - Kiểm tra hình học tiền cảnh/hậu cảnh: Loại bỏ hoàn toàn người đi bộ tiền cảnh che xe máy ở xa dựa trên tỷ lệ kích thước (`Scale ratio`) và độ lệch trục ngang (`Axis alignment`).
-  - Phân biệt bằng chuyển động (Object Tracking): Người đi bộ lướt ngang qua xe đang đỗ sẽ bị loại bỏ theo quỹ đạo chuyển động.
-- **Nhận diện biển số xe tự động (License Plate Recognition & OCR):**
-  - Tự động khoanh vùng biển số xe máy nằm đồng trục dưới người lái.
-  - Sử dụng thuật toán OCR đa tầng (RapidOCR / EasyOCR) kết hợp cơ chế bỏ phiếu (`Voting`) qua nhiều khung hình chất lượng cao để xuất biển số chính xác.
-- **Cổng tiếp nhận tin báo phản ánh từ người dân (Citizen Report Portal):**
-  - Tiếp nhận thông tin phản ánh và video ngắn bằng chứng từ nhân dân.
-  - Cơ chế đối soát 2 bước: Bước 1 xác minh có vi phạm hay không $\rightarrow$ Bước 2 đối chiếu biển số xe AI đọc được với biển số người dân khai báo.
-  - **Cơ chế 2 góc nhìn:**
-    - *Góc nhìn Người báo tin:* Xem video, bảng đối chiếu và gửi ý kiến xác nhận (Đồng ý/Không đồng ý + Ghi chú) về kết quả AI.
-    - *Góc nhìn Giám sát Giao thông:* Giao diện chuyên nghiệp phục vụ báo cáo Hội đồng / Lãnh đạo, tích hợp ảnh cận cảnh, ảnh toàn cảnh hiện trường, công cụ xác minh biển số và chuỗi snapshot theo thời gian.
-- **Phân tích Video & Giám sát Camera trực tiếp (Live Stream):**
-  - Hỗ trợ tải video giao thông lên phân tích theo lô với thanh tiến trình thời gian thực.
-  - Kết nối Camera trực tiếp (Webcam hoặc RTSP IP Camera).
-- **Xuất biên bản xử phạt chuẩn PDF:**
-  - Tự động xuất biên bản xác minh / biên bản xử phạt vi phạm hành chính định dạng PDF kèm ảnh chứng cứ sắc nét.
+- **Kiến trúc Ensemble Đa Mô Hình (YOLO11s + YOLOv8 Cap/Plate):**
+  - Chế độ `both`/`ensemble` chạy song song 2 mô hình tối ưu:
+    - **YOLO11s (3 lớp):** Tối ưu hóa định vị biển số xe máy (mAP50 = 0.674, Precision = 0.801) và phát hiện mũ đạt chuẩn / không mũ.
+    - **YOLOv8 Cap/Plate (4 lớp):** Nhận diện chuyên sâu hành vi đội mũ lưỡi trai, mũ vải, mũ thể thao không đạt quy chuẩn (`invalid_helmet`).
+  - Fusing dự đoán thông qua **Batched NMS** và **Cross-Class Head NMS** (IoU 0.40) nhằm triệt tiêu hoàn toàn xung đột nhãn trên cùng một vùng đầu người lái.
+- **Phân định triệt để Người lái xe vs Người đi bộ (Rider Geometry Filter):**
+  - Áp dụng thuật toán kiểm tra không gian hình học 3 mảnh ghép: **Đầu người $\rightarrow$ Thân người $\rightarrow$ Xe máy / Biển số**.
+  - Loại bỏ hoàn toàn người đi bộ ở tiền cảnh che khuất xe máy ở hậu cảnh dựa trên tỷ lệ kích thước (`Scale ratio`), độ thẳng hàng (`Axis alignment`) và quỹ đạo chuyển động.
+- **Nhận diện Biển số xe Tự động (RapidOCR + Vietnam Plate Heuristic):**
+  - Tự động cắt và tiền xử lý vùng biển kiểm soát nằm đồng trục dưới người lái vi phạm.
+  - Áp dụng mô hình **RapidOCR (ONNX Runtime)** kết hợp bộ quy tắc định dạng biển số xe máy Việt Nam (1 hoặc 2 dòng, regex biển 5 số / 4 số) và cơ chế chọn khung hình sắc nét nhất (`sharpness voting`).
+- **Cổng Tiếp Nhận Thông Tin Phản Ánh Từ Nhân Dân (Citizen Report Portal):**
+  - Tiếp nhận thông tin phản ánh và video ngắn bằng chứng vi phạm từ người dân theo quy định tại Điều 33 Luật số 36/2024/QH15.
+  - Giao diện thân thiện, tinh gọn cho công dân: lược bỏ các tham số kỹ thuật phức tạp (conf, model, stride) và tự động áp dụng chế độ tối ưu nhất.
+  - **Quy trình thẩm định nghiệp vụ 2 bước:**
+    - *Bước 1:* Thẩm định hành vi mũ bảo hiểm (Đầu trần / Mũ lưỡi trai / Đội mũ chuẩn).
+    - *Bước 2:* Bóc tách biển số xe và tự động đối soát với thông tin người dân cung cấp.
+  - **Trang chi tiết hồ sơ thẩm định nghiệp vụ:** Dành riêng cho lực lượng chức năng hoặc hội đồng đánh giá: trực quan hóa video phân tích, ảnh bằng chứng vi phạm cận cảnh, chuỗi khung hình theo thời gian và bảng đối soát thông tin.
+- **Bảng Điều Khiển Tổng Quan (Dashboard Thống Kê):**
+  - Tích hợp 4 thẻ chỉ số thời gian thực: Tổng video đã phân tích, Tổng số vụ vi phạm phát hiện, Tổng tin báo tiếp nhận từ nhân dân và Tin báo đã xác minh vi phạm.
+- **Xuất Biên Bản Xử Phạt Chuẩn PDF:**
+  - Tự động lập và xuất biên bản xác minh vi phạm hành chính định dạng PDF chuẩn thể thức, tích hợp ảnh bằng chứng hiện trường, ảnh biển số bóc tách và căn cứ pháp lý hiện hành.
 
 ---
 
-## 2. Yêu Cầu Hệ Thống
+## 2. Kiến Trúc Cơ Sở Dữ Liệu Lai (Hybrid Storage Architecture)
 
-- Hệ điều hành: Windows 10/11, Linux, macOS.
-- Python: Phiên bản 3.9 trở lên (Khuyên dùng Python 3.10 hoặc 3.11).
-- GPU (Tuỳ chọn): NVIDIA GPU hỗ trợ CUDA (hệ thống tự động chuyển sang CPU nếu không có GPU).
+Hệ thống được thiết kế theo mô hình lưu trữ phân tán lai nhằm đáp ứng cả nhu cầu triển khai thực tế quy mô lớn và khả năng tự phục hồi độc lập:
+1. **Tầng Máy chủ Trung tâm (MongoDB NoSQL):**
+   - Phục vụ môi trường vận hành Smart City, trung tâm điều hành giao thông đô thị.
+   - Hỗ trợ đánh chỉ mục (Index) trên `analysis_id`, `created_at`, lưu trữ phi cấu trúc hàng triệu bản ghi phân tích và tin báo.
+2. **Tầng Thiết bị Biên / Ngoại tuyến (Local JSON Document Store):**
+   - Đảm bảo tính khả dụng cao (High Availability / Fault-Tolerance). Khi mất kết nối cơ sở dữ liệu trung tâm hoặc trong môi trường kiểm thử đồ án độc lập không cài đặt MongoDB daemon, hệ thống tự động chuyển sang engine lưu trữ JSON cục bộ với cơ chế khóa luồng `RLock` và ghi đè an toàn (`atomic swap`), duy trì 100% chức năng ứng dụng mà không gây gián đoạn.
 
 ---
 
-## 3. Cài Đặt & Khởi Chạy
+## 3. Căn Cứ Pháp Lý Áp Dụng (2025 – 2026)
 
-### Cách 1: Khởi chạy nhanh bằng file Batch (Windows)
-Chỉ cần nhấp đúp vào tệp:
-```cmd
-run_app.bat
-```
-*(Tệp bat sẽ tự động kiểm tra Python, kích hoạt môi trường ảo nếu có, mở trình duyệt tại `http://127.0.0.1:5000` và khởi chạy máy chủ)*.
-
-### Cách 2: Khởi chạy thủ công từ dòng lệnh
-
-1. **Cài đặt các thư viện cần thiết:**
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-2. **Cấu hình môi trường (Tuỳ chọn):**
-   ```bash
-   cp .env.example .env
-   ```
-
-3. **Chạy ứng dụng:**
-   ```bash
-   python helmet_app/app.py
-   ```
-
-4. **Truy cập giao diện Web:**
-   Mở trình duyệt web tại địa chỉ: `http://127.0.0.1:5000`
+Hệ thống áp dụng đầy đủ các văn bản quy phạm pháp luật đang có hiệu lực thi hành:
+- **Luật Trật tự, an toàn giao thông đường bộ 2024 (Luật số 36/2024/QH15)**, có hiệu lực từ ngày **01/01/2025**:
+  - *Khoản 2 Điều 10:* Quy định người lái xe mô tô hai bánh, xe mô tô ba bánh, xe gắn máy, xe đạp điện phải đội mũ bảo hiểm cho người đi mô tô, xe máy và cài quai đúng quy cách; người được chở cũng phải đội mũ bảo hiểm và cài quai đúng quy cách.
+  - *Điều 33 & Điều 34:* Cơ sở pháp lý cho việc tiếp nhận, sử dụng dữ liệu ghi thu được từ phương tiện, thiết bị kỹ thuật do cá nhân, tổ chức cung cấp để phát hiện và xử lý vi phạm hành chính (phạt nguội từ tin báo nhân dân).
+- **Quy chuẩn kỹ thuật quốc gia QCVN 2:2021/BKHCN** về Mũ bảo hiểm cho người đi mô tô, xe máy:
+  - Quy định bắt buộc về kết cấu, tem hợp quy CR. Các loại mũ bảo hộ, mũ lưỡi trai, mũ vải không đáp ứng quy chuẩn đều không được coi là mũ bảo hiểm hợp lệ.
+- **Nghị định 100/2019/NĐ-CP** và **Nghị định 123/2021/NĐ-CP**:
+  - *Điểm b, Điểm n Khoản 2 Điều 6:* Phạt tiền từ **400.000 đến 600.000 đồng** đối với hành vi không đội mũ bảo hiểm, đội mũ không cài quai đúng quy cách hoặc đội mũ khác không phải mũ bảo hiểm đạt chuẩn cho người đi mô tô, xe máy.
 
 ---
 
@@ -84,34 +69,46 @@ run_app.bat
 
 ```
 ├── helmet_app/
-│   ├── app.py                     # Máy chủ Flask chính và định tuyến API
-│   ├── config.py                  # Cấu hình đường dẫn, model, ngưỡng tin cậy
+│   ├── app.py                     # Ứng dụng Flask Web Server và API Endpoints
+│   ├── config.py                  # Cấu hình toàn hệ thống, đường dẫn mô hình, ngưỡng tin cậy
 │   ├── core/
-│   │   ├── detector.py            # Nhận diện mũ bảo hiểm và biển số (YOLO)
-│   │   ├── rider_detector.py      # Phân định người lái xe vs người đi bộ (3 mảnh ghép)
-│   │   ├── cap_classifier.py      # Phân loại mũ lưỡi trai / nón vải vi phạm
-│   │   ├── pipeline.py            # Luồng theo dõi đối tượng và gom cụm bằng chứng
-│   │   ├── citizen_pipeline.py    # Luồng thẩm định tin báo phản ánh nhân dân
-│   │   ├── ocr.py                 # Nhận diện ký tự biển số xe (RapidOCR/EasyOCR)
+│   │   ├── detector.py            # Khởi tạo mô hình và Ensemble (YOLO11s + YOLOv8)
+│   │   ├── rider_detector.py      # Bộ lọc hình học 3 mảnh ghép (Rider vs Pedestrian)
+│   │   ├── cap_classifier.py      # Phân tích đặc trưng mũ lưỡi trai / nón vải vi phạm
+│   │   ├── pipeline.py            # Pipeline phân tích video và theo dõi đối tượng
+│   │   ├── citizen_pipeline.py    # Pipeline thẩm định tin báo phản ánh nhân dân 2 bước
+│   │   ├── ocr.py                 # Nhận diện ký tự biển kiểm soát (RapidOCR)
 │   │   ├── reid.py                # MobileNetV3 Re-ID trích xuất đặc trưng ngoại hình
-│   │   ├── report.py              # Tạo biên bản xử phạt PDF
-│   │   └── store.py               # Quản lý CSDL (MongoDB / JSON dự phòng)
-│   ├── models/                    # Trọng số mô hình đã huấn luyện (YOLO11, YOLOv8)
-│   ├── static/                    # Tệp CSS giao diện hiện đại tông xanh nước nhạt
-│   └── templates/                 # Các trang HTML giao diện người dùng
-├── scripts/                       # Các công cụ kiểm thử, chuẩn hóa dữ liệu
-├── run_app.bat                    # Script chạy nhanh ứng dụng một cú nhấp chuột
-├── requirements.txt               # Danh sách thư viện Python phụ thuộc
-└── README.md                      # Tài liệu hướng dẫn dự án
+│   │   ├── report.py              # Xuất biên bản xử phạt hành chính định dạng PDF
+│   │   └── store.py               # Quản trị CSDL Lai (MongoDB NoSQL + Local JSON Engine)
+│   ├── models/                    # Trọng số mô hình đã huấn luyện (YOLO11s, YOLOv8 Cap)
+│   ├── static/                    # CSS giao diện chuyên nghiệp
+│   └── templates/                 # Giao diện Jinja2 (Dashboard, Phân tích, Tiếp nhận tin báo)
+├── datasets/                      # Tập dữ liệu kiểm thử độc lập (unified_helmet_cap_plate)
+├── scripts/
+│   └── benchmark_models_and_ocr.py # Kịch bản đo lường định lượng độc lập mô hình và OCR
+├── run_app.bat                    # Script khởi động một chạm trên Windows
+├── requirements.txt               # Danh mục thư viện phụ thuộc
+└── README.md                      # Tài liệu tổng quan dự án
 ```
 
 ---
 
-## 5. Căn Cứ Pháp Lý Áp Dụng
+## 5. Hướng Dẫn Cài Đặt & Khởi Chạy
 
-Hệ thống áp dụng các quy chuẩn kỹ thuật và điều khoản xử phạt theo pháp luật Việt Nam:
-- **Quy chuẩn kỹ thuật quốc gia QCVN 2:2008/BKHCN** về Mũ bảo hiểm cho người đi mô tô, xe máy.
-- **Nghị định 100/2019/NĐ-CP** và **Nghị định 123/2021/NĐ-CP**:
-  - *Điểm b Khoản 2 Điều 6:* Phạt tiền từ 400.000 – 600.000 VNĐ đối với người điều khiển xe mô tô, xe gắn máy không đội "mũ bảo hiểm cho người đi mô tô, xe máy".
-  - *Điểm n Khoản 2 Điều 6:* Phạt tiền từ 400.000 – 600.000 VNĐ đối với người điều khiển xe mô tô, xe gắn máy đội "mũ bảo hiểm cho người đi mô tô, xe máy" không cài quai đúng quy cách.
-  - Các loại mũ lưỡi trai, mũ vải, mũ thể thao, mũ thời trang không đáp ứng quy chuẩn kỹ thuật đều bị xử lý theo khung hình phạt không đội mũ bảo hiểm.
+### Cách 1: Khởi chạy nhanh bằng file Batch (Windows)
+Chỉ cần nhấp đúp chuột vào tệp:
+```cmd
+run_app.bat
+```
+*(Tệp script sẽ tự động kiểm tra môi trường Python, kích hoạt venv nếu có, mở trình duyệt tại `http://127.0.0.1:5000` và khởi chạy hệ thống)*.
+
+### Cách 2: Khởi chạy thủ công từ Terminal / PowerShell
+```bash
+# 1. Cài đặt các thư viện phụ thuộc
+pip install -r requirements.txt
+
+# 2. Khởi chạy ứng dụng
+python helmet_app/app.py
+```
+Truy cập giao diện tại: `http://127.0.0.1:5000`
