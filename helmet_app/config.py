@@ -43,7 +43,7 @@ IMGSZ = int(env("IMGSZ", 640))
 
 # ---- Ngưỡng mặc định ----
 DEFAULT_CONF = float(env("DEFAULT_CONF", 0.8))
-DEFAULT_STRIDE = int(env("DEFAULT_STRIDE", 2))     # phân tích mỗi N khung hình
+DEFAULT_STRIDE = int(env("DEFAULT_STRIDE", 4))     # phân tích mỗi N khung hình (4: cân bằng tốc độ và độ chính xác)
 MIN_HITS = int(env("MIN_HITS", 2))                 # số lần thấy tối thiểu để tính là vi phạm
 TRACK_MAX_AGE = int(env("TRACK_MAX_AGE", 12))      # số khung (đã lấy mẫu) mất dấu thì kết thúc track
 
