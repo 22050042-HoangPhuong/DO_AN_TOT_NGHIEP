@@ -100,7 +100,7 @@ Kết quả thẩm định tin báo #{{ r._id }}
         <div style="font-weight:600;color:var(--pri);margin-bottom:6px">Đang quét video và trích xuất bằng chứng...</div>
         <p class="mut" style="margin:0;font-size:13px;line-height:1.6">
           Hệ thống AI đang phân tích dữ liệu từng khung hình.<br>
-          Bảng đối chiếu kết quả thực tế, biển số OCR và bộ ảnh bằng chứng sẽ tự động hiển thị ngay sau khi AI quét xong 100%.
+          Bảng đối chiếu kết quả thực tế, biển số OCR và hình ảnh bằng chứng vi phạm sẽ tự động hiển thị ngay sau khi AI quét xong 100%.
         </p>
       </div>
     </div>
@@ -259,10 +259,10 @@ Kết quả thẩm định tin báo #{{ r._id }}
           </div>
         </div>
 
-        <!-- Bộ ảnh bằng chứng trích xuất theo thời gian -->
+        <!-- Hình ảnh bằng chứng vi phạm trích xuất theo thời gian -->
         {% if ai.snapshots %}
         <div style="margin-top:20px;border-top:1px solid var(--line);padding-top:14px">
-          <div style="font-size:13px;font-weight:700;color:var(--ink);margin-bottom:10px">Bộ ảnh bằng chứng trích xuất của người này (theo dòng thời gian video):</div>
+          <div style="font-size:13px;font-weight:700;color:var(--ink);margin-bottom:10px">Hình ảnh bằng chứng vi phạm trích xuất (theo dòng thời gian video):</div>
           <div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(220px, 1fr));gap:12px">
             {% for s in ai.snapshots %}
             <div style="border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff">
@@ -427,10 +427,10 @@ Kết quả thẩm định tin báo #{{ r._id }}
         </div>
       </div>
 
-      <!-- Bộ sưu tập các khung hình chụp vi phạm trong video -->
+      <!-- Hình ảnh bằng chứng vi phạm ghi nhận trong video -->
       {% if ai.snapshots %}
       <div style="margin-top:20px;border-top:1px solid var(--line);padding-top:16px">
-        <h3 style="font-size:14px;font-weight:700;color:var(--err);margin-bottom:12px">Bộ sưu tập các khung hình chụp vi phạm trong video:</h3>
+        <h3 style="font-size:14px;font-weight:700;color:var(--err);margin-bottom:12px">Hình ảnh bằng chứng vi phạm ghi nhận trong video:</h3>
         <div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(240px, 1fr));gap:14px">
           {% for s in ai.snapshots %}
           <div style="border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff">

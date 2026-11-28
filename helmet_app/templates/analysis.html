@@ -89,7 +89,7 @@
     <p style="margin:0 0 6px;font-size:14px;line-height:1.6;color:var(--ink)">
       {% if vios|length == 1 %}
         Hệ thống AI xác nhận trong video có <b>DUY NHẤT 1 ĐỐI TƯỢNG</b> điều khiển xe máy <b>VI PHẠM QUY ĐỊNH GIAO THÔNG</b>:
-        <b style="color:var(--err)">{{ vios[0].violation_type }}</b>. Toàn bộ các lần xuất hiện của người này đã được tự động gom cụm và lưu thành bộ ảnh bằng chứng bên dưới.
+        <b style="color:var(--err)">{{ vios[0].violation_type }}</b>. Toàn bộ các lần xuất hiện của người này đã được tự động gom cụm và lưu thành hình ảnh bằng chứng bên dưới.
       {% else %}
         Hệ thống AI xác nhận trong video có <b>{{ vios|length }} ĐỐI TƯỢNG KHÁC NHAU</b> điều khiển xe máy <b>VI PHẠM QUY ĐỊNH GIAO THÔNG</b>. Mỗi đối tượng được lập hồ sơ và lưu giữ các góc chụp bằng chứng độc lập.
       {% endif %}
@@ -198,7 +198,7 @@
       {% if x.snapshots %}
       <div style="border-top:1px solid var(--line);padding:14px 18px;background:var(--card-sub)">
         <h4 style="margin:0 0 12px;font-size:13.5px;color:var(--ink)">
-          Bộ ảnh bằng chứng trích xuất của người này ({{ x.snapshots|length }} khoảnh khắc theo thời gian):
+          Hình ảnh bằng chứng vi phạm trích xuất ({{ x.snapshots|length }} khoảnh khắc theo thời gian):
         </h4>
         <div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(210px, 1fr));gap:12px">
           {% for s in x.snapshots %}

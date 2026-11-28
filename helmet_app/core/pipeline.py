@@ -329,7 +329,7 @@ class Analyzer:
                     "tracks": [tr]
                 })
 
-        # Ghi nhận từng Đối tượng vi phạm vào CSDL và lưu bộ ảnh bằng chứng
+        # Ghi nhận từng Đối tượng vi phạm vào CSDL và lưu hình ảnh bằng chứng
         self.count = len(subjects)
         for sub in subjects:
             sub_idx = sub["index"]
