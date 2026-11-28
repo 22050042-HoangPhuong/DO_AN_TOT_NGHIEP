@@ -50,8 +50,7 @@ def _inject():
 def citizen_report():
     if request.method == "GET":
         return render_template("citizen_report.html",
-                               models=detector.available_models(),
-                               conf=config.DEFAULT_CONF)
+                               stride=config.DEFAULT_STRIDE)
 
     f = request.files.get("video")
     if not f or not f.filename:
@@ -70,14 +69,14 @@ def citizen_report():
     mode = request.form.get("model", "both")
     if mode not in valid_modes:
         mode = "both"
-    conf = min(0.95, max(0.05, float(request.form.get("conf", config.DEFAULT_CONF))))
+    conf = min(0.95, max(0.05, float(request.form.get("conf", 0.8))))
     stride = min(10, max(1, int(request.form.get("stride", config.DEFAULT_STRIDE))))
 
-    reporter_name = request.form.get("reporter_name", "Anh A").strip()
+    reporter_name = request.form.get("reporter_name", "").strip() or "Người báo tin"
     reporter_phone = request.form.get("reporter_phone", "").strip()
     reporter_email = request.form.get("reporter_email", "").strip()
-    suspect_name = request.form.get("suspect_name", "Anh B").strip()
-    reported_vehicle = request.form.get("reported_vehicle", "xe Wave").strip()
+    suspect_name = request.form.get("suspect_name", "").strip() or "Người điều khiển phương tiện"
+    reported_vehicle = request.form.get("reported_vehicle", "").strip() or "Xe máy"
     reported_plate = request.form.get("reported_plate", "").strip().upper()
 
     rep = store.insert("citizen_reports", {
@@ -98,7 +97,7 @@ def citizen_report():
     })
 
     pool.submit(citizen_pipeline.verify_citizen_report, rep["_id"])
-    flash(f"Đã tiếp nhận tin báo #{rep['_id']}. Hệ thống AI đang tiến hành thẩm định...", "ok")
+    flash(f"Đã tiếp nhận thông tin phản ánh #{rep['_id']}. Hệ thống AI đang tiến hành thẩm định...", "ok")
     return redirect(url_for("citizen_report_detail", rid=rep["_id"]))
 
 

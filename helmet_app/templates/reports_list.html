@@ -13,7 +13,7 @@
       <tr>
         <th>Mã tin báo</th>
         <th>Người báo tin</th>
-        <th>Đối tượng (Xe)</th>
+        <th>Số điện thoại</th>
         <th>Biển số báo</th>
         <th>Biển số AI đọc</th>
         <th>Trạng thái biển số</th>
@@ -28,7 +28,7 @@
       <tr>
         <td><a href="/citizen-report/{{ r._id }}"><b>#{{ r._id }}</b></a></td>
         <td>{{ r.reporter_name }}</td>
-        <td><b>{{ r.suspect_name }}</b> ({{ r.reported_vehicle or 'xe máy' }})</td>
+        <td>{{ r.reporter_phone or '-' }}</td>
         <td>{{ r.reported_plate or '-' }}</td>
         <td>
           {% if ai.plate_detected %}

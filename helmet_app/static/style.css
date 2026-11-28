@@ -204,10 +204,55 @@ h2 {
   margin-top: 6px;
   line-height: 1.4;
 }
-.stat-card.pri { border-top: 3px solid var(--pri); }
-.stat-card.danger { border-top: 3px solid var(--err); }
-.stat-card.warn { border-top: 3px solid var(--warn); }
-.stat-card.ok { border-top: 3px solid var(--ok); }
+/* Modern File Upload Dropzone */
+.upload-dropzone {
+  border: 2px dashed var(--line);
+  background: var(--card-sub);
+  border-radius: 12px;
+  padding: 32px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+.upload-dropzone:hover, .upload-dropzone.dragover {
+  border-color: var(--pri);
+  background: var(--pri-subtle);
+  transform: translateY(-1px);
+}
+.upload-icon {
+  width: 44px;
+  height: 44px;
+  color: var(--pri);
+  margin-bottom: 2px;
+}
+.upload-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.upload-hint {
+  font-size: 12.5px;
+  color: var(--mut);
+}
+.upload-selected-file {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: var(--ok-bg);
+  border: 1px solid var(--ok-line);
+  border-radius: 8px;
+  color: var(--ok);
+  font-weight: 600;
+  font-size: 13.5px;
+  margin-top: 6px;
+}
 
 label {
   display: block;

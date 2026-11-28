@@ -154,10 +154,10 @@ def citizen_report_pdf(report_id):
 
     # Bảng 1: Thông tin người dân phản ánh
     rep_info = [
-        ["Người báo tin", rep.get("reporter_name") or "Anh A", "Số điện thoại", rep.get("reporter_phone") or "-"],
-        ["Đối tượng phản ánh", rep.get("suspect_name") or "Anh B", "Email người báo", rep.get("reporter_email") or "-"],
-        ["Phương tiện phản ánh", rep.get("reported_vehicle") or "xe Wave", "Biển số khai báo", rep.get("reported_plate") or "(Không cung cấp)"],
-        ["Tệp video bằng chứng", Paragraph(rep.get("original_video_name") or rep.get("video_filename") or "", P), "Thời điểm nộp", _fmt_dt(rep.get("created_at"))]
+        ["Người báo tin", rep.get("reporter_name") or "Người dân", "Số điện thoại", rep.get("reporter_phone") or "-"],
+        ["Email người báo", rep.get("reporter_email") or "-", "Biển số khai báo", rep.get("reported_plate") or "(Không cung cấp)"],
+        ["Phương tiện ghi nhận", rep.get("reported_vehicle") or "Xe máy", "Thời điểm nộp", _fmt_dt(rep.get("created_at"))],
+        ["Tệp video bằng chứng", Paragraph(rep.get("original_video_name") or rep.get("video_filename") or "", P), "Mã tin báo", f"#{report_id}"]
     ]
     t1 = Table(rep_info, colWidths=[3.8 * cm, 5.0 * cm, 3.6 * cm, 4.6 * cm])
     t1.setStyle(TableStyle([

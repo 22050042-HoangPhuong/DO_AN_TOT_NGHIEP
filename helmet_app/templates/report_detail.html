@@ -51,7 +51,7 @@ Kết quả thẩm định tin báo #{{ r._id }}
         {% elif r.status == 'rejected_no_violation' %}KHÔNG PHÁT HIỆN VI PHẠM
         {% else %}Lỗi xử lý{% endif %}
       </span>
-      <span class="mut" style="margin-left:10px">Người báo tin: <b>{{ r.reporter_name }}</b> · Người bị phản ánh: <b>{{ r.suspect_name }}</b> ({{ r.reported_vehicle or 'xe máy' }})</span>
+      <span class="mut" style="margin-left:10px">Người gửi phản ánh: <b>{{ r.reporter_name }}</b> · SĐT: <b>{{ r.reporter_phone or 'Chưa cung cấp' }}</b></span>
     </div>
     <div class="mut">{{ r.created_at|dt }}</div>
   </div>
@@ -89,8 +89,6 @@ Kết quả thẩm định tin báo #{{ r._id }}
       <div class="kv">
         <div><b>Họ tên người báo</b>{{ r.reporter_name }}</div>
         <div><b>Số điện thoại</b>{{ r.reporter_phone or 'Chưa cung cấp' }}</div>
-        <div><b>Đối tượng bị phản ánh</b>{{ r.suspect_name }}</div>
-        <div><b>Phương tiện phản ánh</b>{{ r.reported_vehicle or 'xe máy' }}</div>
         <div><b>Biển số do người dân báo</b>{% if r.reported_plate %}<span class="plate" style="font-size:14px;padding:2px 8px">{{ r.reported_plate }}</span>{% else %}<span class="mut">(Không nhìn kịp / Để trống)</span>{% endif %}</div>
         <div><b>Thời điểm gửi tin</b>{{ r.created_at|dt }}</div>
       </div>
@@ -156,9 +154,7 @@ Kết quả thẩm định tin báo #{{ r._id }}
         <div class="step-card">
           <h3>Thông tin tin báo ban đầu</h3>
           <div class="kv">
-            <div><b>Người báo tin</b>{{ r.reporter_name }} ({{ r.reporter_phone or 'Không có SĐT' }})</div>
-            <div><b>Đối tượng phản ánh</b>{{ r.suspect_name }}</div>
-            <div><b>Phương tiện khai báo</b>{{ r.reported_vehicle or 'xe máy' }}</div>
+            <div><b>Người báo tin</b>{{ r.reporter_name }} ({{ r.reporter_phone or 'Chưa cung cấp SĐT' }})</div>
             <div><b>Biển số do người dân báo</b>{% if r.reported_plate %}<b>{{ r.reported_plate }}</b>{% else %}<span class="mut">(Chưa cung cấp)</span>{% endif %}</div>
             <div><b>Thời điểm gửi tin</b>{{ r.created_at|dt }}</div>
           </div>

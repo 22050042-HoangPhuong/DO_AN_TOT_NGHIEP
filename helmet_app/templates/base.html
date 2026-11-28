@@ -9,7 +9,7 @@
 <header><div class="bar">
   <a class="brand" href="/">Hệ thống Giám sát Mũ bảo hiểm &amp; Biển số xe</a>
   <nav>
-    <a href="/citizen-report" class="{{ 'on' if request.path.startswith('/citizen-report') }}">Cổng Tin Báo Người Dân</a>
+    <a href="/citizen-report" class="{{ 'on' if request.path.startswith('/citizen-report') }}">Cổng tiếp nhận thông tin</a>
     <a href="/" class="{{ 'on' if request.path=='/' }}">Phân tích video</a>
     <a href="/live" class="{{ 'on' if request.path=='/live' }}">Camera trực tiếp</a>
     <a href="/notifications" class="{{ 'on' if request.path=='/notifications' }}">Thông báo{% if unread %}<span class="badge">{{ unread }}</span>{% endif %}</a>
