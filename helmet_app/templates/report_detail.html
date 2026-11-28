@@ -131,7 +131,7 @@ Kết quả thẩm định tin báo #{{ r._id }}
 
         {% if ai.step1_has_violation %}
           <div class="confirm-box danger" style="margin-top:12px;padding:12px 14px">
-            <b>KẾT LUẬN THẨM ĐỊNH NGHIỆP VỤ:</b> Phát hiện đối tượng điều khiển xe máy <b>VI PHẠM QUY ĐỊNH MŨ BẢO HIỂM</b> theo Luật TT, ATGT đường bộ 2024 (Khoản 2 Điều 10) &amp; Nghị định 100/2019/NĐ-CP, 123/2021/NĐ-CP.
+            <b>KẾT LUẬN THẨM ĐỊNH NGHIỆP VỤ:</b> Phát hiện đối tượng điều khiển xe máy <b>VI PHẠM QUY ĐỊNH MŨ BẢO HIỂM</b> theo Luật TT, ATGT đường bộ 2024 (Khoản 2 Điều 10) &amp; Nghị định 168/2024/NĐ-CP (Điểm h Khoản 2 Điều 7).
           </div>
         {% else %}
           <div class="confirm-box success" style="margin-top:12px;padding:12px 14px">
@@ -188,7 +188,7 @@ Kết quả thẩm định tin báo #{{ r._id }}
         <div class="step-card">
           <h3>Căn cứ pháp lý &amp; Đề xuất xử phạt</h3>
           <div class="mut" style="line-height:1.6">
-            <b>Căn cứ pháp lý:</b> Khoản 2 Điều 10 &amp; Điều 33 Luật Trật tự, an toàn giao thông đường bộ 2024 (Luật số 36/2024/QH15) kết hợp Điểm b, n Khoản 2 Điều 6 Nghị định 100/2019/NĐ-CP (sửa đổi, bổ sung bởi Nghị định 123/2021/NĐ-CP) và QCVN 2:2021/BKHCN.<br>
+            <b>Căn cứ pháp lý:</b> Khoản 2 Điều 10 &amp; Điều 33 Luật Trật tự, an toàn giao thông đường bộ 2024 (Luật số 36/2024/QH15) kết hợp Điểm h, i Khoản 2 Điều 7 Nghị định 168/2024/NĐ-CP (hiệu lực từ 01/01/2025, thay thế NĐ 100 &amp; 123) và QCVN 2:2021/BKHCN.<br>
             <b>Mức phạt tiền:</b> 400.000 – 600.000 VNĐ đối với hành vi không đội mũ bảo hiểm hoặc đội mũ không đạt chuẩn.<br>
             <b>Hình thức:</b> Xử phạt nguội thông qua dữ liệu kỹ thuật số trích xuất từ tin báo phản ánh của nhân dân (theo Điều 33 Luật 36/2024/QH15).
           </div>
@@ -349,11 +349,11 @@ Kết quả thẩm định tin báo #{{ r._id }}
                 <span class="badge-matched">Đội mũ bảo hiểm đạt chuẩn</span>
               {% endif %}
             </div>
-            <div><b>Căn cứ pháp lý</b>{{ ai.violation_legal_basis or 'Luật TT, ATGTĐB 2024 & NĐ 100/2019, NĐ 123/2021/NĐ-CP' }}</div>
+            <div><b>Căn cứ pháp lý</b>{{ ai.violation_legal_basis or 'Luật 36/2024/QH15 & Nghị định 168/2024/NĐ-CP' }}</div>
             <div><b>Độ tin cậy nhận diện</b>{{ '%.0f'|format((ai.confidence_no_helmet or 0)*100) }}%</div>
             <div><b>Số khung hình ghi nhận</b>{{ ai.no_helmet_hits or 0 }} frames</div>
           </div>
-          <p class="mut" style="margin:6px 0 0;font-size:12px">* Căn cứ Luật số 36/2024/QH15, NĐ 100/2019 &amp; NĐ 123/2021/NĐ-CP và QCVN 2:2021/BKHCN, việc đội nón lưỡi trai, nón vải khi điều khiển xe máy đều bị xử phạt như hành vi không đội mũ bảo hiểm (400.000 - 600.000 VNĐ).</p>
+          <p class="mut" style="margin:6px 0 0;font-size:12px">* Căn cứ Luật số 36/2024/QH15, Nghị định 168/2024/NĐ-CP (Điều 7 Khoản 2) và QCVN 2:2021/BKHCN, việc đội nón lưỡi trai, nón vải khi điều khiển xe máy đều bị xử phạt như hành vi không đội mũ bảo hiểm (400.000 - 600.000 VNĐ).</p>
         </div>
 
         <!-- Bước 2: Biển số & Đối soát tin báo -->

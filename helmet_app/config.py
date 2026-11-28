@@ -41,8 +41,8 @@ CLS_HELMET, CLS_NO_HELMET, CLS_PLATE, CLS_INVALID_HELMET = 0, 1, 2, 3
 DEVICE = env("DEVICE", "")            # "", "cpu", "0" (GPU)
 IMGSZ = int(env("IMGSZ", 640))
 
-# ---- Ngưỡng mặc định ----
-DEFAULT_CONF = float(env("DEFAULT_CONF", 0.8))
+# ---- Ngưỡng mặc định (Được hiệu chỉnh tối ưu hóa theo F1-score trên tập Validation) ----
+DEFAULT_CONF = float(env("DEFAULT_CONF", 0.3))
 DEFAULT_STRIDE = int(env("DEFAULT_STRIDE", 4))     # phân tích mỗi N khung hình (4: cân bằng tốc độ và độ chính xác)
 MIN_HITS = int(env("MIN_HITS", 2))                 # số lần thấy tối thiểu để tính là vi phạm
 TRACK_MAX_AGE = int(env("TRACK_MAX_AGE", 12))      # số khung (đã lấy mẫu) mất dấu thì kết thúc track

@@ -204,7 +204,7 @@ def citizen_report_pdf(report_id):
         Paragraph("2. Kết quả phân tích đối chiếu bằng AI", H2),
         t2,
         Spacer(1, 4),
-        Paragraph("<font color='grey'><i>* Căn cứ pháp lý: Khoản 2 Điều 10 Luật Trật tự, an toàn giao thông đường bộ 2024 (Luật số 36/2024/QH15) kết hợp Điểm b, n Khoản 2 Điều 6 Nghị định 100/2019/NĐ-CP (sửa đổi bởi NĐ 123/2021/NĐ-CP) và QCVN 2:2021/BKHCN: Xử phạt 400.000 – 600.000 VNĐ đối với hành vi không đội MBH hoặc đội mũ không đạt chuẩn (mũ lưỡi trai, nón vải, nón thời trang...). Điều 33 Luật số 36/2024/QH15 quy định tiếp nhận dữ liệu kỹ thuật số từ nhân dân phục vụ xử phạt nguội.</i></font>", SM),
+        Paragraph("<font color='grey'><i>* Căn cứ pháp lý: Khoản 2 Điều 10 Luật Trật tự, an toàn giao thông đường bộ 2024 (Luật số 36/2024/QH15) kết hợp Điểm h, i Khoản 2 Điều 7 Nghị định 168/2024/NĐ-CP (có hiệu lực từ 01/01/2025, thay thế NĐ 100/2019 và NĐ 123/2021) và QCVN 2:2021/BKHCN: Phạt tiền từ 400.000 đến 600.000 VNĐ đối với hành vi không đội MBH hoặc đội mũ không đạt chuẩn (mũ lưỡi trai, nón vải, nón thời trang...). Điều 33 Luật số 36/2024/QH15 quy định tiếp nhận dữ liệu kỹ thuật số từ nhân dân phục vụ xử phạt nguội.</i></font>", SM),
         Spacer(1, 6)
     ]
 

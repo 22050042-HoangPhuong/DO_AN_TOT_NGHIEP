@@ -315,13 +315,13 @@ def verify_citizen_report(report_id):
 
         is_cap = best_evidence.get("is_cap_violation", False)
         if is_cap:
-            violation_title = "Đội mũ lưỡi trai / mũ vải không đúng quy chuẩn kỹ thuật (Vi phạm quy định đội MBH theo Luật số 36/2024/QH15 & NĐ 100/2019/NĐ-CP, NĐ 123/2021/NĐ-CP)"
+            violation_title = "Đội mũ lưỡi trai / mũ vải không đúng quy chuẩn kỹ thuật (Nghị định 168/2024/NĐ-CP & Luật số 36/2024/QH15)"
             violation_desc = "ĐỘI MŨ LƯỠI TRAI/MŨ VẢI KHÔNG ĐẠT CHUẨN QCVN 2:2021/BKHCN"
-            violation_legal = "Luật số 36/2024/QH15 (Đ10 K2) & NĐ 100/2019/NĐ-CP, NĐ 123/2021/NĐ-CP (Đ6 K2 Điểm b, n - Phạt 400.000 - 600.000 VNĐ)"
+            violation_legal = "Nghị định 168/2024/NĐ-CP (Đ7 K2 Điểm h) & Luật số 36/2024/QH15 (Đ10 K2) - Phạt 400.000 - 600.000 VNĐ"
         else:
             violation_title = "Không đội mũ bảo hiểm cho người đi mô tô, xe máy (Đầu trần)"
             violation_desc = "KHÔNG ĐỘI MŨ BẢO HIỂM KHI ĐIỀU KHIỂN PHƯƠNG TIỆN"
-            violation_legal = "Luật số 36/2024/QH15 (Đ10 K2) & NĐ 100/2019/NĐ-CP, NĐ 123/2021/NĐ-CP (Đ6 K2 Điểm b - Phạt 400.000 - 600.000 VNĐ)"
+            violation_legal = "Nghị định 168/2024/NĐ-CP (Đ7 K2 Điểm h) & Luật số 36/2024/QH15 (Đ10 K2) - Phạt 400.000 - 600.000 VNĐ"
 
         confirmation_message = (
             f"XÁC NHẬN TIN BÁO VI PHẠM: "

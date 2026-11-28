@@ -68,7 +68,7 @@ def citizen_report():
     mode = request.form.get("model", "both")
     if mode not in valid_modes:
         mode = "both"
-    conf = min(0.95, max(0.05, float(request.form.get("conf", 0.8))))
+    conf = min(0.95, max(0.05, float(request.form.get("conf", config.DEFAULT_CONF))))
     stride = min(10, max(1, int(request.form.get("stride", config.DEFAULT_STRIDE))))
 
     reporter_name = request.form.get("reporter_name", "").strip() or "Người báo tin"

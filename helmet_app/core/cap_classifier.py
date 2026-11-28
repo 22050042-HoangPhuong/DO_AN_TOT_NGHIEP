@@ -1,9 +1,14 @@
 """core/cap_classifier.py
 Mô-đun phân loại phụ (Stage-2 Head Analysis):
-Phân biệt chính xác giữa:
-1. Mũ bảo hiểm đạt chuẩn (QCVN 2:2021/BKHCN) - KHÔNG vi phạm.
-2. Không đội mũ bảo hiểm (đầu trần) - Vi phạm (Luật số 36/2024/QH15 & NĐ 100/2019, 123/2021).
-3. Đội mũ lưỡi trai / nón vải không đạt chuẩn - Vi phạm (Luật số 36/2024/QH15 & NĐ 100/2019, 123/2021).
+Hỗ trợ phân biệt giữa:
+1. Mũ bảo hiểm đạt chuẩn (QCVN 2:2021/BKHCN) - Không tính vi phạm.
+2. Không đội mũ bảo hiểm (đầu trần) - Vi phạm (Luật 36/2024/QH15 & NĐ 168/2024/NĐ-CP).
+3. Đội mũ lưỡi trai / nón vải không đạt chuẩn - Vi phạm (Luật 36/2024/QH15 & NĐ 168/2024/NĐ-CP).
+
+Quy tắc thẩm định:
+- Ưu tiên bảo vệ mũ bảo hiểm đạt chuẩn (đặc biệt là mũ nửa đầu phổ biến ở VN để lộ tai/cổ).
+- Chỉ thẩm định phân loại chi tiết cho các trường hợp đã được mô hình sơ bộ xác định là vi phạm.
+"""
 
 QUY TẮC AN TOÀN TUYỆT ĐỐI:
 - Tuyệt đối không biến Mũ bảo hiểm đạt chuẩn (đặc biệt là mũ nửa đầu phổ biến ở VN để lộ tai/cổ) thành vi phạm!

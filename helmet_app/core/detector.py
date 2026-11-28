@@ -1,10 +1,10 @@
 """core/detector.py
 Nạp các model YOLO và thực hiện phát hiện đối tượng:
-- Chế độ "best" / "yolo11s": Sử dụng YOLO11s tối ưu độ chính xác trên dữ liệu giao thông Việt Nam (3 lớp).
+- Chế độ "best" / "yolo11s": Sử dụng YOLO11s (3 lớp: helmet, no_helmet, plate).
 - Chế độ "best_cap": Sử dụng mô hình chuyên sâu phân biệt mũ lưỡi trai / nón vải (4 lớp).
 - Chế độ "both" / "ensemble": Ensemble song song cả 2 mô hình (YOLO11s + YOLOv8 Cap/Plate),
   tổng hợp phát hiện bằng Batched NMS và Cross-Class Head NMS.
-- Giải quyết triệt để xung đột giữa mũ, không mũ và nón vải bằng Cross-Class Head NMS.
+- Thuật toán Cross-Class Head NMS hỗ trợ phân định nhãn trên cùng vùng đầu người lái xe.
 """
 import os
 import threading

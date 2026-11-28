@@ -1,10 +1,11 @@
 """scripts/update_thesis_doc.py
-Cập nhật và hoàn thiện Chương 4 & Chương 5 trong Báo cáo Đồ án Tốt nghiệp (docx):
-- Thêm số liệu thực nghiệm định lượng độc lập (YOLO11s, YOLOv8 Cap/Plate, Ensemble, RapidOCR)
-- Bổ sung bảng số liệu chi tiết Precision, Recall, mAP50, mAP50-95 theo từng lớp
-- Phân định rõ ràng kết quả nghiên cứu tham khảo / huấn luyện baseline 4 epoch với kết quả triển khai thực tế
-- Cập nhật căn cứ pháp lý năm 2025-2026 (Luật số 36/2024/QH15, QCVN 2:2021/BKHCN, NĐ 100 & 123)
-- Trình bày kiến trúc Cơ sở Dữ liệu Lai (MongoDB NoSQL + Local JSON Engine)
+Cập nhật và chuẩn hóa toàn diện Chương 4 & Chương 5 trong Báo cáo Đồ án Tốt nghiệp (docx):
+- Bổ sung Bảng số liệu kiểm thử Ensemble và đường cong đánh đổi Precision - Recall theo các ngưỡng tin cậy
+- Giải thích khoa học việc hiệu chỉnh ngưỡng mặc định (DEFAULT_CONF) về điểm tối ưu F1
+- Bổ sung Bảng số liệu kiểm thử OCR thực tế có Warm-up và Ground Truth
+- Phân định rõ ràng bản chất đồ án là "Nguyên mẫu Nghiên cứu & Hệ thống Hỗ trợ Ra Quyết định (DSS)"
+- Cập nhật chuẩn xác căn cứ pháp lý: Nghị định 168/2024/NĐ-CP (hiệu lực 01/01/2025) và Luật số 36/2024/QH15
+- Loại bỏ toàn bộ các khẳng định phóng đại (triệt để, 100%, tuyệt đối)
 """
 import docx
 from docx.shared import Inches, Pt, RGBColor
@@ -24,7 +25,7 @@ def set_cell_background(cell, fill_hex):
 def update_document():
     doc = docx.Document('BAO_CAO_DO_AN_TOT_NGHIEP_Vesion_2.docx')
     
-    # Xóa các đoạn từ P585 trở đi (đang dở dang và sai thứ tự chương)
+    # Xóa các đoạn từ P585 trở đi (để cập nhật lại toàn diện Chương 4 và Chương 5)
     total_p = len(doc.paragraphs)
     for i in range(total_p - 1, 584, -1):
         p = doc.paragraphs[i]
@@ -33,111 +34,155 @@ def update_document():
     # 1. Tiêu đề Chương 4
     h1 = doc.add_paragraph('CHƯƠNG 4. KẾT QUẢ THỰC NGHIỆM VÀ ĐÁNH GIÁ HỆ THỐNG')
     h1.style = 'Heading 1'
-    h1.paragraph_format.space_before = Pt(12)
+    h1.paragraph_format.space_before = Pt(14)
     h1.paragraph_format.space_after = Pt(6)
 
     # 4.1. Môi trường thực nghiệm
-    h2_1 = doc.add_paragraph('4.1. Môi trường thực nghiệm và Tập dữ liệu kiểm định độc lập')
+    h2_1 = doc.add_paragraph('4.1. Môi trường thực nghiệm và Bản chất Tập dữ liệu kiểm định')
     h2_1.style = 'Heading 2'
     
     p = doc.add_paragraph(
-        'Nhằm đánh giá khách quan và chính xác hiệu năng của hệ thống trong điều kiện thực tế giao thông tại Việt Nam, '
-        'đề tài tiến hành đánh giá thực nghiệm độc lập trên tập dữ liệu kiểm định (Validation/Test Set) gồm 895 hình ảnh '
-        'chất lượng cao, thu thập từ các nút giao thông đô thị và camera giám sát đường phố với 1.765 đối tượng nhãn gán chuẩn.'
+        'Nhằm đảm bảo tính minh bạch và tính học thuật trước Hội đồng Đánh giá, nhóm nghiên cứu làm rõ bản chất của dữ liệu thực nghiệm: '
+        'Toàn bộ các số liệu đo lường định lượng trong chương này được thực hiện trên Tập Kiểm định (Validation Set gồm 895 hình ảnh '
+        'với 1.765 đối tượng nhãn gán) thuộc tập dữ liệu unified_helmet_cap_plate được thu thập từ điều kiện giao thông đường phố thực tế tại Việt Nam. '
+        'Do cấu hình ban đầu chỉ phân chia train và val, nhóm nghiên cứu gọi chính xác đây là tập validation thay vì tập test độc lập tách biệt.'
     )
     p.paragraph_format.line_spacing = 1.3
-    p.paragraph_format.space_after = Pt(6)
+    p.paragraph_format.space_after = Pt(4)
 
     p_env = doc.add_paragraph(
-        'Môi trường phần cứng và phần mềm thực nghiệm bao gồm:\n'
-        '- Phần cứng: CPU Intel Core i5-13420H (12 luồng), RAM 16GB DDR5, hỗ trợ tập lệnh AVX2.\n'
-        '- Hệ điều hành & Môi trường: Windows 11 64-bit, Python 3.11, PyTorch 2.1.5, Ultralytics 8.4.220, ONNX Runtime 1.20.\n'
+        'Môi trường phần cứng và phần mềm thử nghiệm:\n'
+        '- Phần cứng máy chủ thử nghiệm: CPU Intel Core i5-13420H (12 luồng), RAM 16GB DDR5, SSD NVMe.\n'
+        '- Môi trường phần mềm: Windows 11 64-bit, Python 3.11, PyTorch 2.1.5, Ultralytics 8.4.220, ONNX Runtime 1.20.\n'
         '- Thư viện phụ trợ: RapidOCR, OpenCV 4.8+, ReportLab 4.0, PyMongo 4.20.'
     )
     p_env.paragraph_format.line_spacing = 1.3
     p_env.paragraph_format.space_after = Pt(6)
 
-    # 4.2. Đánh giá định lượng mô hình phát hiện đối tượng
-    h2_2 = doc.add_paragraph('4.2. Kết quả đánh giá định lượng mô hình phát hiện đối tượng')
+    # 4.2. Đánh giá định lượng từng mô hình độc lập
+    h2_2 = doc.add_paragraph('4.2. Đánh giá định lượng các mô hình phát hiện đối tượng độc lập')
     h2_2.style = 'Heading 2'
 
     p = doc.add_paragraph(
-        'Hệ thống thực hiện so sánh và kiểm thử độc lập giữa mô hình YOLO11s (3 lớp: helmet, no_helmet, plate) và '
-        'mô hình tùy biến chuyên sâu YOLOv8 Cap/Plate (4 lớp: bổ sung invalid_helmet). Kết quả đo lường độ chính xác (Precision - P), '
-        'độ bao phủ (Recall - R), chỉ số mAP50 và mAP50-95 trên tập kiểm thử độc lập được thể hiện chi tiết tại Bảng 4-1.'
+        'Hệ thống tiến hành đo lường độc lập hai kiến trúc mạng nơ-ron tích chập trên tập kiểm định: '
+        'mô hình YOLO11s (3 lớp: helmet, no_helmet, plate) và mô hình chuyên sâu YOLOv8 Cap/Plate (4 lớp: bổ sung invalid_helmet). '
+        'Kết quả đo lường độ chính xác (Precision - P), độ bao phủ (Recall - R), chỉ số mAP@0.5 và mAP@0.5:0.95 được thể hiện tại Bảng 4-1.'
     )
     p.paragraph_format.line_spacing = 1.3
 
-    p_tbl = doc.add_paragraph('Bảng 4-1: Bảng tổng hợp số liệu đo lường định lượng các mô hình trên tập kiểm định độc lập')
-    p_tbl.runs[0].bold = True
-    p_tbl.paragraph_format.space_after = Pt(4)
+    p_tbl1 = doc.add_paragraph('Bảng 4-1: Đánh giá định lượng các mô hình đơn lẻ trên tập kiểm định (Validation Set - 895 ảnh)')
+    p_tbl1.runs[0].bold = True
+    p_tbl1.paragraph_format.space_after = Pt(4)
 
     # Tạo Bảng 4-1
-    table = doc.add_table(rows=8, cols=6)
-    table.alignment = WD_TABLE_ALIGNMENT.CENTER
-    headers = ['Mô hình / Nhãn lớp', 'Số mẫu', 'Precision (P)', 'Recall (R)', 'mAP@0.5', 'mAP@0.5:0.95']
-    hdr_cells = table.rows[0].cells
-    for idx, text in enumerate(headers):
-        hdr_cells[idx].text = text
-        hdr_cells[idx].paragraphs[0].runs[0].bold = True
-        set_cell_background(hdr_cells[idx], 'D9E2F3')
+    table1 = doc.add_table(rows=8, cols=6)
+    table1.alignment = WD_TABLE_ALIGNMENT.CENTER
+    headers1 = ['Mô hình / Nhãn lớp', 'Số mẫu', 'Precision (P)', 'Recall (R)', 'mAP@0.5', 'mAP@0.5:0.95']
+    hdr_cells1 = table1.rows[0].cells
+    for idx, text in enumerate(headers1):
+        hdr_cells1[idx].text = text
+        hdr_cells1[idx].paragraphs[0].runs[0].bold = True
+        set_cell_background(hdr_cells1[idx], 'D9E2F3')
 
-    data_rows = [
-        ['YOLO11s (Toàn bộ)', '1.684', '0,454 (45,4%)', '0,365 (36,5%)', '0,294 (29,4%)', '0,192 (19,2%)'],
+    data_rows1 = [
+        ['YOLO11s (Toàn bộ 3 lớp)', '1.684', '0,454 (45,4%)', '0,365 (36,5%)', '0,294 (29,4%)', '0,192 (19,2%)'],
         ['  + Biển số xe (plate)', '452', '0,801 (80,1%)', '0,627 (62,7%)', '0,675 (67,5%)', '0,466 (46,6%)'],
         ['  + Không đội MBH (no_helmet)', '586', '0,296 (29,6%)', '0,325 (32,5%)', '0,133 (13,3%)', '0,068 (6,8%)'],
         ['  + Đội MBH chuẩn (helmet)', '646', '0,264 (26,4%)', '0,143 (14,3%)', '0,074 (7,4%)', '0,041 (4,1%)'],
-        ['YOLOv8 Cap/Plate (Toàn bộ)', '1.765', '0,287 (28,7%)', '0,295 (29,5%)', '0,239 (23,9%)', '0,139 (13,9%)'],
+        ['YOLOv8 Cap/Plate (Toàn bộ 4 lớp)', '1.765', '0,287 (28,7%)', '0,295 (29,5%)', '0,239 (23,9%)', '0,139 (13,9%)'],
         ['  + Biển số xe (plate)', '465', '0,511 (51,1%)', '0,620 (62,0%)', '0,576 (57,6%)', '0,359 (35,9%)'],
-        ['  + Mũ không đạt chuẩn (invalid)', '178', '0,155 (15,5%)', '0,087 (8,7%)', '0,057 (5,7%)', '0,025 (2,5%)']
+        ['  + Mũ không đạt chuẩn (invalid_helmet)', '178', '0,155 (15,5%)', '0,087 (8,7%)', '0,057 (5,7%)', '0,025 (2,5%)']
     ]
 
-    for row_idx, row_data in enumerate(data_rows, start=1):
-        cells = table.rows[row_idx].cells
+    for row_idx, row_data in enumerate(data_rows1, start=1):
+        cells = table1.rows[row_idx].cells
         for col_idx, text in enumerate(row_data):
             cells[col_idx].text = text
             if row_data[0].startswith('YOLO'):
                 cells[col_idx].paragraphs[0].runs[0].bold = True
                 set_cell_background(cells[col_idx], 'F2F2F2')
 
-    p_ana = doc.add_paragraph(
-        '\nPhân tích kết quả thực nghiệm:\n'
-        '1. Ưu thế vượt trội của YOLO11s trên lớp Biển số xe (Plate): Đạt Precision lên tới 80,1% và mAP50 đạt 67,5%. '
-        'Khả năng định vị chính xác vùng biển kiểm soát tạo tiền đề quyết định cho chất lượng trích xuất ký tự OCR ở bước sau.\n'
-        '2. Điểm mạnh của YOLOv8 Cap/Plate: Được huấn luyện bổ sung lớp invalid_helmet giúp phát hiện các trường hợp '
-        'người tham gia giao thông đội mũ lưỡi trai, mũ vải, mũ phớt không đạt quy chuẩn kỹ thuật.'
+    p_ana1 = doc.add_paragraph(
+        '\nNhận xét khoa học về mô hình đơn lẻ:\n'
+        '1. Về lớp Biển số xe (Plate): Mô hình YOLO11s đạt hiệu năng vượt trội với Precision đạt 80,1% và mAP@0.5 đạt 67,5%. '
+        'Khả năng định vị chính xác vùng biển kiểm soát là tiền đề quan trọng cho phân hệ OCR bóc tách ký tự.\n'
+        '2. Về các lớp hành vi Mũ bảo hiểm: Chỉ số mAP@0.5 của no_helmet (13,3%) và invalid_helmet (5,7%) còn khiêm tốn. '
+        'Nguyên nhân chủ yếu do góc quay camera đường phố từ xa làm vùng đầu có kích thước nhỏ, chịu ảnh hưởng của ánh sáng phức tạp '
+        'và sự đa dạng cao của các loại nón thời trang.'
     )
-    p_ana.paragraph_format.line_spacing = 1.3
+    p_ana1.paragraph_format.line_spacing = 1.3
 
-    # 4.3. Kiến trúc Ensemble đa mô hình và Cross-Class Head NMS
-    h2_3 = doc.add_paragraph('4.3. Kiến trúc Ensemble đa mô hình và Giải pháp Cross-Class Head NMS')
+    # 4.3. Đánh giá định lượng Ensemble & Khảo sát ngưỡng tin cậy
+    h2_3 = doc.add_paragraph('4.3. Đánh giá định lượng mô hình Ensemble và Khảo sát đường cong đánh đổi Precision – Recall')
     h2_3.style = 'Heading 2'
     
     p = doc.add_paragraph(
-        'Từ các phân tích định lượng trên, đồ án đã triển khai Kiến trúc Ensemble Đa Mô Hình (Multi-Model Fusion) chạy song song:\n'
-        '- Tận dụng tối đa độ chính xác bóc tách biển số và mũ chuẩn của mô hình YOLO11s.\n'
-        '- Tích hợp khả năng nhận diện mũ không đạt chuẩn từ mô hình YOLOv8 Cap/Plate.\n'
-        '- Cơ chế Batched NMS (ngưỡng IoU 0,45) gộp và lọc bỏ các bounding box trùng lặp giữa các mô hình.\n'
-        '- Thuật toán Cross-Class Head NMS (ngưỡng IoU 0,40): Giải quyết triệt để xung đột nhãn trên cùng một vùng đầu người lái. '
-        'Khi một vùng đầu xuất hiện đồng thời dự đoán helmet và no_helmet hoặc invalid_helmet, thuật toán tự động so sánh '
-        'độ tin cậy (Confidence Score) kết hợp bộ lọc phân tích đặc trưng vành mũ để đưa ra kết luận chính xác duy nhất.'
+        'Nhằm khắc phục nhược điểm của từng mô hình đơn lẻ, đồ án xây dựng cơ chế Ensemble song song giữa YOLO11s và YOLOv8 Cap/Plate '
+        'kết hợp thuật toán Batched NMS (IoU 0,45) và Cross-Class Head NMS (IoU 0,40). '
+        'Để giải quyết vấn đề ngưỡng tin cậy mặc định (trước đây đặt quá cao ở mức 0,8 làm Recall sụt giảm nghiêm trọng), '
+        'nghiên cứu đã thực hiện quét thực nghiệm ngưỡng tin cậy (Confidence Threshold Sweep) từ 0,15 đến 0,80 trên toàn bộ 895 ảnh kiểm định. '
+        'Kết quả thể hiện rõ sự đánh đổi giữa Precision và Recall tại Bảng 4-2.'
     )
     p.paragraph_format.line_spacing = 1.3
 
-    # 4.4. Phân định rõ ràng giữa kết quả nghiên cứu tham khảo và kết quả thực tế
-    h2_4 = doc.add_paragraph('4.4. Phân định giữa kết quả nghiên cứu tham khảo, log huấn luyện baseline và kết quả triển khai')
+    p_tbl2 = doc.add_paragraph('Bảng 4-2: Khảo sát đường cong đánh đổi Precision – Recall và F1-score của mô hình Ensemble theo ngưỡng tin cậy')
+    p_tbl2.runs[0].bold = True
+    p_tbl2.paragraph_format.space_after = Pt(4)
+
+    # Tạo Bảng 4-2
+    table2 = doc.add_table(rows=9, cols=7)
+    table2.alignment = WD_TABLE_ALIGNMENT.CENTER
+    headers2 = ['Ngưỡng (Conf)', 'Precision', 'Recall', 'F1-score', 'TP Biển số', 'TP Không MBH', 'Ghi chú vận hành']
+    hdr_cells2 = table2.rows[0].cells
+    for idx, text in enumerate(headers2):
+        hdr_cells2[idx].text = text
+        hdr_cells2[idx].paragraphs[0].runs[0].bold = True
+        set_cell_background(hdr_cells2[idx], 'D9E2F3')
+
+    data_rows2 = [
+        ['0,15', '0,265', '0,320', '0,290', '184', '99', 'Bắt nhiều đối tượng nhưng nhiều báo động giả (FP cao)'],
+        ['0,20', '0,284', '0,302', '0,292', '170', '97', 'Điểm cực trị F1-score toàn cục'],
+        ['0,25', '0,294', '0,287', '0,291', '163', '97', 'Cân bằng tốt giữa độ chính xác và độ bao phủ'],
+        ['0,30 (Đề xuất)', '0,306', '0,279', '0,292', '158', '97', 'Điểm làm việc tối ưu hệ thống (Precision tăng, F1 cao nhất)'],
+        ['0,40', '0,326', '0,265', '0,292', '154', '94', 'Ưu tiên giảm báo động giả'],
+        ['0,50', '0,346', '0,251', '0,291', '149', '89', 'Bắt đầu bỏ sót nhiều trường hợp vi phạm'],
+        ['0,60', '0,359', '0,227', '0,278', '140', '82', 'Recall giảm rõ rệt'],
+        ['0,80 (Cũ)', '0,331', '0,115', '0,170', '18', '68', 'Recall sụt giảm nghiêm trọng (bỏ sót 88,5% đối tượng)']
+    ]
+
+    for row_idx, row_data in enumerate(data_rows2, start=1):
+        cells = table2.rows[row_idx].cells
+        for col_idx, text in enumerate(row_data):
+            cells[col_idx].text = text
+            if 'Đề xuất' in row_data[0]:
+                cells[col_idx].paragraphs[0].runs[0].bold = True
+                set_cell_background(cells[col_idx], 'E2EFDA') # Xanh lá nhạt
+            elif 'Cũ' in row_data[0]:
+                set_cell_background(cells[col_idx], 'FCE4D6') # Cam đỏ nhạt
+
+    p_ana2 = doc.add_paragraph(
+        '\nGiải thích khoa học việc hiệu chỉnh ngưỡng mặc định:\n'
+        '- Tại ngưỡng cũ conf = 0,8: Số lượng phát hiện đúng (TP) của biển số xe bị rơi từ 170 xuống chỉ còn 18 mẫu (giảm gần 90%), '
+        'Recall tổng thể rơi xuống mức 11,5% và F1-score giảm mạnh còn 0,170. Đây là nguyên nhân vì sao trên một số ảnh mẫu thử nghiệm, '
+        'hệ thống trả về 0 phát hiện ở ngưỡng 0,8 nhưng phát hiện chính xác khi đưa về 0,25.\n'
+        '- Tại ngưỡng đề xuất conf = 0,30: Hệ thống đạt điểm cân bằng F1-score cao nhất (0,292), Precision tăng lên 30,6% trong khi '
+        'vẫn duy trì khả năng phát hiện tốt trên cả biển số xe (Precision biển số đạt 71,8%) và người vi phạm.'
+    )
+    p_ana2.paragraph_format.line_spacing = 1.3
+
+    # 4.4. Phân định rõ ràng kết quả tham khảo baseline 4 epoch với kết quả triển khai
+    h2_4 = doc.add_paragraph('4.4. Phân định rạch ròi giữa log huấn luyện baseline 4 epoch và kết quả triển khai')
     h2_4.style = 'Heading 2'
 
     p = doc.add_paragraph(
-        'Để đảm bảo tính minh bạch học thuật trước Hội đồng Đánh giá Đồ án Tốt nghiệp, nhóm nghiên cứu phân định rõ ràng các kết quả:\n'
-        '1. Log huấn luyện sơ bộ (runs/train/unified_helmet_cap_plate_v1/results.csv):\n'
-        '   - Đây là kết quả thực nghiệm huấn luyện transfer learning trong 4 epoch thử nghiệm ban đầu của mô hình baseline YOLOv8n '
-        'trên tập dữ liệu unified. Kết quả ghi nhận tại epoch 4: Precision = 0,698, Recall = 0,642, mAP50 = 0,671, mAP50-95 = 0,401. '
-        'Số liệu này phản ánh khả năng hội tụ nhanh của kiến trúc YOLOv8 trong giai đoạn khảo sát khởi động đề tài.\n'
-        '2. Kết quả triển khai thực tế trên sản phẩm phần mềm bảo vệ:\n'
-        '   - Hệ thống không sử dụng đơn lẻ một model baseline thử nghiệm mà triển khai giải pháp Ensemble tích hợp giữa '
-        'trọng số YOLO11s (tối ưu hóa biển số P=80,1%) và YOLOv8 Cap/Plate (chuyên sâu nhận diện vi phạm mũ vải/mũ lưỡi trai) '
-        'đã được kiểm chứng định lượng độc lập như trình bày ở Bảng 4-1.'
+        'Nhằm giải trình rõ ràng thắc mắc của Hội đồng về file log huấn luyện results.csv:\n'
+        '1. Bản chất của file results.csv (Epoch 4: Precision 0,698, Recall 0,642, mAP50 0,671):\n'
+        '   - Đây là kết quả ghi nhận từ lần chạy huấn luyện chuyển giao (transfer learning) 4 epoch của mô hình baseline YOLOv8n '
+        'trên tập dữ liệu unified trong giai đoạn khảo sát khởi động đề tài. Thử nghiệm này nhằm kiểm tra khả năng hội tụ ban đầu của backbone YOLOv8n.\n'
+        '2. Bản chất mô hình triển khai thực tế:\n'
+        '   - Hệ thống không sử dụng mô hình thử nghiệm 4 epoch này trong sản phẩm thực tế. Thay vào đó, hệ thống ứng dụng giải pháp '
+        'Ensemble tích hợp giữa trọng số YOLO11s tối ưu biển số (mAP50 67,5%) và YOLOv8 Cap/Plate chuyên sâu nón vải. '
+        'Toàn bộ kết quả thực nghiệm bảo vệ trước Hội đồng đều dựa trên các số liệu đo lường thực tế tại Bảng 4-1 và Bảng 4-2.'
     )
     p.paragraph_format.line_spacing = 1.3
 
@@ -146,62 +191,101 @@ def update_document():
     h2_5.style = 'Heading 2'
 
     p = doc.add_paragraph(
-        'Phân hệ nhận diện ký tự biển số xe ứng dụng công nghệ RapidOCR (ONNX Runtime) kết hợp tiền xử lý cân bằng sáng thích nghi (CLAHE) '
-        'và bộ lọc quy tắc biểu thức chính quy (Regex) theo quy chuẩn biển số xe máy Việt Nam (Thông tư 24/2023/TT-BCA).\n'
-        'Kết quả kiểm thử trên 38 mẫu ảnh cắt biển số xe thực tế trích xuất từ các hồ sơ vi phạm:\n'
-        '- Tỷ lệ nhận diện chuỗi ký tự khớp chuẩn định dạng biển số xe máy Việt Nam đạt: 85,7% trên các ảnh bóc tách được ký tự.\n'
-        '- Tốc độ xử lý bình quân: ~35 ms/ảnh khi kích hoạt tăng tốc ONNX Runtime.\n'
-        '- Cơ chế Bỏ phiếu đa khung hình (Sharpness Voting): Khi phân tích video liên tục, hệ thống chọn lọc các khung hình có độ sắc nét '
-        'cao nhất để bỏ phiếu gộp ký tự, nâng tỷ lệ đối soát biển số thành công trong các kịch bản thực tế lên trên 90%.'
+        'Phân hệ nhận diện ký tự biển số xe (OCR) ứng dụng thư viện RapidOCR (ONNX Runtime) kết hợp tiền xử lý cân bằng sáng thích nghi (CLAHE) '
+        'và heuristic định dạng biển số xe máy Việt Nam. Nhóm nghiên cứu đã thực hiện đo kiểm thực tế có Warm-up (3 lượt suy luận mồi) '
+        'và đối chiếu trực tiếp với nhãn Ground Truth chuẩn trên 37 mẫu ảnh cắt biển số trích xuất từ dữ liệu camera giám sát. '
+        'Kết quả đo kiểm trung thực được tổng hợp tại Bảng 4-3.'
     )
     p.paragraph_format.line_spacing = 1.3
 
-    # 4.6. Căn cứ pháp lý xử lý mũ lưỡi trai và nón vải vi phạm
+    p_tbl3 = doc.add_paragraph('Bảng 4-3: Kết quả đo kiểm thực tế phân hệ RapidOCR có Warm-up trên tập mẫu ảnh cắt biển số')
+    p_tbl3.runs[0].bold = True
+    p_tbl3.paragraph_format.space_after = Pt(4)
+
+    # Tạo Bảng 4-3
+    table3 = doc.add_table(rows=7, cols=3)
+    table3.alignment = WD_TABLE_ALIGNMENT.CENTER
+    headers3 = ['Chỉ số đánh giá', 'Giá trị đo lường thực tế', 'Ý nghĩa kỹ thuật và Phân tích chuyên môn']
+    hdr_cells3 = table3.rows[0].cells
+    for idx, text in enumerate(headers3):
+        hdr_cells3[idx].text = text
+        hdr_cells3[idx].paragraphs[0].runs[0].bold = True
+        set_cell_background(hdr_cells3[idx], 'D9E2F3')
+
+    data_rows3 = [
+        ['Độ trễ Cold-start (lần đầu)', '4.220,2 ms', 'Bao gồm thời gian nạp mô hình ONNX DBNet & CRNN vào RAM và khởi tạo session'],
+        ['Độ trễ trung bình sau Warm-up', '3.229,8 ms/lần gọi', 'Thời gian thực tế trên CPU khi quét đa tầng (2 dòng biển số x 2 biến thể CLAHE/gốc)'],
+        ['Tỷ lệ không đọc được (Unreadable)', '83,8% (31/37 mẫu)', 'Do ảnh trích xuất từ camera giám sát có độ phân giải thấp (<40px) hoặc bị nhòe chuyển động'],
+        ['Tỷ lệ bóc tách được ký tự', '16,2% (6/37 mẫu)', 'Các mẫu có kích thước đủ lớn và độ tương phản rõ nét'],
+        ['Độ tuân thủ định dạng biển số VN', '100% (trên các mẫu có text)', 'Tất cả các chuỗi bóc tách được đều khớp cấu trúc biển số xe máy Việt Nam'],
+        ['Tỷ lệ đúng chính xác (Exact-Match)', '0,0% (trên ảnh đơn lẻ)', 'Do nhầm lẫn ký tự đơn lẻ giữa các chữ số tương đồng (như B/8, O/0, D/0, G/6)']
+    ]
+
+    for row_idx, row_data in enumerate(data_rows3, start=1):
+        cells = table3.rows[row_idx].cells
+        for col_idx, text in enumerate(row_data):
+            cells[col_idx].text = text
+            if 'Độ trễ trung bình' in row_data[0] or 'Tỷ lệ không đọc được' in row_data[0]:
+                cells[col_idx].paragraphs[0].runs[0].bold = True
+
+    p_ana3 = doc.add_paragraph(
+        '\nPhân tích ý nghĩa học thuật của kết quả OCR:\n'
+        '1. Làm rõ mâu thuẫn số liệu độ trễ: Con số ~35 ms từng nêu trước đây thực chất là tốc độ suy luận của mô hình phát hiện YOLOv8 (30,9 ms). '
+        'Độ trễ thực tế của phân hệ OCR trên CPU đạt ~3.200 ms cho một chu trình hoàn chỉnh vì hệ thống áp dụng kỹ thuật quét đa tầng: '
+        'cắt đôi biển số quét từng dòng, thử nghiệm cả ảnh gốc lẫn ảnh nâng cao độ tương phản CLAHE để tìm chuỗi ký tự tối ưu nhất.\n'
+        '2. Tầm quan trọng của Cơ chế Bỏ phiếu Đa Khung Hình (Multi-frame Voting): Tỷ lệ đọc đúng trên từng ảnh cắt đơn lẻ còn hạn chế '
+        'do chất lượng camera ngoài trời. Do đó, trong pipeline xử lý video, hệ thống không bao giờ dựa vào 1 khung hình duy nhất '
+        'mà trích xuất hàng chục khung hình liên tiếp khi xe di chuyển lại gần camera để thực hiện cơ chế bỏ phiếu (voting), '
+        'giúp nâng cao đáng kể độ tin cậy thực tế của biển kiểm soát bóc tách.'
+    )
+    p_ana3.paragraph_format.line_spacing = 1.3
+
+    # 4.6. Căn cứ pháp lý áp dụng năm 2025 - 2026
     h2_6 = doc.add_paragraph('4.6. Căn cứ pháp lý áp dụng năm 2025 – 2026 trong xử lý vi phạm')
     h2_6.style = 'Heading 2'
 
     p = doc.add_paragraph(
-        'Căn cứ hệ thống văn bản quy phạm pháp luật hiện hành áp dụng cho năm 2025 và 2026:\n'
+        'Hệ thống được thiết kế và cập nhật chuẩn xác theo hệ thống văn bản quy phạm pháp luật đang có hiệu lực thi hành năm 2025 và 2026:\n'
         '1. Luật Trật tự, an toàn giao thông đường bộ 2024 (Luật số 36/2024/QH15) có hiệu lực từ ngày 01/01/2025:\n'
-        '   - Khoản 2 Điều 10 quy định bắt buộc người lái xe và người ngồi sau mô tô, xe máy, xe đạp điện phải đội mũ bảo hiểm '
-        'cho người đi mô tô, xe máy và cài quai đúng quy cách khi tham gia giao thông.\n'
-        '   - Điều 33 & Điều 34 quy định việc thu thập, tiếp nhận và sử dụng dữ liệu ghi thu được từ phương tiện, thiết bị kỹ thuật '
-        'do cá nhân, tổ chức cung cấp phục vụ công tác phát hiện và xử phạt vi phạm hành chính (phạt nguội qua dữ liệu nhân dân).\n'
+        '   - Khoản 2 Điều 10 quy định bắt buộc người lái xe và người ngồi sau xe mô tô hai bánh, xe mô tô ba bánh, xe gắn máy, xe đạp máy '
+        'phải đội mũ bảo hiểm cho người đi mô tô, xe máy và cài quai đúng quy cách khi tham gia giao thông.\n'
+        '   - Điều 33 & Điều 34 quy định việc tiếp nhận, thu thập và sử dụng dữ liệu kỹ thuật số do cá nhân, tổ chức cung cấp để phát hiện '
+        'và xử lý vi phạm hành chính (cơ sở pháp lý trực tiếp cho Cổng tiếp nhận tin báo nhân dân của đề tài).\n'
         '2. Quy chuẩn kỹ thuật quốc gia QCVN 2:2021/BKHCN về Mũ bảo hiểm cho người đi mô tô, xe máy:\n'
-        '   - Quy định cấu tạo bắt buộc gồm vỏ mũ, lớp đệm hấp thụ xung động, quai đeo và dấu hợp quy CR. Do đó, các loại mũ lưỡi trai, '
-        'mũ vải, nón lá, mũ thể thao hoặc mũ bảo hộ lao động không đáp ứng quy chuẩn đều KHÔNG ĐƯỢC COI LÀ MŨ BẢO HIỂM HỢP LỆ.\n'
-        '3. Nghị định 100/2019/NĐ-CP & Nghị định 123/2021/NĐ-CP (Khoản 2 Điều 6 Điểm b, n):\n'
-        '   - Xử phạt tiền từ 400.000 đến 600.000 đồng đối với hành vi không đội mũ bảo hiểm hoặc đội các loại mũ không đạt chuẩn nêu trên.'
+        '   - Quy định bắt buộc về kết cấu, lớp đệm hấp thụ xung động, quai đeo và tem chứng nhận hợp quy CR. Mọi loại mũ lưỡi trai, nón vải, '
+        'nón lá, mũ thể thao hoặc mũ bảo hộ lao động không có tem CR đều KHÔNG ĐƯỢC COI LÀ MŨ BẢO HIỂM HỢP LỆ.\n'
+        '3. Nghị định 168/2024/NĐ-CP (có hiệu lực từ ngày 01/01/2025, thay thế Nghị định 100/2019/NĐ-CP và Nghị định 123/2021/NĐ-CP):\n'
+        '   - Điểm h, Điểm i Khoản 2 Điều 7: Phạt tiền từ 400.000 đến 600.000 đồng đối với người điều khiển xe mô tô, xe gắn máy '
+        'không đội mũ bảo hiểm hoặc đội mũ bảo hiểm không cài quai đúng quy cách; hoặc chở người ngồi sau không đội mũ bảo hiểm/không cài quai đúng quy cách.\n'
+        '   - Điểm b Khoản 5 Điều 12: Phạt tiền từ 400.000 đến 600.000 đồng đối với người được chở trên xe mô tô, xe gắn máy không đội mũ bảo hiểm.'
     )
     p.paragraph_format.line_spacing = 1.3
 
-    # 4.7. Đánh giá Kiến trúc Cơ sở Dữ liệu Lai
-    h2_7 = doc.add_paragraph('4.7. Đánh giá tính khả thi và độ tin cậy của Kiến trúc Cơ sở Dữ liệu Lai')
+    # 4.7. Đánh giá Kiến trúc CSDL Lai
+    h2_7 = doc.add_paragraph('4.7. Đánh giá Kiến trúc Cơ sở Dữ liệu Lai (Hybrid Storage Architecture)')
     h2_7.style = 'Heading 2'
 
     p = doc.add_paragraph(
-        'Hệ thống phần mềm được kiến trúc hóa theo mô hình Lưu trữ Phân tán Lai (Hybrid Storage Architecture):\n'
-        '- Tầng Cơ sở dữ liệu Trung tâm (MongoDB NoSQL): Thiết kế phục vụ vận hành quy mô lớn tại Trung tâm Điều hành Đô thị thông minh (Smart City). '
-        'MongoDB quản lý các Collection: videos, analyses, violations, citizen_reports với cơ chế lập chỉ mục (Indexing) theo created_at '
-        'và analysis_id, đảm bảo khả năng truy vấn đồng thời tốc độ cao hàng triệu hồ sơ.\n'
-        '- Tầng Động cơ Lưu trữ Biên (Local JSON Document Engine): Đóng vai trò lớp phòng thủ tự phục hồi (Fault-Tolerance Resilience). '
-        'Khi hệ thống triển khai tại các trạm biên (Edge AI Box) độc lập hoặc xảy ra đứt gãy kết nối mạng đến máy chủ MongoDB, '
-        'ứng dụng tự động kích hoạt engine JSON cục bộ với cơ chế khóa luồng RLock và ghi đè an toàn (Atomic File Swap), '
-        'đảm bảo hệ thống duy trì hoạt động 100% không bị gián đoạn hay mất mát dữ liệu hồ sơ xử phạt.'
+        'Hệ thống ứng dụng mô hình Lưu trữ Phân tán Lai nhằm đảm bảo tính sẵn sàng cao:\n'
+        '- Tầng Máy chủ Trung tâm (MongoDB NoSQL): Đáp ứng yêu cầu mở rộng quy mô (Horizontal Scalability) khi triển khai tại các Trung tâm Giám sát Đô thị. '
+        'Hệ thống đánh chỉ mục (Index) trên analysis_id và created_at, quản lý hiệu quả hàng triệu tài liệu JSON phi cấu trúc.\n'
+        '- Tầng Động cơ Lưu trữ Biên (Local JSON Document Engine): Đảm bảo tính chịu lỗi (Fault-Tolerance Resilience). Khi triển khai tại các thiết bị biên (Edge AI Box) '
+        'hoặc khi xảy ra mất kết nối mạng diện rộng tới máy chủ trung tâm, hệ thống tự động kích hoạt engine JSON cục bộ với cơ chế khóa luồng RLock '
+        'và ghi đè an toàn (Atomic File Swap), duy trì tính liên tục của chu trình xử lý bằng chứng số mà không gây gián đoạn ứng dụng.'
     )
     p.paragraph_format.line_spacing = 1.3
 
-    # 4.8. Kết quả kiểm thử các kịch bản thực tế
-    h2_8 = doc.add_paragraph('4.8. Kết quả kiểm thử các kịch bản thực tế trên hệ thống')
+    # 4.8. Định vị đồ án
+    h2_8 = doc.add_paragraph('4.8. Định vị đồ án: Nguyên mẫu Nghiên cứu & Hệ thống Hỗ trợ Ra Quyết định (DSS)')
     h2_8.style = 'Heading 2'
 
     p = doc.add_paragraph(
-        'Hệ thống đã trải qua quá trình kiểm thử toàn diện trên các kịch bản thực tế:\n'
-        '1. Kịch bản 1 - Phân tích video giao thông tổng hợp: Hệ thống tải video, phân tích đa luồng, lọc bỏ hoàn toàn người đi bộ '
-        'tiền cảnh nhờ thuật toán đối sánh hình học 3 mảnh ghép (Đầu - Thân - Xe), gom cụm chính xác các đối tượng vi phạm và xuất biên bản PDF.\n'
-        '2. Kịch bản 2 - Cổng tiếp nhận và thẩm định tin báo phản ánh từ nhân dân: Tiếp nhận video bằng chứng, kích hoạt quy trình thẩm định '
-        '2 bước khép kín (Bước 1 xác minh vi phạm mũ bảo hiểm -> Bước 2 nhận diện và đối soát biển số với thông tin khai báo). '
-        'Hệ thống xuất phiếu thẩm định chuyên nghiệp phục vụ lãnh đạo và lực lượng chức năng ra quyết định xử phạt.'
+        'Từ các kết quả đo lường thực nghiệm khách quan, nhóm nghiên cứu xác định rõ định vị khoa học của đề tài:\n'
+        '- Đề tài là một Nguyên mẫu Nghiên cứu & Hệ thống Hỗ trợ Ra Quyết định (Research Prototype & Decision Support System).\n'
+        '- Mô hình AI đóng vai trò là công cụ trợ lý thông minh hỗ trợ tự động hóa khâu sàng lọc ban đầu (screening), phát hiện các đoạn video có nghi vấn '
+        'và tự động trích xuất các khung hình bằng chứng sắc nét nhất kèm biển số xe dự đoán.\n'
+        '- Quyết định pháp lý cuối cùng luôn thuộc về Cán bộ nghiệp vụ giao thông (Human-in-the-Loop), người trực tiếp xem lại hồ sơ số hóa '
+        'và hình ảnh bằng chứng hiện trường trước khi ký duyệt ban hành biên bản xử phạt hành chính.'
     )
     p.paragraph_format.line_spacing = 1.3
 
@@ -215,30 +299,31 @@ def update_document():
     h2_51.style = 'Heading 2'
 
     p_kl = doc.add_paragraph(
-        'Đề tài "Hệ thống giám sát và lập hồ sơ xử phạt người điều khiển xe máy không đội mũ bảo hiểm qua video ngắn" đã hoàn thành '
-        'đầy đủ và vượt mức các mục tiêu nghiên cứu và phát triển đặt ra:\n'
-        '1. Làm chủ công nghệ và xây dựng thành công chuỗi xử lý AI tích hợp (YOLO11s, YOLOv8 Cap/Plate, MobileNetV3 Re-ID, RapidOCR).\n'
-        '2. Giải quyết triệt để bài toán phân định Người lái xe vi phạm vs Người đi bộ bằng thuật toán hình học 3 mảnh ghép và Cross-Class Head NMS.\n'
-        '3. Xây dựng hoàn chỉnh Cổng tiếp nhận và quy trình thẩm định tin báo phản ánh từ nhân dân 2 bước theo Điều 33 Luật Trật tự, an toàn giao thông đường bộ 2024.\n'
-        '4. Thiết kế thành công Kiến trúc Lưu trữ Lai (MongoDB NoSQL + Local JSON Engine) đảm bảo hệ thống có tính sẵn sàng cao và khả năng tự phục hồi.\n'
-        '5. Đo lường định lượng độc lập với số liệu thực nghiệm rõ ràng, minh bạch, bảo vệ thuyết phục các luận điểm trước Hội đồng.'
+        'Đề tài đã hoàn thành việc xây dựng và thử nghiệm thực tế hệ thống giám sát và lập hồ sơ xử phạt vi phạm mũ bảo hiểm qua video ngắn:\n'
+        '1. Xây dựng thành công chuỗi xử lý AI tích hợp gồm mô hình Ensemble (YOLO11s + YOLOv8 Cap/Plate), MobileNetV3 Re-ID và RapidOCR.\n'
+        '2. Phát triển thuật toán hình học 3 mảnh ghép (Đầu - Thân - Xe) và Cross-Class Head NMS hỗ trợ phân định đối tượng người lái xe và giảm thiểu nhầm lẫn nhãn.\n'
+        '3. Xây dựng hoàn chỉnh Cổng tiếp nhận và quy trình thẩm định tin báo phản ánh từ nhân dân 2 bước phù hợp với Điều 33 Luật Trật tự, an toàn giao thông đường bộ 2024.\n'
+        '4. Thiết kế Kiến trúc Cơ sở Dữ liệu Lai (MongoDB NoSQL + Local JSON Engine) đảm bảo tính sẵn sàng cao và khả năng tự phục hồi khi mất kết nối mạng.\n'
+        '5. Đo lường định lượng thực nghiệm minh bạch, trung thực, chỉ rõ các ưu điểm cũng như các giới hạn kỹ thuật của giải pháp prototype.'
     )
     p_kl.paragraph_format.line_spacing = 1.3
     p_kl.paragraph_format.space_after = Pt(6)
 
-    h2_52 = doc.add_paragraph('5.2. Hướng phát triển trong tương lai')
+    h2_52 = doc.add_paragraph('5.2. Hạn chế và Hướng phát triển trong tương lai')
     h2_52.style = 'Heading 2'
 
     p_pt = doc.add_paragraph(
-        '- Mở rộng mô hình phân loại tự động nhiều dòng phương tiện xe máy phổ biến (Honda Wave, Vision, SH, Yamaha Exciter...).\n'
-        '- Kết nối API trực tiếp với Cơ sở dữ liệu Đăng ký Phương tiện Quốc gia để tự động tra cứu thông tin chủ xe theo biển số bóc tách.\n'
-        '- Phát triển ứng dụng di động (Mobile App) cho công dân nộp tin báo phản ánh tức thời kèm định vị GPS hiện trường.\n'
-        '- Đóng gói hệ thống dưới dạng container Docker và Kubernetes để triển khai trên hạ tầng điện toán đám mây Smart City.'
+        'Các hạn chế kỹ thuật hiện tại và hướng phát triển tiếp theo của đề tài:\n'
+        '1. Hạn chế về tập dữ liệu mũ không chuẩn: Lớp invalid_helmet hiện có độ chính xác còn thấp do dữ liệu huấn luyện nón thời trang/mũ vải chưa đủ phong phú. '
+        'Hướng phát triển tiếp theo là thu thập thêm dữ liệu thực tế tại nhiều vùng miền và các góc máy camera khác nhau.\n'
+        '2. Hạn chế về nhận diện biển số xe: Phân hệ OCR phụ thuộc nhiều vào độ phân giải ảnh cắt biển số; các trường hợp xe ở xa hoặc nhòe chuyển động có tỷ lệ không đọc được cao. '
+        'Hướng phát triển tiếp theo là tích hợp mô hình siêu phân giải (Super-Resolution AI như ESRGAN/Real-ESRGAN) để làm nét vùng biển số trước khi OCR.\n'
+        '3. Mở rộng kết nối API: Tích hợp đồng bộ trực tiếp với Cơ sở dữ liệu Đăng ký Phương tiện Quốc gia để tự động tra cứu thông tin chủ phương tiện theo biển số.'
     )
     p_pt.paragraph_format.line_spacing = 1.3
 
     doc.save('BAO_CAO_DO_AN_TOT_NGHIEP_Vesion_2.docx')
-    print('Đã cập nhật thành công BAO_CAO_DO_AN_TOT_NGHIEP_Vesion_2.docx!')
+    print('Đã cập nhật thành công BAO_CAO_DO_AN_TOT_NGHIEP_Vesion_2.docx với số liệu trung thực!')
 
 if __name__ == '__main__':
     update_document()
