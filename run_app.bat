@@ -1,49 +1,50 @@
 @echo off
 chcp 65001 >nul
-title HỆ THỐNG GIÁM SÁT MŨ BẢO HIỂM & BIỂN SỐ XE GIAO THÔNG
+cd /d "%~dp0"
+title HE THONG GIAM SAT MU BAO HIEM VA BIEN SO XE GIAO THONG
 
 echo ================================================================================
-echo   HỆ THỐNG GIÁM SÁT MŨ BẢO HIỂM VÀ BIỂN SỐ XE GIAO THÔNG (AI COMPUTER VISION)
+echo   HE THONG GIAM SAT MU BAO HIEM VA BIEN SO XE GIAO THONG (AI COMPUTER VISION)
 echo ================================================================================
 echo.
 
-:: 1. Kiểm tra Python
+:: 1. Kiem tra Python
 python --version >nul 2>&1
 if %errorlevel% neq 0 (
-    echo [LỖI] Không tìm thấy Python trong hệ thống!
-    echo Vui lòng cài đặt Python (>= 3.9) và tích chọn "Add Python to PATH".
+    echo [LOI] Khong tim thay Python trong he thong!
+    echo Vui long cai dat Python va tich chon Add Python to PATH.
     echo.
     pause
     exit /b
 )
 
-:: 2. Kích hoạt môi trường ảo (nếu có)
+:: 2. Kich hoat moi truong ao neu co
 if exist "venv\Scripts\activate.bat" (
-    echo [*] Kích hoạt môi trường ảo: venv
-    call venv\Scripts\activate.bat
+    echo [*] Kich hoat moi truong ao: venv
+    call "venv\Scripts\activate.bat"
 ) else if exist ".venv\Scripts\activate.bat" (
-    echo [*] Kích hoạt môi trường ảo: .venv
-    call .venv\Scripts\activate.bat
+    echo [*] Kich hoat moi truong ao: .venv
+    call ".venv\Scripts\activate.bat"
 )
 
-:: 3. Đặt biến môi trường UTF-8
+:: 3. Dat bien moi truong UTF-8
 set PYTHONIOENCODING=utf-8
 
-:: 4. Tự động mở trình duyệt sau 2 giây
-start "" cmd /c "timeout /t 2 /nobreak >nul && start http://127.0.0.1:5000"
+:: 4. Tu dong mo trinh duyet sau 2 giay
+start "" cmd /c "timeout /t 2 /nobreak >nul & start http://127.0.0.1:5000"
 
-echo [*] Đang khởi động máy chủ Flask tại: http://127.0.0.1:5000
-echo [*] Trình duyệt web sẽ tự động mở trong giây lát...
+echo [*] Dang khoi dong may chu Flask tai: http://127.0.0.1:5000
+echo [*] Trinh duyet web se tu dong mo trong giay lat...
 echo.
-echo [LƯU Ý] Để dừng hệ thống, nhấn Ctrl + C trong cửa sổ này.
+echo [LUU Y] De dung he thong, nhan Ctrl + C trong cua so nay.
 echo ================================================================================
 echo.
 
-:: 5. Chạy ứng dụng web
-python helmet_app/app.py
+:: 5. Chay ung dung web
+python app.py
 
 if %errorlevel% neq 0 (
     echo.
-    echo [LỖI] Ứng dụng đã dừng với mã lỗi %errorlevel%.
+    echo [LOI] Ung dung da dung voi ma loi %errorlevel%.
     pause
 )

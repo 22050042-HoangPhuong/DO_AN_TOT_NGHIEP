@@ -1,2 +1,3 @@
 @echo off
-call run_app.bat
+cd /d "%~dp0"
+call "%~dp0run_app.bat"
