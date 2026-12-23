@@ -1,19 +1,56 @@
 {% extends "base.html" %}
 {% block title %}Kết quả – {{ v.original_name }}{% endblock %}
 {% block body %}
+{% set traffic_event_total = (a.traffic_events or [])|length + (a.lane_events or [])|length %}
+{% set traffic_pending_reviews = a.traffic_pending_reviews if a.traffic_pending_reviews is defined else traffic_event_total %}
+<div class="analysis-page{% if a.analysis_type == 'red_light' %} traffic-analysis-page{% endif %}">
 <h1>{{ v.original_name }}</h1>
+{% if v.source_url %}
+<p class="mut">Nguồn video: <a href="{{ v.source_url }}" target="_blank" rel="noopener noreferrer">{{ v.source_url }}</a></p>
+{% endif %}
 <div class="card" id="statuscard">
   <div class="row" style="justify-content:space-between">
     <div><span class="tag {{ a.status }}" id="st">{{ a.status }}</span>
-      <span class="mut">Model: {{ a.model }} · ngưỡng {{ a.conf }} · 1/{{ a.stride }} khung · {{ a.created_at|dt }}</span></div>
+      <span class="mut">{% if a.analysis_type == 'red_light' %}Camera giao thông · {{ a.created_at|dt }}{% else %}Model: {{ a.model }} · ngưỡng {{ a.conf }} · YOLO {{ a.imgsz or 640 }} px · 1/{{ a.stride }} khung · {{ a.created_at|dt }}{% endif %}</span></div>
     <div class="row">
-      <a class="btn sec" href="/analysis/{{ a._id }}/report.pdf">Biên bản PDF</a>
-      <form action="/analysis/{{ a._id }}/delete" method="post" onsubmit="return confirm('Xoá lần phân tích này?')"><button class="danger">Xoá</button></form>
+      {% if a.status == 'done' and a.analysis_type != 'red_light' %}<a class="btn sec" href="/analysis/{{ a._id }}/report.pdf">Phiếu phân tích dự thảo (PDF)</a>{% endif %}
+      <form action="/analysis/{{ a._id }}/delete" method="post" onsubmit="return confirm('Xoá lần phân tích này?')"><input type="hidden" name="_csrf_token" value="{{ csrf_token }}"><button class="danger">Xoá</button></form>
     </div>
   </div>
   <div class="prog" style="margin-top:12px"><i id="bar" style="width:{{ a.progress or 0 }}%"></i></div>
   <p class="mut" id="msg">{% if a.status=='error' %}Lỗi: {{ a.error }}{% endif %}</p>
 </div>
+
+{% if a.status == 'done' %}
+<div class="card">
+  <h2>Trạng thái xem xét của cán bộ</h2>
+  {% if a.reviewed_at %}
+    <p><b>{{ a.review_status }}</b> · {{ a.reviewer }} · {{ a.reviewed_at|dt }}</p>
+    <p>{{ a.review_reason }}</p>
+  {% else %}
+    <p class="mut">AI chưa ra quyết định nghiệp vụ. Cần kiểm tra video gốc trước khi ghi nhận kết quả.</p>
+  {% endif %}
+  {% if a.analysis_type == 'red_light' and traffic_pending_reviews > 0 %}
+    <div class="confirm-box warning" style="margin-bottom:12px">
+      Còn {{ traffic_pending_reviews }} sự kiện AI chưa được xác nhận. Hãy xem và chọn kết quả cho từng hình trước khi lưu quyết định cuối.
+    </div>
+  {% endif %}
+  {% if a.review_status not in ('approved', 'rejected') and (a.analysis_type != 'red_light' or traffic_pending_reviews == 0) %}
+  <form action="/analysis/{{ a._id }}/review" method="post">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
+    <label for="reviewDecision">Trạng thái sau xem xét</label>
+    <select id="reviewDecision" name="decision" required>
+      <option value="approved">Duyệt sau khi xác minh</option>
+      <option value="rejected">Bác bỏ</option>
+      <option value="inconclusive">Chưa đủ căn cứ</option>
+    </select>
+    <label for="reviewReason">Lý do / căn cứ xem xét</label>
+    <textarea id="reviewReason" name="reason" maxlength="2000" rows="3" required></textarea>
+    <button type="submit">Lưu quyết định</button>
+  </form>
+  {% endif %}
+</div>
+{% endif %}
 
 <div class="grid g2">
   <div class="card">
@@ -24,80 +61,198 @@
     {% elif v.filename %}
       <video id="vid" controls preload="metadata" src="/media/videos/{{ v.filename }}"></video>
     {% endif %}
+    {% if a.analysis_type == 'red_light' %}
+      <div class="confirm-box" style="margin:12px 0;padding:12px 14px;background:#fff3e0;border-left:4px solid #ff9800;color:#e65100">
+        <b>Gợi ý từ AI — cần cán bộ kiểm tra:</b> mỗi hình là một gợi ý cần xem lại, chưa phải kết luận vi phạm.
+      </div>
+      <div class="traffic-review-summary">
+        <span><b>AI gắn cờ:</b> {{ traffic_event_total }} sự kiện</span>
+        <span><b>Được tính là vi phạm:</b> {{ traffic_event_total - (a.traffic_dismissed_events or 0) }}</span>
+        <span><b>Đã đánh dấu không vi phạm:</b> {{ a.traffic_dismissed_events or 0 }}</span>
+        <span><b>Chưa lưu lựa chọn:</b> {{ traffic_pending_reviews }}</span>
+      </div>
+      {% if traffic_event_total %}
+      <form class="traffic-event-review-form" action="/analysis/{{ a._id }}/traffic-events/review" method="post">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
+        <div class="traffic-review-toolbar">
+          <span>Chỉ đánh dấu hình <b>Không vi phạm</b>. Nếu không đánh dấu, hình sẽ được tính là vi phạm.</span>
+          <button type="submit">Lưu xác nhận các sự kiện</button>
+        </div>
+        <p class="mut">Nếu chạy lại đúng video này, các quyết định đã lưu trước sẽ được áp dụng lại; hệ thống không tự huấn luyện lại mô hình.</p>
+
+        <h3>Sự kiện AI đề xuất: dừng quá vạch / vượt đèn đỏ ({{ a.traffic_violations or 0 }})</h3>
+        {% if a.traffic_events %}
+        <div class="traffic-event-grid">
+          {% for event in a.traffic_events %}
+          <article class="card traffic-event-card">
+            <button type="button" class="traffic-image-open" data-image="/media/{{ event.image }}"
+                    data-alt="Ảnh sự kiện {{ event.index }}: {{ event.violation_label or 'Cắt vạch khi đèn đỏ' }}">
+              <img src="/media/{{ event.image }}" alt="Ảnh sự kiện {{ event.index }}">
+              <span>Nhấn để phóng to</span>
+            </button>
+            <div class="traffic-event-details">
+              <h4>{{ event.violation_label or 'Cắt vạch khi đèn đỏ' }} · {{ event.time_sec|mmss }}</h4>
+              <p>{{ event.lane_name or 'Chưa rõ làn' }} · {{ event.movement_name or 'Chưa rõ hướng' }}</p>
+              {% if event.crossing_time_sec is defined %}
+                {% if event.crossing_time_sec != event.time_sec %}
+                <p>Xe cắt vạch lúc {{ event.crossing_time_sec|mmss }} · AI ghi nhận lúc {{ event.time_sec|mmss }}</p>
+                {% else %}
+                <p>Thời điểm xe cắt vạch: {{ event.crossing_time_sec|mmss }}</p>
+                {% endif %}
+              {% endif %}
+              {% if event.review_status == 'confirmed' %}
+                <span class="traffic-event-status confirmed">Được tính là vi phạm</span>
+              {% elif event.review_status == 'dismissed' %}
+                <span class="traffic-event-status dismissed">Đã đánh dấu không vi phạm</span>
+              {% else %}
+                <span class="traffic-event-status pending">Chưa lưu — bỏ đánh dấu sẽ tính là vi phạm</span>
+              {% endif %}
+              {% if event.carried_forward_from_analysis_id %}
+                <p class="mut">Đã áp dụng quyết định của cán bộ từ lần phân tích trước.</p>
+              {% endif %}
+              <fieldset class="traffic-event-decision">
+                <legend>Nếu hình này không vi phạm</legend>
+                <label><input type="checkbox" name="red_light_{{ event.index }}" value="dismissed"
+                  {% if event.review_status == 'dismissed' %}checked{% endif %}> Đánh dấu không vi phạm</label>
+              </fieldset>
+              <a href="#" class="btn sec seek" data-t="{{ event.time_sec }}">Tua video đến sự kiện</a>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+        {% else %}
+        <p class="mut">AI chưa gắn cờ sự kiện vượt đèn đỏ hoặc cắt vạch.</p>
+        {% endif %}
+
+        <h3>Sự kiện AI đề xuất: đi sai làn hoặc sai hướng ({{ a.lane_violations or 0 }})</h3>
+        {% if a.lane_events %}
+        <div class="traffic-event-grid">
+          {% for event in a.lane_events %}
+          <article class="card traffic-event-card">
+            <button type="button" class="traffic-image-open" data-image="/media/{{ event.image }}"
+                    data-alt="Ảnh sự kiện sai làn {{ event.index }}: {{ event.violation_label }}">
+              <img src="/media/{{ event.image }}" alt="Ảnh sự kiện sai làn {{ event.index }}">
+              <span>Nhấn để phóng to</span>
+            </button>
+            <div class="traffic-event-details">
+              <h4>{{ event.violation_label or 'Gợi ý sai làn' }} · {{ event.time_sec|mmss }}</h4>
+              <p>Phương tiện: {{ event.vehicle_type or 'Chưa rõ' }} · {{ event.lane_name or 'Chưa rõ làn' }}
+                {% if event.actual_movement_name %}· Hướng thực tế: {{ event.actual_movement_name }}{% endif %}
+              </p>
+              {% if event.review_status == 'confirmed' %}
+                <span class="traffic-event-status confirmed">Được tính là vi phạm</span>
+              {% elif event.review_status == 'dismissed' %}
+                <span class="traffic-event-status dismissed">Đã đánh dấu không vi phạm</span>
+              {% else %}
+                <span class="traffic-event-status pending">Chưa lưu — bỏ đánh dấu sẽ tính là vi phạm</span>
+              {% endif %}
+              {% if event.carried_forward_from_analysis_id %}
+                <p class="mut">Đã áp dụng quyết định của cán bộ từ lần phân tích trước.</p>
+              {% endif %}
+              <fieldset class="traffic-event-decision">
+                <legend>Nếu hình này không vi phạm</legend>
+                <label><input type="checkbox" name="wrong_lane_{{ event.index }}" value="dismissed"
+                  {% if event.review_status == 'dismissed' %}checked{% endif %}> Đánh dấu không vi phạm</label>
+              </fieldset>
+              <a href="#" class="btn sec seek" data-t="{{ event.time_sec }}">Tua video đến sự kiện</a>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+        {% else %}
+        <p class="mut">AI chưa gắn cờ sự kiện đi sai làn hoặc sai hướng.</p>
+        {% endif %}
+        <button type="submit">Lưu xác nhận các sự kiện</button>
+      </form>
+      {% else %}
+      <p class="mut">Không có sự kiện AI gắn cờ. Kiểm tra video gốc và hiệu chỉnh trước khi kết luận.</p>
+      {% endif %}
+      <dialog id="trafficEvidenceDialog" class="traffic-evidence-dialog" aria-label="Ảnh sự kiện giao thông">
+        <div class="traffic-evidence-dialog-header">
+          <span id="trafficEvidenceCaption"></span>
+          <button type="button" class="sec" id="trafficEvidenceClose">Đóng ảnh</button>
+        </div>
+        <img id="trafficEvidenceImage" alt="">
+      </dialog>
+    {% endif %}
+    {% if a.analysis_type != 'red_light' %}
     {% if a.detections %}
       {% set total_vios = vios|length %}
       {% set total_viol_hits = (a.detections.no_helmet or 0) + (a.detections.invalid_helmet or 0) %}
       {% if total_vios > 0 %}
         <div class="confirm-box danger" style="margin:12px 0;padding:12px 14px">
-          <b>KẾT LUẬN THẨM ĐỊNH:</b> Phát hiện <b>{{ total_vios }} trường hợp</b> người điều khiển xe máy <b>VI PHẠM QUY ĐỊNH MŨ BẢO HIỂM</b> (Bao gồm không đội mũ bảo hiểm hoặc đội mũ lưỡi trai/mũ vải không đạt quy chuẩn kỹ thuật theo Nghị định 168/2024/NĐ-CP &amp; Luật số 36/2024/QH15).
+          <b>GỢI Ý CỦA AI:</b> Có <b>{{ total_vios }} trường hợp / track</b> được gắn cờ để cán bộ xem lại. Đây chưa phải kết luận vi phạm.
         </div>
       {% elif total_viol_hits > 0 %}
         <div class="confirm-box" style="margin:12px 0;padding:12px 14px;background:#fff3e0;border-left:4px solid #ff9800;color:#e65100">
-          <b>CẢNH BÁO VI PHẠM:</b> AI ghi nhận <b>{{ a.detections.invalid_helmet or 0 }} lượt thấy mũ lưỡi trai/mũ vải</b> vi phạm trong clip, nhưng thời gian xuất hiện ngắn hoặc lướt qua nhanh (dưới ngưỡng tối thiểu để lập hồ sơ xử phạt tự động).
+          <b>GỢI Ý CHƯA ĐỦ ĐIỀU KIỆN THEO DÕI:</b> AI ghi nhận lượt phát hiện nhưng không gom được thành track. Cần kiểm tra video gốc; số này không xác nhận có hay không vi phạm.
         </div>
       {% else %}
         <div class="confirm-box success" style="margin:12px 0;padding:12px 14px">
-          <b>KẾT LUẬN THẨM ĐỊNH:</b> Trong toàn bộ video, hệ thống <b>KHÔNG PHÁT HIỆN VI PHẠM</b> (Người điều khiển xe máy đội mũ bảo hiểm đạt chuẩn đầy đủ).
+          <b>CHƯA ĐỦ CĂN CỨ ĐỂ KẾT LUẬN:</b> Mô hình không gắn cờ trường hợp nào. Điều này không chứng minh người đi xe đã đội mũ đúng quy định.
         </div>
       {% endif %}
 
       <div class="kv" style="margin-top:12px">
         <div><b>Lượt thấy mũ bảo hiểm chuẩn</b>{{ a.detections.helmet or 0 }}</div>
-        <div><b>Lượt thấy đầu trần không mũ</b><span style="color:{{ 'var(--err)' if a.detections.no_helmet else 'var(--ok)' }};font-weight:700">{{ a.detections.no_helmet or 0 }}</span></div>
+        <div><b>Lượt AI gắn cờ đầu trần</b><span style="font-weight:700">{{ a.detections.no_helmet or 0 }}</span></div>
         {% if a.detections.invalid_helmet %}
-          <div><b>Lượt thấy nón lưỡi trai/vải (vi phạm)</b><span style="color:#e65100;font-weight:700">{{ a.detections.invalid_helmet or 0 }}</span></div>
+          <div><b>Lượt AI gắn cờ mũ không đạt chuẩn</b><span style="font-weight:700">{{ a.detections.invalid_helmet or 0 }}</span></div>
         {% endif %}
         <div><b>Lượt thấy biển số</b>{{ a.detections.plate or 0 }}</div>
         <div><b>Tổng khung hình quét</b>{{ a.frames }}</div>
       </div>
       <p class="mut" style="font-size:12px;margin-top:6px"><i>Lưu ý: "Số lượt thấy" là số lần mô hình AI phát hiện đối tượng trên từng khung hình của video (ví dụ 1 chiếc xe chạy qua 2 giây thì camera chụp được biển số lặp lại 30-50 lần), không phải là số lượng xe.</i></p>
     {% endif %}
+    {% endif %}
   </div>
 
+  {% if a.analysis_type != 'red_light' %}
   <div class="card">
     <h2>Gửi báo cáo qua email</h2>
     {% if mail_ok %}
     <form action="/analysis/{{ a._id }}/email" method="post">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
       <label>Địa chỉ nhận (cách nhau bằng dấu phẩy; để trống = dùng MAIL_TO trong .env)</label>
       <input name="to" placeholder="canbo@example.com">
-      <p><button>Gửi PDF</button></p>
+      <p><button>Gửi phiếu phân tích dự thảo</button></p>
     </form>
     {% else %}<p class="mut">Chưa cấu hình SMTP. Điền <code>SMTP_HOST, SMTP_USER, SMTP_PASS, MAIL_TO</code> trong file <code>.env</code> (xem <code>.env.example</code>) rồi chạy lại ứng dụng.</p>{% endif %}
   </div>
+  {% endif %}
 </div>
 
+{% if a.analysis_type != 'red_light' %}
 <div class="card" style="margin-top:20px;border-top:4px solid var(--err)">
   <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:12px">
     <h2 style="margin:0;color:var(--err)">
-      Danh Sách Đối Tượng Vi Phạm ({{ vios|length }} người điều khiển)
+      Danh sách trường hợp AI gắn cờ cần xem lại ({{ vios|length }} track)
     </h2>
     <span class="badge" style="background:{{ '#d32f2f' if vios else '#2e7d32' }};color:#fff;font-weight:700">
       {% if vios|length == 1 %}
-        Xác nhận 1 người vi phạm duy nhất
+        1 track AI gắn cờ
       {% elif vios|length > 1 %}
-        Phát hiện {{ vios|length }} người vi phạm khác nhau
+        {{ vios|length }} track AI gắn cờ
       {% else %}
-        Không có đối tượng vi phạm
+        Chưa có track được gắn cờ
       {% endif %}
     </span>
   </div>
   
-  <!-- Hộp xác nhận chính thức với người xem -->
+  <!-- AI suggests candidates; staff makes and records the decision. -->
   {% if vios %}
   <div style="background:var(--err-bg);border:1px solid var(--err-line);border-radius:8px;padding:14px 18px;margin-bottom:20px">
-    <h3 style="margin:0 0 6px;color:var(--err);font-size:15px">KẾT LUẬN THẨM ĐỊNH CHÍNH THỨC CỦA HỆ THỐNG AI</h3>
+    <h3 style="margin:0 0 6px;color:var(--err);font-size:15px">GỢI Ý CỦA AI — CẦN CÁN BỘ XEM LẠI</h3>
     <p style="margin:0 0 6px;font-size:14px;line-height:1.6;color:var(--ink)">
       {% if vios|length == 1 %}
-        Hệ thống AI xác nhận trong video có <b>DUY NHẤT 1 ĐỐI TƯỢNG</b> điều khiển xe máy <b>VI PHẠM QUY ĐỊNH GIAO THÔNG</b>:
-        <b style="color:var(--err)">{{ vios[0].violation_type }}</b>. Toàn bộ các lần xuất hiện của người này đã được tự động gom cụm và lưu thành hình ảnh bằng chứng bên dưới.
+        AI gắn cờ <b>1 track cần xem lại</b>:
+        <b style="color:var(--err)">{{ vios[0].violation_type }}</b>. Kết quả theo dõi có thể nhầm hoặc gộp/tách sai.
       {% else %}
-        Hệ thống AI xác nhận trong video có <b>{{ vios|length }} ĐỐI TƯỢNG KHÁC NHAU</b> điều khiển xe máy <b>VI PHẠM QUY ĐỊNH GIAO THÔNG</b>. Mỗi đối tượng được lập hồ sơ và lưu giữ các góc chụp bằng chứng độc lập.
+        AI gắn cờ <b>{{ vios|length }} track cần xem lại</b>. Track không đồng nghĩa với số người hoặc số vụ duy nhất.
       {% endif %}
     </p>
     <div class="row" style="font-size:13px;color:var(--mut);margin-top:6px;gap:15px;flex-wrap:wrap">
-      <span><b>Căn cứ pháp lý:</b> Khoản 2 Điều 10 Luật TT, ATGT đường bộ 2024 (Luật 36/2024/QH15) &amp; Điểm h, i Khoản 2 Điều 7 Nghị định 168/2024/NĐ-CP (hiệu lực từ 01/01/2025)</span>
-      <span><b>Mức phạt tiền:</b> 400.000 – 600.000 VNĐ</span>
-      <span><b>Quy chuẩn MBH:</b> QCVN 2:2021/BKHCN</span>
+      <span>Kiểm tra video gốc, biển số, liên kết người–xe và căn cứ pháp lý hiện hành trước mọi quyết định.</span>
     </div>
   </div>
 
@@ -109,7 +264,7 @@
       <div style="background:var(--card-sub);border-bottom:1px solid var(--line);padding:12px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
         <div style="display:flex;align-items:center;gap:10px">
           <span style="background:var(--err);color:#fff;padding:3px 9px;border-radius:6px;font-weight:700;font-size:12px">
-            Người vi phạm #{{ x.index }}
+            Track AI #{{ x.index }}
           </span>
           <b style="font-size:15px;color:var(--ink)">{{ x.violation_type }}</b>
         </div>
@@ -171,6 +326,7 @@
 
             <!-- Form sửa / bổ sung biển số nhanh nếu AI chỉ đọc được một phần -->
             <form action="/violation/{{ x._id }}/plate" method="post" style="display:flex;align-items:center;gap:8px;margin-bottom:12px;background:var(--warn-bg);padding:8px 12px;border-radius:6px;border:1px solid var(--warn-line)">
+              <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
               <span style="font-size:12px;color:var(--warn);font-weight:600">Sửa/nhập biển số:</span>
               <input type="text" name="plate" value="{{ x.plate }}" placeholder="Ví dụ: 59-X1 123.45" style="padding:4px 8px;font-size:12px;flex:1;max-width:180px;font-family:monospace">
               <button class="sec" style="padding:4px 10px;font-size:12px">Lưu</button>
@@ -189,7 +345,7 @@
               Tua video đến khoảnh khắc rõ nhất ({{ x.time_sec|mmss }})
             </a>
             <a href="/violation/{{ x._id }}/report.pdf" class="btn sec" style="font-size:13px;padding:8px 14px">
-              Xuất Biên bản xử phạt PDF
+              Tải phiếu phân tích dự thảo (PDF)
             </a>
           </div>
         </div>
@@ -232,12 +388,33 @@
     {% endfor %}
   </div>
   {% else %}
-    <p class="mut">Không có đối tượng vi phạm nào được ghi nhận.</p>
+    <p class="mut">AI chưa gắn cờ track nào. Không thể suy ra từ đó rằng không có vi phạm.</p>
   {% endif %}
 </div>
+{% endif %}
+ </div>
 {% endblock %}
 {% block js %}
 <script>
+const trafficEvidenceDialog = document.getElementById('trafficEvidenceDialog');
+if (trafficEvidenceDialog) {
+  const trafficEvidenceImage = document.getElementById('trafficEvidenceImage');
+  const trafficEvidenceCaption = document.getElementById('trafficEvidenceCaption');
+  document.addEventListener('click', event => {
+    const trigger = event.target.closest('.traffic-image-open');
+    if (!trigger) return;
+    trafficEvidenceImage.src = trigger.dataset.image;
+    trafficEvidenceImage.alt = trigger.dataset.alt;
+    trafficEvidenceCaption.textContent = trigger.dataset.alt;
+    trafficEvidenceDialog.showModal();
+  });
+  document.getElementById('trafficEvidenceClose').addEventListener('click', () => {
+    trafficEvidenceDialog.close();
+  });
+  trafficEvidenceDialog.addEventListener('click', event => {
+    if (event.target === trafficEvidenceDialog) trafficEvidenceDialog.close();
+  });
+}
 const vid=document.getElementById('vid');
 document.addEventListener('click',e=>{const s=e.target.closest('.seek');if(s&&vid){e.preventDefault();vid.currentTime=+s.dataset.t;vid.play();vid.scrollIntoView({behavior:'smooth',block:'center'})}});
 {% if a.annotated_video and v.filename %}

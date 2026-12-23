@@ -10,6 +10,7 @@ venv/
 ENV/
 build/
 dist/
+release/
 *.egg-info/
 
 # Local Environment Variables & Secrets
@@ -18,8 +19,7 @@ dist/
 *.log
 
 # Debug and Temporary Folders and Files
-debug_*/
-debug_*
+debug/
 folder*.html
 runs/
 
@@ -42,3 +42,5 @@ helmet_app/data/db.json
 .idea/
 .DS_Store
 Thumbs.db
+
+.venv-train/

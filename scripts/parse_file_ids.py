@@ -1,8 +1,12 @@
 import re
+from pathlib import Path
+
+legacy_dir = Path(__file__).resolve().parents[1] / "docs" / "legacy-html"
 
 for fname in ["folder1.html", "folder2.html"]:
+    path = legacy_dir / fname
     print(f"\n==================== FILES IN {fname} ====================")
-    with open(fname, "r", encoding="utf-8") as f:
+    with path.open("r", encoding="utf-8") as f:
         html = f.read()
 
     # Pattern: aria-label="FILENAME ... " ... ssk='5:[^:]*:([a-zA-Z0-9_-]{28,40})-

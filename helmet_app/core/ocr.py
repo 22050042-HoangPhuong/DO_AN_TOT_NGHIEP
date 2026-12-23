@@ -44,6 +44,7 @@ def _rapid_line(gray):
         return None
 
 ALLOW = "ABCDEFGHKLMNPRSTUVXYZ0123456789"  # ký tự hay gặp trên biển số VN
+PLATE_CANONICAL_RE = re.compile(r"^\d{2}[A-Z]{1,2}\d?\d{4,5}$")
 
 # nhầm chữ -> số (vị trí phải là số) và số -> chữ (vị trí phải là chữ)
 L2D = {"O": "0", "Q": "0", "D": "0", "I": "1", "L": "1", "T": "1", "Z": "2", "S": "5", "G": "6", "B": "8"}
@@ -189,19 +190,25 @@ def compare_plates(reported, detected):
     r_raw = clean_plate_raw(reported)
     d_raw = clean_plate_raw(detected)
 
-    if not d_raw:
-        return "UNREADABLE", "Không đọc được ký tự trên biển số (ảnh mờ, chói lóa hoặc bị che khuất)"
+    if not d_raw or not PLATE_CANONICAL_RE.fullmatch(d_raw):
+        return "UNREADABLE", (
+            "OCR chưa đọc được đầy đủ biển số theo định dạng dự kiến; "
+            "cán bộ cần kiểm tra ảnh crop"
+        )
 
     if not r_raw:
         return "AUTO_DETECTED", f"Người dân không cung cấp biển số. AI nhận diện: {detected}"
 
     if r_raw == d_raw:
-        return "MATCHED", f"Biển số nhận diện [{detected}] trùng khớp chính xác với thông tin phản ánh [{reported}]"
+        return "MATCHED", f"Biển số nhận diện [{detected}] trùng khớp chính xác sau chuẩn hóa với thông tin phản ánh [{reported}]"
 
     import difflib
     ratio = difflib.SequenceMatcher(None, r_raw, d_raw).ratio()
-    if ratio >= 0.85:
-        return "MATCHED", f"Biển số nhận diện [{detected}] tương đồng cao ({ratio*100:.0f}%) với thông tin phản ánh [{reported}]"
+    if not PLATE_CANONICAL_RE.fullmatch(r_raw) or ratio >= 0.5:
+        return "SIMILAR", (
+            f"Biển số nhận diện [{detected}] gần giống ({ratio*100:.0f}%) "
+            f"với thông tin phản ánh [{reported}]; cần cán bộ đối chiếu thủ công"
+        )
 
     return "MISMATCHED", f"Biển số sai lệch: Người dân báo [{reported}], nhưng biển số nhận diện thực tế trên xe là [{detected}]"
 

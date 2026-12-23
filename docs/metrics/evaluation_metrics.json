@@ -1,0 +1,105 @@
+{
+  "YOLO11s_3cls": {
+    "model": "YOLO11s",
+    "classes": [
+      "helmet",
+      "no_helmet",
+      "plate"
+    ],
+    "all": {
+      "precision": 0.454,
+      "recall": 0.365,
+      "map50": 0.294,
+      "map50_95": 0.192
+    },
+    "per_class": {
+      "helmet": {
+        "P": 0.264,
+        "R": 0.143,
+        "mAP50": 0.074,
+        "mAP50_95": 0.041
+      },
+      "no_helmet": {
+        "P": 0.296,
+        "R": 0.325,
+        "mAP50": 0.133,
+        "mAP50_95": 0.068
+      },
+      "plate": {
+        "P": 0.801,
+        "R": 0.627,
+        "mAP50": 0.675,
+        "mAP50_95": 0.466
+      }
+    },
+    "inference_speed_ms": 136.7
+  },
+  "YOLOv8_4cls": {
+    "model": "YOLOv8n-Cap-Plate (best_cap_plate.pt, huấn luyện lại 16/12/2026)",
+    "classes": [
+      "helmet",
+      "no_helmet",
+      "plate",
+      "invalid_helmet"
+    ],
+    "all": {
+      "precision": 0.767,
+      "recall": 0.727,
+      "map50": 0.707,
+      "map50_95": 0.431
+    },
+    "per_class": {
+      "helmet": {
+        "P": 0.763,
+        "R": 0.576,
+        "mAP50": 0.611,
+        "mAP50_95": 0.364
+      },
+      "no_helmet": {
+        "P": 0.822,
+        "R": 0.729,
+        "mAP50": 0.787,
+        "mAP50_95": 0.468
+      },
+      "plate": {
+        "P": 0.87,
+        "R": 0.906,
+        "mAP50": 0.94,
+        "mAP50_95": 0.65
+      },
+      "invalid_helmet": {
+        "P": 0.612,
+        "R": 0.696,
+        "mAP50": 0.49,
+        "mAP50_95": 0.241
+      }
+    },
+    "inference_speed_ms": 25.4
+  },
+  "OCR_Evaluation": {
+    "engine": "RapidOCR (ONNX Runtime) + CLAHE + Vietnam Plate Heuristic",
+    "device": "CPU (Intel Core i5-13420H)",
+    "warmup_applied": true,
+    "total_test_samples": 37,
+    "samples_with_ground_truth": 37,
+    "text_detected_rate": 0.162,
+    "unreadable_rate": 0.838,
+    "exact_match_accuracy": 0.0,
+    "similar_match_rate_ge_65": 0.054,
+    "avg_inference_warmup_ms": 2733.2,
+    "cold_start_ms": 5134.1,
+    "academic_note": "Kết quả đo lường có Ground Truth theo đường dẫn tương đối trên 37 mẫu ảnh cắt biển số từ video camera giao thông thực tế. Độ trễ trung bình sau warm-up đạt ~2.73s/ảnh trên CPU do quy trình nhận diện đa tầng trên 2 dòng biển số xe máy."
+  },
+  "Training_Log_YOLOv8n_Epoch4_Reference": {
+    "source": "runs/train/unified_helmet_cap_plate_v1/results.csv",
+    "model_architecture": "YOLOv8n",
+    "epochs_trained": 4,
+    "all": {
+      "precision": 0.698,
+      "recall": 0.642,
+      "map50": 0.671,
+      "map50_95": 0.401
+    },
+    "council_note": "Log huấn luyện sơ bộ 4 epoch của mô hình baseline YOLOv8n. Trong triển khai sản phẩm thực tế, hệ thống áp dụng cơ chế Ensemble song song giữa YOLO11s (3 lớp, tối ưu bóc tách biển số mAP50=0.674, Precision=0.801) và YOLOv8 Cap/Plate (4 lớp, bổ sung invalid_helmet) để nâng cao độ tin cậy và khả năng xử lý tại hiện trường."
+  }
+}

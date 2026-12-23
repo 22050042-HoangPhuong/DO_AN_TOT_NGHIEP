@@ -42,6 +42,73 @@ def email_analysis(analysis_id, recipients):
     send_email(recipients, f"[Giám sát mũ bảo hiểm] Kết quả phân tích: {v['original_name']}", body, [pdf])
 
 
+def email_citizen_report(report_id):
+    report = store.get("citizen_reports", report_id)
+    if not report or not report.get("reporter_email"):
+        return
+    result = report.get("ai_verification") or {}
+    summary = result.get("confirmation_message") or (
+        "Hệ thống chưa thể hoàn tất phân tích tin báo."
+    )
+    send_email(
+        [report["reporter_email"]],
+        f"[Tiếp nhận phản ánh] Kết quả tin báo #{report_id}",
+        f"Xin chào {report.get('reporter_name') or 'Quý người dân'},\n\n"
+        f"{summary}\n\n"
+        "Đây là kết quả phân tích tự động, cần cơ quan có thẩm quyền xác minh.",
+    )
+
+
+def on_citizen_report_done(report_id):
+    report = store.get("citizen_reports", report_id)
+    if not report:
+        return
+    analysis_id = report.get("analysis_id")
+    awaiting_plate_confirmation = (
+        report.get("citizen_plate_confirmation_required")
+        and not report.get("citizen_plate_confirmation")
+    )
+    if not awaiting_plate_confirmation:
+        add_notification(
+            "done",
+            f"Đã phân tích xong tin báo #{report_id} từ cổng thông tin người dân.",
+            analysis_id,
+        )
+    if (config.AUTO_EMAIL and report.get("reporter_email")
+            and email_configured()):
+        def _go():
+            try:
+                email_citizen_report(report_id)
+                if not awaiting_plate_confirmation:
+                    add_notification(
+                        "email",
+                        f"Đã gửi kết quả tin báo #{report_id} tới người dân.",
+                        analysis_id,
+                    )
+            except Exception as e:  # noqa
+                if not awaiting_plate_confirmation:
+                    add_notification(
+                        "error",
+                        f"Gửi kết quả tin báo #{report_id} thất bại: {e}",
+                        analysis_id,
+                    )
+        threading.Thread(target=_go, daemon=True).start()
+
+
+def on_citizen_plate_confirmed(report_id):
+    report = store.get("citizen_reports", report_id)
+    if not report:
+        return
+    confirmation = report.get("citizen_plate_confirmation") or {}
+    if confirmation.get("status") == "correct":
+        message = f"Người gửi xác nhận biển số AI đọc đúng cho tin báo #{report_id}."
+    else:
+        corrected_plate = confirmation.get("corrected_plate")
+        plate_note = f": {corrected_plate}" if corrected_plate else " (chưa có biển số sửa lại)"
+        message = f"Người gửi báo AI đọc sai biển số cho tin báo #{report_id}{plate_note}."
+    add_notification("done", message, report.get("analysis_id"))
+
+
 def on_analysis_done(analysis_id):
     a = store.get("analyses", analysis_id)
     v = store.get("videos", a["video_id"])

@@ -1,0 +1,364 @@
+{% extends "base.html" %}
+{% block title %}Hiệu chỉnh camera giao thông{% endblock %}
+{% block body %}
+<h1>Hiệu chỉnh camera: đèn đỏ &amp; sai làn</h1>
+<div class="card">
+  <p><b>{{ source.title }}</b></p>
+  <p class="mut">Kênh: <a href="{{ source.author_url }}" target="_blank" rel="noopener noreferrer">{{ source.author }}</a></p>
+  <p class="mut">{{ source.note }}</p>
+  <p>Nguồn: <a href="{{ source.url }}" target="_blank" rel="noopener noreferrer">{{ source.url }}</a></p>
+  <p class="mut">Video đang dùng: <b>{{ video.original_name }}</b></p>
+  <div class="grid g2" style="grid-template-columns:minmax(0,3fr) minmax(240px,1fr);align-items:start">
+    <div>
+      <video id="sourceVideo" controls preload="metadata" style="width:100%;max-height:520px;background:#111"
+             src="{{ url_for('media', rel='videos/' + video.filename) }}"></video>
+      <p><button type="button" class="sec" id="captureFrame">Chụp khung hình hiện tại để hiệu chỉnh</button></p>
+      <p id="capturePrompt" class="mut">Tua video đến khung hình muốn dùng, sau đó bấm chụp để mở phần hiệu chỉnh.</p>
+    </div>
+    <form method="post" enctype="multipart/form-data"
+          action="{{ url_for('replace_traffic_video', source_id=source_id) }}"
+          class="step-card">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
+      <label for="replacementVideo">Thay video camera</label>
+      <input id="replacementVideo" type="file" name="video" accept="video/*" required>
+      <p class="mut">Dùng khi giáo viên yêu cầu đổi video. Video cũ vẫn được giữ cho các kết quả đã phân tích.</p>
+      <button type="submit" class="sec">Thay video</button>
+    </form>
+    <div class="step-card" style="margin-top:12px">
+      <button type="submit" form="trafficForm" id="analyzeButton">Phân tích video</button>
+      <p class="mut" style="margin-bottom:0">Chụp khung hình và hoàn tất hiệu chỉnh trước khi bắt đầu.</p>
+    </div>
+  </div>
+  <div id="calibrationPreview" style="display:none;max-width:900px">
+    <p class="mut">Khung hình đã chụp để hiệu chỉnh. Tua video rồi chụp lại để chọn khung khác.</p>
+    <canvas id="calibrationCanvas" style="display:block;width:100%;height:auto;border:1px solid var(--line);background:#111;cursor:crosshair"></canvas>
+  </div>
+</div>
+
+<div class="card" id="calibrationEditor" style="display:none">
+  <h2>Hiệu chỉnh đèn đỏ, bốn làn và chiều xe</h2>
+  <p class="mut">Đèn: bấm hai góc đối diện. Ranh giới chiều xe: bấm hai đầu đường phân cách; bốn vùng làn phải nằm cùng phía cần giám sát. Vùng làn và vùng ra: bấm bốn góc. Vạch: bấm hai đầu. Phía tiếp cận: bấm một điểm trước vạch. Hãy đánh dấu vùng ra đủ xa để nhận biết xe tiếp tục qua giao lộ.</p>
+  <form method="post" action="{{ url_for('analyze_traffic_source', source_id=source_id) }}" id="trafficForm">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
+    <div class="grid g3">
+      <div>
+        <label>Đang đánh dấu</label>
+        <select id="calibrationMode">
+          <option value="signal_straight">Đèn đi thẳng</option>
+          <option value="signal_left_turn">Đèn rẽ trái</option>
+          <option value="direction_boundary">Ranh giới hai chiều xe</option>
+          <option value="zone">Vùng chạy của làn</option>
+          <option value="line">Vạch dừng của làn</option>
+          <option value="approach">Phía tiếp cận của làn</option>
+          <option value="exit_straight">Vùng xe ra hướng đi thẳng</option>
+          <option value="exit_left_turn">Vùng xe ra hướng rẽ trái</option>
+        </select>
+      </div>
+      <div id="laneTargetWrap">
+        <label>Làn</label>
+        <select id="laneTarget">
+          {% for lane in lane_definitions %}
+          <option value="{{ lane.id }}">{{ lane.name }} ({{ movement_labels[lane.movement] }})</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div style="display:flex;align-items:flex-end">
+        <button type="button" class="sec" id="resetCalibration">Xóa toàn bộ dấu</button>
+      </div>
+    </div>
+    <p id="calibrationStatus" class="mut"></p>
+    <input type="hidden" name="traffic_config" id="trafficConfig">
+  </form>
+</div>
+{% endblock %}
+{% block js %}
+<script>
+(() => {
+  const video = document.getElementById('sourceVideo');
+  const canvas = document.getElementById('calibrationCanvas');
+  const context = canvas.getContext('2d');
+  const capturedFrame = document.createElement('canvas');
+  const capturedContext = capturedFrame.getContext('2d');
+  const mode = document.getElementById('calibrationMode');
+  const laneTarget = document.getElementById('laneTarget');
+  const laneTargetWrap = document.getElementById('laneTargetWrap');
+  const status = document.getElementById('calibrationStatus');
+  const preview = document.getElementById('calibrationPreview');
+  const editor = document.getElementById('calibrationEditor');
+  const capturePrompt = document.getElementById('capturePrompt');
+  const form = document.getElementById('trafficForm');
+  const configInput = document.getElementById('trafficConfig');
+  const laneDefinitions = {{ lane_definitions|tojson }};
+  const saved = {{ saved_calibration|tojson }};
+  const calibration = {
+    signals: { straight: null, left_turn: null },
+    lanes: {},
+    exit_zones: { straight: null, left_turn: null },
+    direction_boundary: null
+  };
+  let pending = [];
+  let hasCapturedFrame = false;
+
+  laneDefinitions.forEach(lane => {
+    calibration.lanes[lane.id] = {
+      zone: null,
+      stop_line: null,
+      approach_point: null
+    };
+  });
+  if (saved && saved.signals && saved.lanes && saved.exit_zones) {
+    calibration.signals.straight = saved.signals.straight || null;
+    calibration.signals.left_turn = saved.signals.left_turn || null;
+    calibration.exit_zones.straight = saved.exit_zones.straight || null;
+    calibration.exit_zones.left_turn = saved.exit_zones.left_turn || null;
+    calibration.direction_boundary = saved.direction_boundary || null;
+    saved.lanes.forEach(lane => {
+      if (calibration.lanes[lane.id]) {
+        calibration.lanes[lane.id].zone = lane.zone || null;
+        calibration.lanes[lane.id].stop_line = lane.stop_line || null;
+        calibration.lanes[lane.id].approach_point = lane.approach_point || null;
+      }
+    });
+  }
+
+  function drawCalibration() {
+    if (!canvas.width || !canvas.height) return;
+    context.drawImage(capturedFrame, 0, 0, canvas.width, canvas.height);
+
+    [
+      { key: 'straight', color: '#ff3040', label: 'Đèn đi thẳng' },
+      { key: 'left_turn', color: '#ff9f1c', label: 'Đèn rẽ trái' }
+    ].forEach(signal => {
+      const roi = calibration.signals[signal.key];
+      if (!roi) return;
+      context.strokeStyle = signal.color;
+      context.lineWidth = Math.max(3, canvas.width / 400);
+      context.strokeRect(roi[0] * canvas.width, roi[1] * canvas.height,
+                         (roi[2] - roi[0]) * canvas.width,
+                         (roi[3] - roi[1]) * canvas.height);
+      context.fillStyle = signal.color;
+      context.fillText(signal.label, roi[0] * canvas.width, roi[1] * canvas.height - 5);
+    });
+
+    [
+      { key: 'straight', label: 'Ra hướng thẳng' },
+      { key: 'left_turn', label: 'Ra hướng rẽ trái' }
+    ].forEach(exit => {
+      const points = calibration.exit_zones[exit.key];
+      if (!points) return;
+      context.strokeStyle = '#ff00ff';
+      context.lineWidth = Math.max(3, canvas.width / 400);
+      context.beginPath();
+      points.forEach((point, index) => {
+        const x = point[0] * canvas.width;
+        const y = point[1] * canvas.height;
+        if (index === 0) context.moveTo(x, y);
+        else context.lineTo(x, y);
+      });
+      context.closePath();
+      context.stroke();
+      context.fillStyle = '#ff00ff';
+      context.fillText(exit.label, points[0][0] * canvas.width,
+                       points[0][1] * canvas.height - 5);
+    });
+
+    if (calibration.direction_boundary) {
+      const [[x1, y1], [x2, y2]] = calibration.direction_boundary;
+      context.strokeStyle = '#ffffff';
+      context.lineWidth = Math.max(4, canvas.width / 300);
+      context.beginPath();
+      context.moveTo(x1 * canvas.width, y1 * canvas.height);
+      context.lineTo(x2 * canvas.width, y2 * canvas.height);
+      context.stroke();
+      context.fillStyle = '#ffffff';
+      context.fillText('Ranh giới chiều xe', x1 * canvas.width,
+                       y1 * canvas.height - 7);
+    }
+
+    laneDefinitions.forEach((lane, index) => {
+      const marks = calibration.lanes[lane.id];
+      const color = ['#00e5ff', '#b388ff', '#69f0ae', '#ffd740'][index];
+      if (marks.zone) {
+        context.strokeStyle = color;
+        context.lineWidth = Math.max(2, canvas.width / 500);
+        context.beginPath();
+        marks.zone.forEach((point, pointIndex) => {
+          const x = point[0] * canvas.width;
+          const y = point[1] * canvas.height;
+          if (pointIndex === 0) context.moveTo(x, y);
+          else context.lineTo(x, y);
+        });
+        context.closePath();
+        context.stroke();
+        context.fillStyle = color;
+        context.fillText(lane.name, marks.zone[0][0] * canvas.width,
+                         marks.zone[0][1] * canvas.height - 5);
+      }
+      if (marks.stop_line) {
+        const [[x1, y1], [x2, y2]] = marks.stop_line;
+        context.strokeStyle = color;
+        context.lineWidth = Math.max(3, canvas.width / 400);
+        context.beginPath();
+        context.moveTo(x1 * canvas.width, y1 * canvas.height);
+        context.lineTo(x2 * canvas.width, y2 * canvas.height);
+        context.stroke();
+        context.fillStyle = color;
+        context.fillText(lane.name, x1 * canvas.width, y1 * canvas.height - 5);
+      }
+      if (marks.approach_point) {
+        context.fillStyle = color;
+        context.beginPath();
+        context.arc(marks.approach_point[0] * canvas.width,
+                    marks.approach_point[1] * canvas.height,
+                    Math.max(6, canvas.width / 100), 0, Math.PI * 2);
+        context.fill();
+      }
+    });
+
+    pending.forEach(point => {
+      context.fillStyle = '#ffff00';
+      context.beginPath();
+      context.arc(point[0] * canvas.width, point[1] * canvas.height,
+                  Math.max(5, canvas.width / 120), 0, Math.PI * 2);
+      context.fill();
+    });
+  }
+
+  function missingMarks() {
+    const missing = [];
+    if (!calibration.signals.straight) missing.push('đèn đi thẳng');
+    if (!calibration.signals.left_turn) missing.push('đèn rẽ trái');
+    if (!calibration.direction_boundary) missing.push('ranh giới hai chiều xe');
+    laneDefinitions.forEach(lane => {
+      const marks = calibration.lanes[lane.id];
+      if (!marks.zone) missing.push('vùng ' + lane.name);
+      if (!marks.stop_line) missing.push('vạch ' + lane.name);
+      if (!marks.approach_point) missing.push('phía tiếp cận ' + lane.name);
+    });
+    if (!calibration.exit_zones.straight) missing.push('vùng ra hướng thẳng');
+    if (!calibration.exit_zones.left_turn) missing.push('vùng ra hướng rẽ trái');
+    return missing;
+  }
+
+  function showStatus() {
+    const missing = missingMarks();
+    status.textContent = missing.length
+      ? 'Còn cần đánh dấu: ' + missing.join(', ') + '.'
+      : 'Đã đủ dấu. Xe dừng ngay sau vạch đỏ và xe tiếp tục qua giao lộ sẽ được phân loại riêng.';
+    status.style.color = missing.length ? 'var(--mut)' : 'var(--ok)';
+    const laneMode = ['zone', 'line', 'approach'].indexOf(mode.value) >= 0;
+    laneTargetWrap.style.display = laneMode ? '' : 'none';
+  }
+
+  function captureCurrentFrame() {
+    if (video.readyState < 2 || !video.videoWidth || !video.videoHeight) {
+      capturePrompt.textContent = 'Video chưa sẵn sàng. Hãy phát hoặc tua đến khung hình cần hiệu chỉnh rồi chụp lại.';
+      capturePrompt.style.color = 'var(--err)';
+      return;
+    }
+    capturedFrame.width = video.videoWidth;
+    capturedFrame.height = video.videoHeight;
+    capturedContext.drawImage(
+      video, 0, 0, capturedFrame.width, capturedFrame.height,
+    );
+    canvas.width = capturedFrame.width;
+    canvas.height = capturedFrame.height;
+    preview.style.display = 'block';
+    editor.style.display = '';
+    capturePrompt.style.display = 'none';
+    hasCapturedFrame = true;
+    drawCalibration();
+    showStatus();
+  }
+  document.getElementById('captureFrame')
+    .addEventListener('click', captureCurrentFrame);
+  mode.addEventListener('change', () => { pending = []; showStatus(); });
+  laneTarget.addEventListener('change', () => { pending = []; });
+
+  canvas.addEventListener('click', event => {
+    if (!canvas.width || !canvas.height) return;
+    const rect = canvas.getBoundingClientRect();
+    const point = [
+      Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width)),
+      Math.min(1, Math.max(0, (event.clientY - rect.top) / rect.height))
+    ];
+
+    if (mode.value === 'approach') {
+      calibration.lanes[laneTarget.value].approach_point = point;
+      pending = [];
+    } else {
+      pending.push(point);
+      const polygonMode = ['zone', 'exit_straight', 'exit_left_turn']
+        .indexOf(mode.value) >= 0;
+      const requiredPoints = polygonMode ? 4 : 2;
+      if (pending.length === requiredPoints) {
+        if (mode.value.indexOf('signal_') === 0) {
+          const signal = mode.value.slice('signal_'.length);
+          calibration.signals[signal] = [
+            Math.min(pending[0][0], pending[1][0]),
+            Math.min(pending[0][1], pending[1][1]),
+            Math.max(pending[0][0], pending[1][0]),
+            Math.max(pending[0][1], pending[1][1])
+          ];
+        } else if (mode.value.indexOf('exit_') === 0) {
+          const movement = mode.value.slice('exit_'.length);
+          calibration.exit_zones[movement] = pending;
+        } else if (mode.value === 'zone') {
+          calibration.lanes[laneTarget.value].zone = pending;
+        } else if (mode.value === 'direction_boundary') {
+          calibration.direction_boundary = pending;
+        } else {
+          calibration.lanes[laneTarget.value].stop_line = [pending[0], pending[1]];
+        }
+        pending = [];
+      }
+    }
+    drawCalibration();
+    showStatus();
+  });
+
+  document.getElementById('resetCalibration').addEventListener('click', () => {
+    calibration.signals.straight = null;
+    calibration.signals.left_turn = null;
+    calibration.exit_zones.straight = null;
+    calibration.exit_zones.left_turn = null;
+    calibration.direction_boundary = null;
+    laneDefinitions.forEach(lane => {
+      calibration.lanes[lane.id] = {
+        zone: null,
+        stop_line: null,
+        approach_point: null
+      };
+    });
+    pending = [];
+    drawCalibration();
+    showStatus();
+  });
+
+  form.addEventListener('submit', event => {
+    if (!hasCapturedFrame) {
+      event.preventDefault();
+      alert('Hãy tua đến khung hình cần hiệu chỉnh và chụp khung hình trước.');
+      return;
+    }
+    const missing = missingMarks();
+    if (missing.length) {
+      event.preventDefault();
+      alert('Hãy hoàn tất hiệu chỉnh: ' + missing.join(', ') + '.');
+      return;
+    }
+    configInput.value = JSON.stringify({
+      signals: calibration.signals,
+      exit_zones: calibration.exit_zones,
+      direction_boundary: calibration.direction_boundary,
+      lanes: laneDefinitions.map(lane => ({
+        ...lane,
+        ...calibration.lanes[lane.id]
+      }))
+    });
+  });
+
+  showStatus();
+})();
+</script>
+{% endblock %}

@@ -57,6 +57,36 @@ def detect_traffic_objects(frame, conf=0.15, return_motos=False):
     return vehicles, persons
 
 
+def detect_road_vehicles(
+        frame,
+        conf=config.TRAFFIC_DEFAULT_CONFIDENCE,
+        motorcycle_conf=config.TRAFFIC_DEFAULT_MOTORCYCLE_CONFIDENCE,
+        imgsz=config.TRAFFIC_IMAGE_SIZE):
+    """Detect cars, motorcycles, buses, and trucks for traffic-flow analysis."""
+    model = get_traffic_model()
+    with _lock:
+        res = model.predict(
+            frame, classes=[2, 3, 5, 7], conf=min(conf, motorcycle_conf),
+            imgsz=imgsz, verbose=False, device=config.DEVICE or None,
+        )[0]
+
+    labels = {2: "car", 3: "motorcycle", 5: "bus", 7: "truck"}
+    detections = []
+    if res.boxes is not None:
+        for box in res.boxes:
+            class_id = int(box.cls[0])
+            confidence = float(box.conf[0])
+            threshold = motorcycle_conf if class_id == 3 else conf
+            if confidence < threshold:
+                continue
+            detections.append({
+                "box": [float(v) for v in box.xyxy[0]],
+                "name": labels[class_id],
+                "conf": confidence,
+            })
+    return detections
+
+
 def detect_vehicles(frame, conf=0.20):
     """Duy trì tương thích ngược."""
     vehicles, _ = detect_traffic_objects(frame, conf=conf)

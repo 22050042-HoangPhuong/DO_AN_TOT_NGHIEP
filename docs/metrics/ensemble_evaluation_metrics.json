@@ -1,0 +1,411 @@
+{
+  "dataset_evaluated": "datasets/unified_helmet_cap_plate/valid",
+  "dataset_split_nature": "Tập Kiểm định (Validation Set gồm 895 ảnh, không phải test split độc lập)",
+  "total_images_evaluated": 895,
+  "ensemble_model_components": [
+    "YOLO11s (best_helmet_plate_yolo11s_DATA_1P2_OK.pt)",
+    "YOLOv8 Cap/Plate (best_cap_plate.pt)"
+  ],
+  "post_processing": "Batched NMS (IoU 0.45) + Cross-Class Head NMS (IoU 0.40)",
+  "average_inference_latency_ms": 163.2,
+  "optimal_confidence_threshold": 0.6,
+  "confidence_threshold_sweep": {
+    "0.15": {
+      "overall": {
+        "precision": 0.449,
+        "recall": 0.71,
+        "f1_score": 0.55,
+        "total_tp": 1257,
+        "total_fp": 1543,
+        "total_fn": 514
+      },
+      "per_class": {
+        "helmet": {
+          "tp": 712,
+          "fp": 993,
+          "fn": 401,
+          "precision": 0.418,
+          "recall": 0.64,
+          "f1_score": 0.505
+        },
+        "no_helmet": {
+          "tp": 249,
+          "fp": 321,
+          "fn": 82,
+          "precision": 0.437,
+          "recall": 0.752,
+          "f1_score": 0.553
+        },
+        "plate": {
+          "tp": 248,
+          "fp": 156,
+          "fn": 10,
+          "precision": 0.614,
+          "recall": 0.961,
+          "f1_score": 0.749
+        },
+        "invalid_helmet": {
+          "tp": 48,
+          "fp": 73,
+          "fn": 21,
+          "precision": 0.397,
+          "recall": 0.696,
+          "f1_score": 0.505
+        }
+      }
+    },
+    "0.2": {
+      "overall": {
+        "precision": 0.466,
+        "recall": 0.697,
+        "f1_score": 0.559,
+        "total_tp": 1234,
+        "total_fp": 1413,
+        "total_fn": 537
+      },
+      "per_class": {
+        "helmet": {
+          "tp": 701,
+          "fp": 917,
+          "fn": 412,
+          "precision": 0.433,
+          "recall": 0.63,
+          "f1_score": 0.513
+        },
+        "no_helmet": {
+          "tp": 246,
+          "fp": 300,
+          "fn": 85,
+          "precision": 0.451,
+          "recall": 0.743,
+          "f1_score": 0.561
+        },
+        "plate": {
+          "tp": 239,
+          "fp": 124,
+          "fn": 19,
+          "precision": 0.658,
+          "recall": 0.926,
+          "f1_score": 0.77
+        },
+        "invalid_helmet": {
+          "tp": 48,
+          "fp": 72,
+          "fn": 21,
+          "precision": 0.4,
+          "recall": 0.696,
+          "f1_score": 0.508
+        }
+      }
+    },
+    "0.25": {
+      "overall": {
+        "precision": 0.48,
+        "recall": 0.685,
+        "f1_score": 0.564,
+        "total_tp": 1213,
+        "total_fp": 1315,
+        "total_fn": 558
+      },
+      "per_class": {
+        "helmet": {
+          "tp": 687,
+          "fp": 858,
+          "fn": 426,
+          "precision": 0.445,
+          "recall": 0.617,
+          "f1_score": 0.517
+        },
+        "no_helmet": {
+          "tp": 244,
+          "fp": 286,
+          "fn": 87,
+          "precision": 0.46,
+          "recall": 0.737,
+          "f1_score": 0.567
+        },
+        "plate": {
+          "tp": 234,
+          "fp": 101,
+          "fn": 24,
+          "precision": 0.699,
+          "recall": 0.907,
+          "f1_score": 0.789
+        },
+        "invalid_helmet": {
+          "tp": 48,
+          "fp": 70,
+          "fn": 21,
+          "precision": 0.407,
+          "recall": 0.696,
+          "f1_score": 0.513
+        }
+      }
+    },
+    "0.3": {
+      "overall": {
+        "precision": 0.489,
+        "recall": 0.673,
+        "f1_score": 0.566,
+        "total_tp": 1191,
+        "total_fp": 1244,
+        "total_fn": 580
+      },
+      "per_class": {
+        "helmet": {
+          "tp": 680,
+          "fp": 815,
+          "fn": 433,
+          "precision": 0.455,
+          "recall": 0.611,
+          "f1_score": 0.521
+        },
+        "no_helmet": {
+          "tp": 241,
+          "fp": 274,
+          "fn": 90,
+          "precision": 0.468,
+          "recall": 0.728,
+          "f1_score": 0.57
+        },
+        "plate": {
+          "tp": 224,
+          "fp": 85,
+          "fn": 34,
+          "precision": 0.725,
+          "recall": 0.868,
+          "f1_score": 0.79
+        },
+        "invalid_helmet": {
+          "tp": 46,
+          "fp": 70,
+          "fn": 23,
+          "precision": 0.397,
+          "recall": 0.667,
+          "f1_score": 0.497
+        }
+      }
+    },
+    "0.4": {
+      "overall": {
+        "precision": 0.51,
+        "recall": 0.647,
+        "f1_score": 0.57,
+        "total_tp": 1145,
+        "total_fp": 1099,
+        "total_fn": 626
+      },
+      "per_class": {
+        "helmet": {
+          "tp": 656,
+          "fp": 719,
+          "fn": 457,
+          "precision": 0.477,
+          "recall": 0.589,
+          "f1_score": 0.527
+        },
+        "no_helmet": {
+          "tp": 235,
+          "fp": 256,
+          "fn": 96,
+          "precision": 0.479,
+          "recall": 0.71,
+          "f1_score": 0.572
+        },
+        "plate": {
+          "tp": 209,
+          "fp": 58,
+          "fn": 49,
+          "precision": 0.783,
+          "recall": 0.81,
+          "f1_score": 0.796
+        },
+        "invalid_helmet": {
+          "tp": 45,
+          "fp": 66,
+          "fn": 24,
+          "precision": 0.405,
+          "recall": 0.652,
+          "f1_score": 0.5
+        }
+      }
+    },
+    "0.5": {
+      "overall": {
+        "precision": 0.535,
+        "recall": 0.623,
+        "f1_score": 0.576,
+        "total_tp": 1103,
+        "total_fp": 959,
+        "total_fn": 668
+      },
+      "per_class": {
+        "helmet": {
+          "tp": 634,
+          "fp": 621,
+          "fn": 479,
+          "precision": 0.505,
+          "recall": 0.57,
+          "f1_score": 0.535
+        },
+        "no_helmet": {
+          "tp": 226,
+          "fp": 236,
+          "fn": 105,
+          "precision": 0.489,
+          "recall": 0.683,
+          "f1_score": 0.57
+        },
+        "plate": {
+          "tp": 199,
+          "fp": 41,
+          "fn": 59,
+          "precision": 0.829,
+          "recall": 0.771,
+          "f1_score": 0.799
+        },
+        "invalid_helmet": {
+          "tp": 44,
+          "fp": 61,
+          "fn": 25,
+          "precision": 0.419,
+          "recall": 0.638,
+          "f1_score": 0.506
+        }
+      }
+    },
+    "0.6": {
+      "overall": {
+        "precision": 0.565,
+        "recall": 0.596,
+        "f1_score": 0.58,
+        "total_tp": 1055,
+        "total_fp": 813,
+        "total_fn": 716
+      },
+      "per_class": {
+        "helmet": {
+          "tp": 606,
+          "fp": 528,
+          "fn": 507,
+          "precision": 0.534,
+          "recall": 0.544,
+          "f1_score": 0.539
+        },
+        "no_helmet": {
+          "tp": 219,
+          "fp": 207,
+          "fn": 112,
+          "precision": 0.514,
+          "recall": 0.662,
+          "f1_score": 0.579
+        },
+        "plate": {
+          "tp": 187,
+          "fp": 22,
+          "fn": 71,
+          "precision": 0.895,
+          "recall": 0.725,
+          "f1_score": 0.801
+        },
+        "invalid_helmet": {
+          "tp": 43,
+          "fp": 56,
+          "fn": 26,
+          "precision": 0.434,
+          "recall": 0.623,
+          "f1_score": 0.512
+        }
+      }
+    },
+    "0.8": {
+      "overall": {
+        "precision": 0.608,
+        "recall": 0.396,
+        "f1_score": 0.48,
+        "total_tp": 702,
+        "total_fp": 453,
+        "total_fn": 1069
+      },
+      "per_class": {
+        "helmet": {
+          "tp": 424,
+          "fp": 286,
+          "fn": 689,
+          "precision": 0.597,
+          "recall": 0.381,
+          "f1_score": 0.465
+        },
+        "no_helmet": {
+          "tp": 167,
+          "fp": 126,
+          "fn": 164,
+          "precision": 0.57,
+          "recall": 0.505,
+          "f1_score": 0.535
+        },
+        "plate": {
+          "tp": 77,
+          "fp": 3,
+          "fn": 181,
+          "precision": 0.963,
+          "recall": 0.298,
+          "f1_score": 0.456
+        },
+        "invalid_helmet": {
+          "tp": 34,
+          "fp": 38,
+          "fn": 35,
+          "precision": 0.472,
+          "recall": 0.493,
+          "f1_score": 0.482
+        }
+      }
+    }
+  },
+  "optimal_metrics": {
+    "overall": {
+      "precision": 0.565,
+      "recall": 0.596,
+      "f1_score": 0.58,
+      "total_tp": 1055,
+      "total_fp": 813,
+      "total_fn": 716
+    },
+    "per_class": {
+      "helmet": {
+        "tp": 606,
+        "fp": 528,
+        "fn": 507,
+        "precision": 0.534,
+        "recall": 0.544,
+        "f1_score": 0.539
+      },
+      "no_helmet": {
+        "tp": 219,
+        "fp": 207,
+        "fn": 112,
+        "precision": 0.514,
+        "recall": 0.662,
+        "f1_score": 0.579
+      },
+      "plate": {
+        "tp": 187,
+        "fp": 22,
+        "fn": 71,
+        "precision": 0.895,
+        "recall": 0.725,
+        "f1_score": 0.801
+      },
+      "invalid_helmet": {
+        "tp": 43,
+        "fp": 56,
+        "fn": 26,
+        "precision": 0.434,
+        "recall": 0.623,
+        "f1_score": 0.512
+      }
+    }
+  },
+  "council_scientific_conclusion": "Khảo sát 8 ngưỡng confidence cho thấy F1 của Ensemble đạt cực đại ở conf = 0.6 (F1 = 0.58); ở ngưỡng mặc định của ứng dụng (0.30) F1 = 0.566 với Recall cao hơn. Ở ngưỡng 0.80 Recall giảm mạnh. Kết quả đo trên tập validation 895 ảnh (không phải test độc lập) với trọng số hiện hành; hệ thống đóng vai trò hỗ trợ ra quyết định, không phải hệ thống phán quyết tự động."
+}

@@ -6,8 +6,9 @@
   <a href="/citizen-report" class="btn">Gửi tin báo phản ánh mới</a>
 </div>
 
-<div class="card">
+<div class="card table-card">
   {% if reports %}
+  <div class="table-scroll">
   <table>
     <thead>
       <tr>
@@ -17,7 +18,9 @@
         <th>Biển số báo</th>
         <th>Biển số AI đọc</th>
         <th>Trạng thái biển số</th>
-        <th>Kết quả thẩm định</th>
+        <th>Đối chiếu thủ công</th>
+        <th>Xác nhận của người gửi</th>
+        <th>Trạng thái hồ sơ</th>
         <th>Thời điểm gửi</th>
         <th>Hành động</th>
       </tr>
@@ -26,7 +29,7 @@
       {% for r in reports %}
       {% set ai = r.ai_verification or {} %}
       <tr>
-        <td><a href="/citizen-report/{{ r._id }}"><b>#{{ r._id }}</b></a></td>
+        <td><a href="/citizen-report/{{ r._id }}?view=authority"><b>#{{ r._id }}</b></a></td>
         <td>{{ r.reporter_name }}</td>
         <td>{{ r.reporter_phone or '-' }}</td>
         <td>{{ r.reported_plate or '-' }}</td>
@@ -40,6 +43,8 @@
         <td>
           {% if ai.plate_status == 'MATCHED' %}
             <span class="badge-matched" style="font-size:11px;padding:2px 8px">Đúng biển</span>
+          {% elif ai.plate_status == 'SIMILAR' %}
+            <span class="badge-unreadable" style="font-size:11px;padding:2px 8px">Cần đối chiếu thủ công</span>
           {% elif ai.plate_status == 'MISMATCHED' %}
             <span class="badge-mismatched" style="font-size:11px;padding:2px 8px">Sai lệch</span>
           {% elif ai.plate_status in ('PLATE_NOT_FOUND', 'UNREADABLE') %}
@@ -51,22 +56,68 @@
           {% endif %}
         </td>
         <td>
-          <span class="tag {{ r.status }}">
-            {% if r.status == 'verified_violation' %}Có vi phạm
-            {% elif r.status == 'rejected_no_violation' %}Không vi phạm
+          {% set plate_review = r.plate_review or {} %}
+          {% if plate_review.status == 'present' %}
+            {{ plate_review.plate }}
+          {% elif plate_review.status == 'no_plate' %}
+            <span class="badge-mismatched">Xe không có biển</span>
+          {% elif plate_review.status == 'unreadable' %}
+            <span class="badge-unreadable">Không đọc được</span>
+          {% elif ai.plate_status == 'VERIFIED_MANUAL' %}
+            {{ plate_review.plate or ai.plate_detected }}
+          {% else %}
+            <span class="mut">Chưa đối chiếu</span>
+          {% endif %}
+        </td>
+        <td>
+          {% set plate_confirmation = r.citizen_plate_confirmation or {} %}
+          {% if not r.citizen_plate_confirmation_required %}
+            <span class="mut">Không yêu cầu</span>
+          {% elif plate_confirmation.status == 'correct' %}
+            <span class="badge-matched">Đã xác nhận đúng</span>
+          {% elif plate_confirmation.status == 'incorrect' %}
+            <span class="badge-mismatched">Đã báo sai{% if plate_confirmation.corrected_plate %}: {{ plate_confirmation.corrected_plate }}{% endif %}</span>
+          {% else %}
+            <span class="badge-unreadable">Chờ người gửi xác nhận</span>
+          {% endif %}
+        </td>
+        <td>
+          <span class="tag {{ r.review_status or r.ai_status or r.status }}">
+            {% if r.review_status == 'approved' and not r.ai_plate_match %}Cần bổ sung đối chiếu biển số
+            {% elif r.review_status == 'approved' %}Cán bộ duyệt
+            {% elif r.review_status == 'rejected' %}Cán bộ bác bỏ
+            {% elif r.review_status == 'inconclusive' %}Cán bộ ghi nhận chưa đủ căn cứ
+            {% elif r.ai_status == 'needs_review' %}AI đề xuất xem lại
+            {% elif r.ai_status == 'inconclusive' %}AI chưa đủ căn cứ
             {% elif r.status == 'processing' %}Đang xử lý
             {% elif r.status == 'queued' %}Chờ
+            {% elif r.status == 'done' %}Đã phân tích
+            {% elif r.status == 'verified_violation' %}Kết quả AI cũ — cần xem lại
+            {% elif r.status == 'rejected_no_violation' %}Kết quả AI cũ — chưa đủ căn cứ
+            {% elif r.status == 'error' %}Lỗi xử lý
             {% else %}Lỗi{% endif %}
           </span>
         </td>
         <td class="mut">{{ r.created_at|dt }}</td>
         <td>
-          <a href="/citizen-report/{{ r._id }}" class="btn sec" style="padding:4px 8px;font-size:13px">Chi tiết →</a>
+          <div class="row" style="flex-wrap:nowrap;gap:8px">
+            <a href="/citizen-report/{{ r._id }}?view=authority" class="btn sec" style="padding:4px 8px;font-size:13px">Chi tiết →</a>
+            {% if r.status in ('queued', 'processing') %}
+              <button type="button" class="danger" disabled title="Chờ xử lý xong mới có thể xóa">{{ 'Chờ xử lý' if r.status == 'queued' else 'Đang xử lý' }}</button>
+            {% else %}
+              <form action="{{ url_for('delete_citizen_report', rid=r._id) }}" method="post"
+                    onsubmit="return confirm('Xóa vĩnh viễn tin báo này cùng video, bằng chứng và kết quả phân tích?')">
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
+                <button type="submit" class="danger" style="padding:4px 8px;font-size:13px">Xóa</button>
+              </form>
+            {% endif %}
+          </div>
         </td>
       </tr>
       {% endfor %}
     </tbody>
   </table>
+  </div>
   {% else %}
     <p class="mut">Chưa có tin báo nào. Hãy bấm "Gửi tin báo phản ánh mới" để gửi tin đầu tiên.</p>
   {% endif %}

@@ -1,0 +1,169 @@
+{
+ "video": "helmet_app/data/videos/nguy_hiem_test.mp4",
+ "stride": 4,
+ "rider_candidates": [
+  {
+   "id": "nguyhiem_f44_0",
+   "frame": 44,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.89)"
+  },
+  {
+   "id": "nguyhiem_f48_1",
+   "frame": 48,
+   "accepted": false,
+   "reason": "Không phát hiện phương tiện giao thông gắn liền với người này"
+  },
+  {
+   "id": "nguyhiem_f56_2",
+   "frame": 56,
+   "accepted": false,
+   "reason": "Không phát hiện phương tiện giao thông gắn liền với người này"
+  },
+  {
+   "id": "nguyhiem_f72_3",
+   "frame": 72,
+   "accepted": false,
+   "reason": "Không phát hiện phương tiện giao thông gắn liền với người này"
+  },
+  {
+   "id": "nguyhiem_f88_4",
+   "frame": 88,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.43)"
+  },
+  {
+   "id": "nguyhiem_f96_5",
+   "frame": 96,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "nguyhiem_f104_6",
+   "frame": 104,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=1.07)"
+  },
+  {
+   "id": "nguyhiem_f108_7",
+   "frame": 108,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=1.11)"
+  },
+  {
+   "id": "nguyhiem_f120_8",
+   "frame": 120,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.42)"
+  },
+  {
+   "id": "nguyhiem_f168_9",
+   "frame": 168,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "nguyhiem_f244_10",
+   "frame": 244,
+   "accepted": false,
+   "reason": "Không phát hiện phương tiện giao thông gắn liền với người này"
+  },
+  {
+   "id": "nguyhiem_f284_11",
+   "frame": 284,
+   "accepted": false,
+   "reason": "Không phát hiện phương tiện giao thông gắn liền với người này"
+  },
+  {
+   "id": "nguyhiem_f288_12",
+   "frame": 288,
+   "accepted": false,
+   "reason": "Không phát hiện phương tiện giao thông gắn liền với người này"
+  },
+  {
+   "id": "nguyhiem_f392_13",
+   "frame": 392,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.54)"
+  },
+  {
+   "id": "nguyhiem_f396_14",
+   "frame": 396,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.72)"
+  },
+  {
+   "id": "nguyhiem_f400_15",
+   "frame": 400,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.88)"
+  },
+  {
+   "id": "nguyhiem_f412_16",
+   "frame": 412,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.28)"
+  },
+  {
+   "id": "nguyhiem_f416_17",
+   "frame": 416,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.48)"
+  },
+  {
+   "id": "nguyhiem_f480_18",
+   "frame": 480,
+   "accepted": false,
+   "reason": "Không phát hiện phương tiện giao thông gắn liền với người này"
+  },
+  {
+   "id": "nguyhiem_f484_19",
+   "frame": 484,
+   "accepted": false,
+   "reason": "Không phát hiện phương tiện giao thông gắn liền với người này"
+  },
+  {
+   "id": "nguyhiem_f544_20",
+   "frame": 544,
+   "accepted": false,
+   "reason": "Không phát hiện phương tiện giao thông gắn liền với người này"
+  },
+  {
+   "id": "nguyhiem_f548_21",
+   "frame": 548,
+   "accepted": false,
+   "reason": "Không phát hiện phương tiện giao thông gắn liền với người này"
+  },
+  {
+   "id": "nguyhiem_f560_22",
+   "frame": 560,
+   "accepted": false,
+   "reason": "Không phát hiện phương tiện giao thông gắn liền với người này"
+  },
+  {
+   "id": "nguyhiem_f564_23",
+   "frame": 564,
+   "accepted": false,
+   "reason": "Không phát hiện phương tiện giao thông gắn liền với người này"
+  },
+  {
+   "id": "nguyhiem_f568_24",
+   "frame": 568,
+   "accepted": false,
+   "reason": "Không phát hiện phương tiện giao thông gắn liền với người này"
+  },
+  {
+   "id": "nguyhiem_f584_25",
+   "frame": 584,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 779px, aspect=0.72, không có xe máy)"
+  },
+  {
+   "id": "nguyhiem_f588_26",
+   "frame": 588,
+   "accepted": false,
+   "reason": "Không phát hiện phương tiện giao thông gắn liền với người này"
+  }
+ ],
+ "ocr_tracks": []
+}

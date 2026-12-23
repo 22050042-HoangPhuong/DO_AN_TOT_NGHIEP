@@ -1,0 +1,965 @@
+{
+ "_ghi_chu": "Nhãn do trợ lý AI xem ảnh (không phải người kiểm định độc lập). R = đầu thuộc người đang ngồi trên xe máy/xe điện; N = người đi bộ/đứng/nằm/xe đạp hoặc khung không phải đầu; ? = không rõ, loại khỏi thống kê. Lấy mẫu phân tầng: 72 ứng viên bị bộ lọc loại + 48 ứng viên được chấp nhận, trải đều theo thời gian từ 3 video.",
+ "samples": [
+  {
+   "id": "vidA_f2840_184",
+   "frame": 2840,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 566px, aspect=2.29, không có xe máy)",
+   "src": "vidA",
+   "label": "N"
+  },
+  {
+   "id": "vidA_f2620_163",
+   "frame": 2620,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.43)",
+   "src": "vidA",
+   "label": "R"
+  },
+  {
+   "id": "rep964_f468_118",
+   "frame": 468,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 953px, aspect=3.69, không có xe máy)",
+   "src": "rep964",
+   "label": "?"
+  },
+  {
+   "id": "rep964_f736_283",
+   "frame": 736,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.96)",
+   "src": "rep964",
+   "label": "R"
+  },
+  {
+   "id": "nguyhiem_f544_20",
+   "frame": 544,
+   "accepted": false,
+   "reason": "Không phát hiện phương tiện giao thông gắn liền với người này",
+   "src": "nguyhiem",
+   "label": "N"
+  },
+  {
+   "id": "rep964_f788_312",
+   "frame": 788,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 846px, aspect=1.55, không có xe máy)",
+   "src": "rep964",
+   "label": "R"
+  },
+  {
+   "id": "vidA_f632_52",
+   "frame": 632,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 379px, aspect=2.93, không có xe máy)",
+   "src": "vidA",
+   "label": "R"
+  },
+  {
+   "id": "rep964_f392_72",
+   "frame": 392,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới",
+   "src": "rep964",
+   "label": "R"
+  },
+  {
+   "id": "vidA_f3364_277",
+   "frame": 3364,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.35)",
+   "src": "vidA",
+   "label": "R"
+  },
+  {
+   "id": "nguyhiem_f48_1",
+   "frame": 48,
+   "accepted": false,
+   "reason": "Không phát hiện phương tiện giao thông gắn liền với người này",
+   "src": "nguyhiem",
+   "label": "N"
+  },
+  {
+   "id": "nguyhiem_f72_3",
+   "frame": 72,
+   "accepted": false,
+   "reason": "Không phát hiện phương tiện giao thông gắn liền với người này",
+   "src": "nguyhiem",
+   "label": "N"
+  },
+  {
+   "id": "rep964_f940_386",
+   "frame": 940,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 919px, aspect=1.87, không có xe máy)",
+   "src": "rep964",
+   "label": "R"
+  },
+  {
+   "id": "rep964_f1268_467",
+   "frame": 1268,
+   "accepted": false,
+   "reason": "Không phát hiện phương tiện giao thông gắn liền với người này",
+   "src": "rep964",
+   "label": "N"
+  },
+  {
+   "id": "rep964_f784_311",
+   "frame": 784,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.32)",
+   "src": "rep964",
+   "label": "R"
+  },
+  {
+   "id": "rep964_f508_139",
+   "frame": 508,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 937px, aspect=2.47, không có xe máy)",
+   "src": "rep964",
+   "label": "?"
+  },
+  {
+   "id": "rep964_f272_31",
+   "frame": 272,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 952px, aspect=1.86, không có xe máy)",
+   "src": "rep964",
+   "label": "R"
+  },
+  {
+   "id": "rep964_f520_150",
+   "frame": 520,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 890px, aspect=2.34, không có xe máy)",
+   "src": "rep964",
+   "label": "?"
+  },
+  {
+   "id": "rep964_f248_25",
+   "frame": 248,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 792px, aspect=1.73, không có xe máy)",
+   "src": "rep964",
+   "label": "R"
+  },
+  {
+   "id": "rep964_f412_85",
+   "frame": 412,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 927px, aspect=2.45, không có xe máy)",
+   "src": "rep964",
+   "label": "N"
+  },
+  {
+   "id": "vidA_f1252_95",
+   "frame": 1252,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới",
+   "src": "vidA",
+   "label": "R"
+  },
+  {
+   "id": "rep964_f564_176",
+   "frame": 564,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.62)",
+   "src": "rep964",
+   "label": "N"
+  },
+  {
+   "id": "rep964_f620_206",
+   "frame": 620,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.74)",
+   "src": "rep964",
+   "label": "R"
+  },
+  {
+   "id": "rep964_f396_75",
+   "frame": 396,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 939px, aspect=1.32, không có xe máy)",
+   "src": "rep964",
+   "label": "R"
+  },
+  {
+   "id": "vidA_f1208_83",
+   "frame": 1208,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.47)",
+   "src": "vidA",
+   "label": "R"
+  },
+  {
+   "id": "rep964_f556_170",
+   "frame": 556,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 934px, aspect=2.58, không có xe máy)",
+   "src": "rep964",
+   "label": "N"
+  },
+  {
+   "id": "rep964_f516_145",
+   "frame": 516,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 945px, aspect=2.97, không có xe máy)",
+   "src": "rep964",
+   "label": "N"
+  },
+  {
+   "id": "rep964_f660_231",
+   "frame": 660,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.79)",
+   "src": "rep964",
+   "label": "R"
+  },
+  {
+   "id": "rep964_f1356_473",
+   "frame": 1356,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới",
+   "src": "rep964",
+   "label": "R"
+  },
+  {
+   "id": "vidA_f2096_138",
+   "frame": 2096,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.33)",
+   "src": "vidA",
+   "label": "R"
+  },
+  {
+   "id": "rep964_f476_121",
+   "frame": 476,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 944px, aspect=2.41, không có xe máy)",
+   "src": "rep964",
+   "label": "?"
+  },
+  {
+   "id": "rep964_f1424_498",
+   "frame": 1424,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.47)",
+   "src": "rep964",
+   "label": "R"
+  },
+  {
+   "id": "nguyhiem_f288_12",
+   "frame": 288,
+   "accepted": false,
+   "reason": "Không phát hiện phương tiện giao thông gắn liền với người này",
+   "src": "nguyhiem",
+   "label": "?"
+  },
+  {
+   "id": "vidA_f440_19",
+   "frame": 440,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 937px, aspect=1.21, không có xe máy)",
+   "src": "vidA",
+   "label": "N"
+  },
+  {
+   "id": "rep964_f528_156",
+   "frame": 528,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 921px, aspect=2.15, không có xe máy)",
+   "src": "rep964",
+   "label": "R"
+  },
+  {
+   "id": "vidA_f2952_203",
+   "frame": 2952,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.37)",
+   "src": "vidA",
+   "label": "R"
+  },
+  {
+   "id": "rep964_f816_323",
+   "frame": 816,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 883px, aspect=1.31, không có xe máy)",
+   "src": "rep964",
+   "label": "R"
+  },
+  {
+   "id": "rep964_f188_13",
+   "frame": 188,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 836px, aspect=1.60, không có xe máy)",
+   "src": "rep964",
+   "label": "R"
+  },
+  {
+   "id": "vidA_f2812_178",
+   "frame": 2812,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 594px, aspect=1.82, không có xe máy)",
+   "src": "vidA",
+   "label": "N"
+  },
+  {
+   "id": "rep964_f460_112",
+   "frame": 460,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 825px, aspect=2.91, không có xe máy)",
+   "src": "rep964",
+   "label": "R"
+  },
+  {
+   "id": "vidA_f2824_181",
+   "frame": 2824,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 593px, aspect=1.89, không có xe máy)",
+   "src": "vidA",
+   "label": "N"
+  },
+  {
+   "id": "vidA_f2924_190",
+   "frame": 2924,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.62)",
+   "src": "vidA",
+   "label": "R"
+  },
+  {
+   "id": "rep964_f492_130",
+   "frame": 492,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 882px, aspect=2.64, không có xe máy)",
+   "src": "rep964",
+   "label": "R"
+  },
+  {
+   "id": "rep964_f596_193",
+   "frame": 596,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.72)",
+   "src": "rep964",
+   "label": "R"
+  },
+  {
+   "id": "rep964_f716_270",
+   "frame": 716,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới",
+   "src": "rep964",
+   "label": "R"
+  },
+  {
+   "id": "rep964_f388_70",
+   "frame": 388,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 984px, aspect=1.46, không có xe máy)",
+   "src": "rep964",
+   "label": "?"
+  },
+  {
+   "id": "rep964_f456_108",
+   "frame": 456,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 900px, aspect=2.93, không có xe máy)",
+   "src": "rep964",
+   "label": "?"
+  },
+  {
+   "id": "rep964_f464_115",
+   "frame": 464,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 822px, aspect=2.86, không có xe máy)",
+   "src": "rep964",
+   "label": "R"
+  },
+  {
+   "id": "rep964_f936_383",
+   "frame": 936,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 973px, aspect=1.41, không có xe máy)",
+   "src": "rep964",
+   "label": "R"
+  },
+  {
+   "id": "rep964_f480_124",
+   "frame": 480,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 847px, aspect=3.56, không có xe máy)",
+   "src": "rep964",
+   "label": "?"
+  },
+  {
+   "id": "vidA_f3040_228",
+   "frame": 3040,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới",
+   "src": "vidA",
+   "label": "R"
+  },
+  {
+   "id": "vidA_f512_40",
+   "frame": 512,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.29)",
+   "src": "vidA",
+   "label": "R"
+  },
+  {
+   "id": "vidA_f656_55",
+   "frame": 656,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 311px, aspect=3.38, không có xe máy)",
+   "src": "vidA",
+   "label": "R"
+  },
+  {
+   "id": "rep964_f524_153",
+   "frame": 524,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 877px, aspect=2.15, không có xe máy)",
+   "src": "rep964",
+   "label": "R"
+  },
+  {
+   "id": "rep964_f1380_485",
+   "frame": 1380,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.58)",
+   "src": "rep964",
+   "label": "R"
+  },
+  {
+   "id": "rep964_f760_295",
+   "frame": 760,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.58)",
+   "src": "rep964",
+   "label": "R"
+  },
+  {
+   "id": "rep964_f516_146",
+   "frame": 516,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.87)",
+   "src": "rep964",
+   "label": "R"
+  },
+  {
+   "id": "vidA_f3316_264",
+   "frame": 3316,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.63)",
+   "src": "vidA",
+   "label": "R"
+  },
+  {
+   "id": "rep964_f1032_431",
+   "frame": 1032,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới",
+   "src": "rep964",
+   "label": "R"
+  },
+  {
+   "id": "vidA_f444_22",
+   "frame": 444,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 443px, aspect=1.91, không có xe máy)",
+   "src": "vidA",
+   "label": "N"
+  },
+  {
+   "id": "rep964_f920_371",
+   "frame": 920,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.86)",
+   "src": "rep964",
+   "label": "R"
+  },
+  {
+   "id": "rep964_f432_96",
+   "frame": 432,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 977px, aspect=1.67, không có xe máy)",
+   "src": "rep964",
+   "label": "?"
+  },
+  {
+   "id": "rep964_f376_64",
+   "frame": 376,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 969px, aspect=1.63, không có xe máy)",
+   "src": "rep964",
+   "label": "R"
+  },
+  {
+   "id": "rep964_f572_180",
+   "frame": 572,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 948px, aspect=2.66, không có xe máy)",
+   "src": "rep964",
+   "label": "?"
+  },
+  {
+   "id": "rep964_f1136_459",
+   "frame": 1136,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.65)",
+   "src": "rep964",
+   "label": "R"
+  },
+  {
+   "id": "vidA_f1500_106",
+   "frame": 1500,
+   "accepted": false,
+   "reason": "Không phát hiện phương tiện giao thông gắn liền với người này",
+   "src": "vidA",
+   "label": "N"
+  },
+  {
+   "id": "rep964_f420_88",
+   "frame": 420,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 975px, aspect=2.23, không có xe máy)",
+   "src": "rep964",
+   "label": "?"
+  },
+  {
+   "id": "rep964_f856_341",
+   "frame": 856,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.50)",
+   "src": "rep964",
+   "label": "R"
+  },
+  {
+   "id": "vidA_f400_8",
+   "frame": 400,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.62)",
+   "src": "vidA",
+   "label": "R"
+  },
+  {
+   "id": "vidA_f2460_151",
+   "frame": 2460,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới",
+   "src": "vidA",
+   "label": "R"
+  },
+  {
+   "id": "rep964_f544_165",
+   "frame": 544,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 934px, aspect=1.90, không có xe máy)",
+   "src": "rep964",
+   "label": "?"
+  },
+  {
+   "id": "rep964_f408_82",
+   "frame": 408,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 888px, aspect=2.25, không có xe máy)",
+   "src": "rep964",
+   "label": "?"
+  },
+  {
+   "id": "rep964_f236_22",
+   "frame": 236,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 1076px, aspect=1.91, không có xe máy)",
+   "src": "rep964",
+   "label": "R"
+  },
+  {
+   "id": "rep964_f400_78",
+   "frame": 400,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 945px, aspect=1.23, không có xe máy)",
+   "src": "rep964",
+   "label": "R"
+  },
+  {
+   "id": "rep964_f676_244",
+   "frame": 676,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.57)",
+   "src": "rep964",
+   "label": "R"
+  },
+  {
+   "id": "rep964_f500_135",
+   "frame": 500,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 947px, aspect=2.23, không có xe máy)",
+   "src": "rep964",
+   "label": "R"
+  },
+  {
+   "id": "rep964_f824_328",
+   "frame": 824,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới",
+   "src": "rep964",
+   "label": "R"
+  },
+  {
+   "id": "rep964_f1004_418",
+   "frame": 1004,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới",
+   "src": "rep964",
+   "label": "R"
+  },
+  {
+   "id": "vidA_f3240_238",
+   "frame": 3240,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 392px, aspect=2.74, không có xe máy)",
+   "src": "vidA",
+   "label": "N"
+  },
+  {
+   "id": "rep964_f336_47",
+   "frame": 336,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 762px, aspect=1.50, không có xe máy)",
+   "src": "rep964",
+   "label": "R"
+  },
+  {
+   "id": "vidA_f460_28",
+   "frame": 460,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.50)",
+   "src": "vidA",
+   "label": "R"
+  },
+  {
+   "id": "rep964_f484_126",
+   "frame": 484,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 858px, aspect=3.05, không có xe máy)",
+   "src": "rep964",
+   "label": "R"
+  },
+  {
+   "id": "rep964_f308_40",
+   "frame": 308,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 836px, aspect=1.63, không có xe máy)",
+   "src": "rep964",
+   "label": "R"
+  },
+  {
+   "id": "vidA_f3296_259",
+   "frame": 3296,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 460px, aspect=2.71, không có xe máy)",
+   "src": "vidA",
+   "label": "N"
+  },
+  {
+   "id": "nguyhiem_f588_26",
+   "frame": 588,
+   "accepted": false,
+   "reason": "Không phát hiện phương tiện giao thông gắn liền với người này",
+   "src": "nguyhiem",
+   "label": "N"
+  },
+  {
+   "id": "rep964_f980_406",
+   "frame": 980,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới",
+   "src": "rep964",
+   "label": "R"
+  },
+  {
+   "id": "vidA_f2988_216",
+   "frame": 2988,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.50)",
+   "src": "vidA",
+   "label": "R"
+  },
+  {
+   "id": "vidA_f3256_245",
+   "frame": 3256,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.61)",
+   "src": "vidA",
+   "label": "R"
+  },
+  {
+   "id": "rep964_f876_353",
+   "frame": 876,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.83)",
+   "src": "rep964",
+   "label": "R"
+  },
+  {
+   "id": "rep964_f276_32",
+   "frame": 276,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=1.31)",
+   "src": "rep964",
+   "label": "R"
+  },
+  {
+   "id": "rep964_f1060_446",
+   "frame": 1060,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới",
+   "src": "rep964",
+   "label": "R"
+  },
+  {
+   "id": "vidA_f1812_124",
+   "frame": 1812,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=1.03)",
+   "src": "vidA",
+   "label": "R"
+  },
+  {
+   "id": "rep964_f956_393",
+   "frame": 956,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới",
+   "src": "rep964",
+   "label": "R"
+  },
+  {
+   "id": "rep964_f640_219",
+   "frame": 640,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.83)",
+   "src": "rep964",
+   "label": "R"
+  },
+  {
+   "id": "rep964_f428_93",
+   "frame": 428,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 974px, aspect=1.63, không có xe máy)",
+   "src": "rep964",
+   "label": "?"
+  },
+  {
+   "id": "rep964_f260_28",
+   "frame": 260,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 977px, aspect=2.00, không có xe máy)",
+   "src": "rep964",
+   "label": "R"
+  },
+  {
+   "id": "nguyhiem_f44_0",
+   "frame": 44,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.89)",
+   "src": "nguyhiem",
+   "label": "R"
+  },
+  {
+   "id": "vidA_f1756_111",
+   "frame": 1756,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=1.08)",
+   "src": "vidA",
+   "label": "R"
+  },
+  {
+   "id": "rep964_f924_374",
+   "frame": 924,
+   "accepted": false,
+   "reason": "Không phát hiện phương tiện giao thông gắn liền với người này",
+   "src": "rep964",
+   "label": "R"
+  },
+  {
+   "id": "vidA_f3256_246",
+   "frame": 3256,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 408px, aspect=2.78, không có xe máy)",
+   "src": "vidA",
+   "label": "N"
+  },
+  {
+   "id": "vidA_f808_57",
+   "frame": 808,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.42)",
+   "src": "vidA",
+   "label": "N"
+  },
+  {
+   "id": "rep964_f448_105",
+   "frame": 448,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 847px, aspect=2.05, không có xe máy)",
+   "src": "rep964",
+   "label": "?"
+  },
+  {
+   "id": "rep964_f168_8",
+   "frame": 168,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 294px, aspect=0.86, không có xe máy)",
+   "src": "rep964",
+   "label": "R"
+  },
+  {
+   "id": "rep964_f900_363",
+   "frame": 900,
+   "accepted": false,
+   "reason": "Không phát hiện phương tiện giao thông gắn liền với người này",
+   "src": "rep964",
+   "label": "R"
+  },
+  {
+   "id": "rep964_f932_379",
+   "frame": 932,
+   "accepted": false,
+   "reason": "Không phát hiện phương tiện giao thông gắn liền với người này",
+   "src": "rep964",
+   "label": "R"
+  },
+  {
+   "id": "rep964_f200_16",
+   "frame": 200,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 1069px, aspect=1.76, không có xe máy)",
+   "src": "rep964",
+   "label": "R"
+  },
+  {
+   "id": "nguyhiem_f564_23",
+   "frame": 564,
+   "accepted": false,
+   "reason": "Không phát hiện phương tiện giao thông gắn liền với người này",
+   "src": "nguyhiem",
+   "label": "N"
+  },
+  {
+   "id": "rep964_f424_91",
+   "frame": 424,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 940px, aspect=2.99, không có xe máy)",
+   "src": "rep964",
+   "label": "?"
+  },
+  {
+   "id": "vidA_f2804_175",
+   "frame": 2804,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 559px, aspect=1.62, không có xe máy)",
+   "src": "vidA",
+   "label": "N"
+  },
+  {
+   "id": "rep964_f156_5",
+   "frame": 156,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 230px, aspect=0.73, không có xe máy)",
+   "src": "rep964",
+   "label": "R"
+  },
+  {
+   "id": "rep964_f352_52",
+   "frame": 352,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới",
+   "src": "rep964",
+   "label": "?"
+  },
+  {
+   "id": "rep964_f532_158",
+   "frame": 532,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 912px, aspect=2.51, không có xe máy)",
+   "src": "rep964",
+   "label": "?"
+  },
+  {
+   "id": "rep964_f224_19",
+   "frame": 224,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 840px, aspect=1.26, không có xe máy)",
+   "src": "rep964",
+   "label": "R"
+  },
+  {
+   "id": "vidA_f2852_187",
+   "frame": 2852,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 571px, aspect=2.55, không có xe máy)",
+   "src": "vidA",
+   "label": "N"
+  },
+  {
+   "id": "vidA_f916_70",
+   "frame": 916,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.37)",
+   "src": "vidA",
+   "label": "R"
+  },
+  {
+   "id": "rep964_f180_11",
+   "frame": 180,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 711px, aspect=1.62, không có xe máy)",
+   "src": "rep964",
+   "label": "R"
+  },
+  {
+   "id": "rep964_f144_2",
+   "frame": 144,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 271px, aspect=1.16, không có xe máy)",
+   "src": "rep964",
+   "label": "R"
+  },
+  {
+   "id": "rep964_f696_257",
+   "frame": 696,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.51)",
+   "src": "rep964",
+   "label": "R"
+  },
+  {
+   "id": "rep964_f764_297",
+   "frame": 764,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 863px, aspect=2.40, không có xe máy)",
+   "src": "rep964",
+   "label": "R"
+  },
+  {
+   "id": "rep964_f372_61",
+   "frame": 372,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 900px, aspect=1.47, không có xe máy)",
+   "src": "rep964",
+   "label": "?"
+  },
+  {
+   "id": "rep964_f512_142",
+   "frame": 512,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 950px, aspect=2.81, không có xe máy)",
+   "src": "rep964",
+   "label": "N"
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Đèn đỏ &amp; sai làn{% endblock %}
+{% block body %}
+<h1>Phát hiện vượt đèn đỏ &amp; sai làn</h1>
+<div class="card">
+  <p>Chọn video camera giao thông để hiệu chỉnh vùng đèn, làn xe, vạch dừng và phân tích lỗi vượt đèn đỏ hoặc đi sai làn.</p>
+  {% if traffic_sources %}
+    {% for source_id, source in traffic_sources.items() %}
+    <div style="padding:14px 0;border-top:1px solid var(--line)">
+      <h2 style="margin-top:0">{{ source.title }}</h2>
+      <p class="mut">{{ source.note }}</p>
+      <p class="row" style="flex-wrap:wrap">
+        <a class="btn sec" href="{{ source.url }}" target="_blank" rel="noopener noreferrer">Mở video nguồn</a>
+        <a class="btn" href="{{ url_for('traffic_source', source_id=source_id) }}">Hiệu chỉnh camera &amp; phân tích</a>
+      </p>
+    </div>
+    {% endfor %}
+  {% else %}
+    <p class="mut">Chưa có video giao thông mẫu trên máy. Hãy tải video về thư mục dữ liệu theo cấu hình nguồn rồi tải lại trang này.</p>
+  {% endif %}
+</div>
+
+<div class="card">
+  <h2>Lịch sử phân tích đèn đỏ &amp; sai làn</h2>
+  {% if traffic_analyses %}
+  <table>
+    <tr>
+      <th>Video</th><th>Nguồn</th><th>Trạng thái</th>
+      <th>Sự kiện AI gắn cờ: đèn đỏ / sai làn</th><th>Thời gian</th><th>Thao tác</th>
+    </tr>
+    {% for a in traffic_analyses %}
+    <tr>
+      <td>{{ a.video.original_name or a.source_label or 'Video camera' }}</td>
+      <td>{{ a.source_label or 'Camera giao thông' }}</td>
+      <td>
+        <span class="tag {{ a.status }}">
+          {{ {'queued':'Đang chờ','processing':'Đang xử lý '+(a.progress|string)+'%','done':'Hoàn tất','error':'Lỗi'}[a.status] }}
+        </span>
+      </td>
+      <td>{% if a.status == 'done' %}{{ a.traffic_violations or 0 }} / {{ a.lane_violations or 0 }}{% else %}—{% endif %}</td>
+      <td class="mut">{{ a.created_at|dt }}</td>
+      <td>
+        <div class="row" style="flex-wrap:nowrap;gap:8px">
+          <a class="btn sec" href="{{ url_for('analysis', aid=a._id) }}">Mở kết quả</a>
+          <form action="{{ url_for('delete_analysis', aid=a._id) }}" method="post"
+                onsubmit="return confirm('Xóa lượt phân tích camera này khỏi lịch sử?')">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
+            <button type="submit" class="danger" style="padding:5px 10px;font-size:12px;background:var(--err-bg);border-color:var(--err)">Xóa</button>
+          </form>
+        </div>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p class="mut">Chưa có lần phân tích camera giao thông nào.</p>
+  {% endif %}
+  <p class="mut">Các con số là sự kiện được gắn cờ trong từng lượt phân tích, không phải số xe hoặc vụ việc duy nhất. Chạy lại cùng clip vẫn tạo lượt riêng nhưng giữ lại các quyết định cán bộ đã lưu cho video đó.</p>
+</div>
+{% endblock %}

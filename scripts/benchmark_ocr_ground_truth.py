@@ -74,7 +74,7 @@ GROUND_TRUTH_BY_PATH = {
 
     # 5. Các mẫu kiểm thử pipeline
     "helmet_app/data/evidence/test_verify_cap_boy/sub_1_plate.jpg": "29-B1 678.90",
-    "debug_no_helmet_crops/f100_4.00s_plate_3_conf0.30.jpg": "29-B1 678.90"
+    "debug/no_helmet_crops/f100_4.00s_plate_3_conf0.30.jpg": "29-B1 678.90"
 }
 
 def clean_str(s):
@@ -86,7 +86,7 @@ def clean_str(s):
 
 def run_ocr_benchmark():
     evidence_dir = root_dir / "helmet_app" / "data" / "evidence"
-    debug_dir = root_dir / "debug_no_helmet_crops"
+    debug_dir = root_dir / "debug/no_helmet_crops"
 
     sample_files = []
     # Tìm kiếm các file ảnh cắt biển số
@@ -214,7 +214,7 @@ def run_ocr_benchmark():
         "sample_details": evaluated_samples
     }
 
-    out_path = root_dir / "ocr_evaluation_metrics.json"
+    out_path = root_dir / "docs" / "metrics" / "ocr_evaluation_metrics.json"
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(ocr_metrics, f, ensure_ascii=False, indent=2)
 

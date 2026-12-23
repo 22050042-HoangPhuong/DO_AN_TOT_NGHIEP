@@ -1,6 +1,10 @@
 import urllib.request
 import re
 import json
+from pathlib import Path
+
+legacy_dir = Path(__file__).resolve().parents[1] / "docs" / "legacy-html"
+legacy_dir.mkdir(parents=True, exist_ok=True)
 
 urls = [
     ("Folder 1: DO_AN_TOT_NGHIEP", "https://drive.google.com/drive/folders/1VZpYLPPXAsB6ychn5K3xLyyyawgv77rq"),
@@ -16,7 +20,7 @@ for name, url in urls:
         
         # Save raw HTML to analyze
         fname = "folder1.html" if "1VZ" in url else "folder2.html"
-        with open(fname, "w", encoding="utf-8") as f:
+        with (legacy_dir / fname).open("w", encoding="utf-8") as f:
             f.write(html)
             
         # Extract title

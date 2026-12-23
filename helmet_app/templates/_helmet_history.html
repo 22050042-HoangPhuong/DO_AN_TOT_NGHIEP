@@ -1,0 +1,50 @@
+{% if analyses %}
+<table>
+  <tr><th>Video</th><th>Nguồn phân tích</th><th>Biển số người gửi xác nhận</th><th>Trạng thái</th><th>Cán bộ xem xét</th><th>Track AI gắn cờ</th><th>Thời gian</th><th>Thao tác</th></tr>
+  {% for a in analyses %}
+  {% set plate_confirmation = a.citizen_plate_confirmation or {} %}
+  <tr>
+    <td><a href="/analysis/{{ a._id }}">{{ a.video.original_name or 'Video phản ánh' }}</a></td>
+    <td>{{ a.source_label or ('Cổng tiếp nhận thông tin người dân' if a.citizen_report_id else 'Tải video lên') }}</td>
+    <td>
+      {% if a.citizen_report_id %}
+        {% if plate_confirmation.status == 'correct' %}
+          {{ plate_confirmation.confirmed_plate or 'AI không đọc được' }}
+        {% elif plate_confirmation.status == 'incorrect' %}
+          {% if plate_confirmation.corrected_plate %}{{ plate_confirmation.corrected_plate }} (người gửi sửa)
+          {% else %}AI đọc sai; chưa có số thay thế{% endif %}
+        {% else %}—{% endif %}
+      {% else %}—{% endif %}
+    </td>
+    <td><span class="tag {{ a.status }}">{{ {'queued':'Đang chờ','processing':'Đang xử lý '+(a.progress|string)+'%','done':'Hoàn tất','error':'Lỗi'}[a.status] }}</span></td>
+    <td>
+      {% if a.review_status == 'approved' and not a.ai_plate_match %}
+        <span class="tag">Cần xác nhận biển số</span>
+      {% elif a.review_status == 'approved' %}
+        <span class="tag">Đã duyệt</span>
+      {% elif a.review_status == 'rejected' %}
+        <span class="tag">Đã bác bỏ</span>
+      {% elif a.review_status == 'inconclusive' %}
+        <span class="tag">Đã xem · chưa đủ căn cứ</span>
+      {% else %}
+        <span class="tag">Chưa xem</span>
+      {% endif %}
+    </td>
+    <td>{% if a.status == 'done' %}<b>{{ a.violations or 0 }}</b>{% else %}—{% endif %}</td>
+    <td class="mut">{{ a.created_at|dt }}</td>
+    <td style="white-space:nowrap">
+      <div class="row" style="flex-wrap:nowrap;gap:8px">
+      <a href="/analysis/{{ a._id }}">Xem</a>
+      <form action="/analysis/{{ a._id }}/delete" method="post" style="display:inline"
+            onsubmit="return confirm('Xóa mục này khỏi lịch sử phân tích?')">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
+        <button type="submit" class="danger" style="padding:5px 10px;font-size:12px;background:var(--err-bg);border-color:var(--err)">Xóa lịch sử</button>
+      </form>
+      </div>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p class="mut">Chưa có lần phân tích nào. Hãy tải một video lên.</p>
+{% endif %}

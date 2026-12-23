@@ -1,7 +1,6 @@
 flask>=3.0
 ultralytics>=8.3
 opencv-python>=4.8
-pymongo>=4.6
 easyocr>=1.7
 pytesseract>=0.3.10   # tuỳ chọn, dự phòng cho EasyOCR (cần cài thêm Tesseract)
 reportlab>=4.0

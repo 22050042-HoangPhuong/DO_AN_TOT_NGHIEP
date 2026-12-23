@@ -63,7 +63,7 @@ def benchmark_models():
         pv2, rv2, ap50v_2, apv_2 = valv8.box.class_result(2)
         pv3, rv3, ap50v_3, apv_3 = valv8.box.class_result(3)
         results["YOLOv8_4cls"] = {
-            "model": "YOLOv8s-Cap-Plate",
+            "model": "YOLOv8n-Cap-Plate",
             "classes": ["helmet", "no_helmet", "plate", "invalid_helmet"],
             "all": {
                 "precision": round(float(valv8.box.mp), 3),
@@ -85,7 +85,7 @@ def benchmark_models():
     from helmet_app.core import ocr
     
     # Lấy các ảnh biển số mẫu trong evidence hoặc crop từ dataset
-    test_crops = list(Path("helmet_app/data/evidence").rglob("*plate*.jpg")) + list(Path("debug_no_helmet_crops").rglob("*plate*.jpg"))
+    test_crops = list(Path("helmet_app/data/evidence").rglob("*plate*.jpg")) + list(Path("debug/no_helmet_crops").rglob("*plate*.jpg"))
     if not test_crops:
         test_crops = list(Path("helmet_app/data").rglob("*.jpg"))[:40]
 
@@ -131,7 +131,7 @@ def benchmark_models():
         "council_note": "Log huấn luyện sơ bộ 4 epoch của mô hình baseline YOLOv8n. Trong triển khai sản phẩm thực tế, hệ thống áp dụng cơ chế Ensemble song song giữa YOLO11s (3 lớp, tối ưu bóc tách biển số mAP50=0.674, Precision=0.801) và YOLOv8 Cap/Plate (4 lớp, bổ sung invalid_helmet) để nâng cao độ tin cậy và khả năng xử lý tại hiện trường."
     }
 
-    out_path = root_dir / "evaluation_metrics.json"
+    out_path = root_dir / "docs" / "metrics" / "evaluation_metrics.json"
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(results, f, ensure_ascii=False, indent=2)
 

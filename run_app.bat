@@ -40,8 +40,8 @@ echo [LUU Y] De dung he thong, nhan Ctrl + C trong cua so nay.
 echo ================================================================================
 echo.
 
-:: 5. Chay ung dung web
-python app.py
+:: 5. Chay entry point Flask hien tai
+python helmet_app\app.py
 
 if %errorlevel% neq 0 (
     echo.

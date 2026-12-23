@@ -1,546 +1,401 @@
 {% extends "base.html" %}
-{% block title %}
-{% if view == 'authority' %}
-Hồ sơ thẩm định tin báo #{{ r._id }} – Giám sát Giao thông
-{% else %}
-Kết quả thẩm định tin báo #{{ r._id }}
-{% endif %}
-{% endblock %}
-
-{% block body %}
-{% set ai = r.ai_verification or {} %}
-{% set is_done = r.status in ('verified_violation', 'rejected_no_violation') %}
 {% set is_processing = r.status in ('queued', 'processing') %}
-
-<!-- Thanh điều hướng và nút chức năng -->
+{% set ai = r.ai_verification or {} %}
+{% set public_token = '?access_token=' ~ access_token if view != 'authority' else '' %}
+{% block title %}Tin báo #{{ r._id }} – Giám sát mũ bảo hiểm{% endblock %}
+{% block body %}
+{% set is_done = r.status == 'done' or r.status in ('verified_violation', 'rejected_no_violation') %}
+{% set needs_plate_recheck = r.review_status == 'approved' and not r.ai_plate_match %}
+{% set can_review = is_done and (r.review_status not in ('approved', 'rejected') or needs_plate_recheck) %}
 <div class="row" style="justify-content:space-between;margin-bottom:14px">
   <div>
-    {% if view == 'authority' %}
-      <span class="tag" style="background:var(--pri-bg);color:var(--pri);font-weight:600;margin-bottom:4px">GÓC NHÌN GIÁM SÁT GIAO THÔNG</span>
-      <h1 style="margin:4px 0 0">Hồ sơ thẩm định tin báo vi phạm giao thông #{{ r._id }}</h1>
-    {% else %}
-      <span class="tag" style="background:var(--card-sub);color:var(--mut);font-weight:600;margin-bottom:4px">GÓC NHÌN NGƯỜI BÁO TIN</span>
-      <h1 style="margin:4px 0 0">Kết quả tiếp nhận &amp; thẩm định tin báo #{{ r._id }}</h1>
-    {% endif %}
+    <span class="tag">{{ 'HỒ SƠ CÁN BỘ' if view == 'authority' else 'THÔNG TIN TIN BÁO CỦA BẠN' }}</span>
+    <h1>Tin báo #{{ r._id }}</h1>
   </div>
-
   <div class="row">
-    <a href="/citizen-reports" class="btn sec">Danh sách tin báo</a>
-    
-    <!-- Nút chuyển đổi góc nhìn Người báo tin vs Giám sát giao thông -->
     {% if view == 'authority' %}
-      <a href="/citizen-report/{{ r._id }}?view=citizen" class="btn sec">Xem góc nhìn Người báo tin</a>
-    {% else %}
-      <a href="/citizen-report/{{ r._id }}?view=authority" class="btn sec" style="border-color:var(--pri);font-weight:600">Xem dưới giao diện Giám sát Giao thông</a>
+      <a href="/citizen-reports" class="btn sec">Danh sách hồ sơ</a>
+      <a href="/citizen-report/{{ r._id }}?view=citizen" class="btn sec">Xem như người gửi</a>
+      {% if r.status not in ('queued', 'processing') %}
+      <form action="/citizen-report/{{ r._id }}/delete" method="post"
+            onsubmit="return confirm('Xóa vĩnh viễn tin báo này cùng video, bằng chứng và kết quả phân tích?')">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
+        <button type="submit" class="danger">Xóa tin báo</button>
+      </form>
+      {% endif %}
     {% endif %}
-
     {% if is_done %}
-      <a href="/citizen-report/{{ r._id }}/pdf" class="btn">Tải phiếu xác minh (PDF)</a>
+      <a href="/citizen-report/{{ r._id }}/pdf{{ public_token }}" class="btn">Phiếu phân tích dự thảo (PDF)</a>
     {% endif %}
   </div>
 </div>
 
-<!-- Thẻ trạng thái tiến trình -->
 <div class="card" id="statusCard">
   <div class="row" style="justify-content:space-between">
     <div>
-      <span class="tag {{ r.status }}" id="statusBadge" style="font-weight:600;font-size:13px">
+      <span class="tag" id="statusBadge">
         {% if r.status == 'queued' %}Đang chờ xử lý
-        {% elif r.status == 'processing' %}Đang thẩm định {{ r.progress or 0 }}%
-        {% elif r.status == 'verified_violation' %}XÁC NHẬN CÓ HÀNH VI VI PHẠM
-        {% elif r.status == 'rejected_no_violation' %}KHÔNG PHÁT HIỆN VI PHẠM
+        {% elif r.status == 'processing' %}Đang phân tích {{ r.progress or 0 }}%
+        {% elif r.review_status == 'approved' and not r.ai_plate_match %}Cần bổ sung đối chiếu biển số
+        {% elif r.review_status == 'approved' %}Cán bộ đã duyệt
+        {% elif r.review_status == 'rejected' %}Cán bộ đã bác bỏ
+        {% elif r.review_status == 'inconclusive' %}Cán bộ ghi nhận chưa đủ căn cứ
+        {% elif view != 'authority' and r.citizen_plate_confirmation_required and is_done and not r.citizen_plate_confirmation %}Chờ bạn xác nhận biển số
+        {% elif view != 'authority' and r.citizen_plate_confirmation_required and r.citizen_plate_confirmation %}Đã gửi cán bộ xem xét
+        {% elif r.ai_status == 'needs_review' %}AI đề xuất cán bộ xem lại
+        {% elif r.ai_status == 'inconclusive' %}AI chưa đủ căn cứ
+        {% elif r.status == 'done' %}Phân tích hoàn tất
+        {% elif r.status == 'verified_violation' %}Kết quả AI cũ — cần xem lại
+        {% elif r.status == 'rejected_no_violation' %}Kết quả AI cũ — chưa đủ căn cứ
         {% else %}Lỗi xử lý{% endif %}
       </span>
-      <span class="mut" style="margin-left:10px">Người gửi phản ánh: <b>{{ r.reporter_name }}</b> · SĐT: <b>{{ r.reporter_phone or 'Chưa cung cấp' }}</b></span>
+      <span class="mut">Gửi lúc {{ r.created_at|dt }}</span>
     </div>
-    <div class="mut">{{ r.created_at|dt }}</div>
+    <span class="mut">Người gửi: {{ r.reporter_name }} · {{ r.reporter_phone or 'Không có SĐT' }}</span>
   </div>
+  {% if r.reported_violation_type == 'helmet' %}
+    <p class="mut" style="margin:8px 0 0">Hành vi người gửi phản ánh: Không đội mũ bảo hiểm</p>
+  {% endif %}
   <div class="prog" style="margin-top:12px"><i id="progBar" style="width:{{ r.progress or 0 }}%"></i></div>
-  {% if is_processing %}
-    <p class="mut" style="margin:10px 0 0;font-size:13px;color:var(--pri)">
-      Hệ thống AI đang quét từng khung hình video để phát hiện hành vi không đội mũ bảo hiểm và nhận diện biển số xe... Trang sẽ tự động hiển thị kết quả chính thức khi quét xong 100%.
-    </p>
+  {% if r.status == 'error' %}<p style="color:var(--err)">Không thể xử lý tin báo. Vui lòng liên hệ quản trị viên.</p>{% endif %}
+  {% if r.reviewed_at %}
+    <p class="mut">Quyết định: <b>{{ r.review_status }}</b> · Cán bộ: {{ r.reviewer }} · {{ r.reviewed_at|dt }}</p>
+    {% if r.ai_plate_match == 'correct' %}
+      <p class="mut">Đối chiếu biển số AI: Đọc đúng theo video.</p>
+    {% elif r.ai_plate_match == 'incorrect' %}
+      <p class="mut">Đối chiếu biển số AI: Đọc sai theo video.</p>
+    {% elif r.ai_plate_match == 'unverifiable' %}
+      <p class="mut">Đối chiếu biển số AI: Không thể xác minh.</p>
+    {% endif %}
+    <p>{{ r.review_reason }}</p>
   {% endif %}
-  {% if r.status == 'error' %}<p style="color:var(--err);margin-top:8px">Lỗi: {{ r.error }}</p>{% endif %}
+  {% if view == 'authority' and needs_plate_recheck %}
+    <div class="confirm-box warning" style="margin-top:12px">
+      Quyết định duyệt trước đây chưa lưu xác nhận đối chiếu biển số AI. Vui lòng kiểm tra và lưu lại quyết định kèm kết quả đối chiếu.
+    </div>
+  {% endif %}
 </div>
 
-<!-- ========================================================================= -->
-<!-- TRƯỜNG HỢP 1: AI ĐANG PHÂN TÍCH (Chưa quét xong -> Không đưa kết quả mẫu)  -->
-<!-- ========================================================================= -->
-{% if is_processing %}
-<div class="grid g2">
-  <!-- Cột 1: Video gốc của người dân đang chờ phân tích -->
+{% if view == 'authority' %}
+<div class="grid {{ 'g2 authority-review-grid' if can_review else 'authority-info-grid' }}">
   <div class="card">
-    <h2>1. Video bằng chứng người dân gửi</h2>
-    {% if r.video_filename %}
-      <video id="vid" controls preload="metadata" src="/media/videos/{{ r.video_filename }}"></video>
+    <h2>Thông tin người gửi</h2>
+    <div class="kv">
+      <div><b>Họ tên</b>{{ r.reporter_name }}</div>
+      <div><b>Điện thoại</b>{{ r.reporter_phone or '-' }}</div>
+      <div><b>Email</b>{{ r.reporter_email or '-' }}</div>
+      <div><b>Phương tiện khai báo</b>{{ r.reported_vehicle or '-' }}</div>
+    </div>
+    {% if ai.step1_has_violation %}
+    {% set plate_review = r.plate_review or {} %}
+    {% set plate_review_status = plate_review.status or ('present' if ai.plate_status == 'VERIFIED_MANUAL' else '') %}
+    {% set current_plate = plate_review.plate or (ai.plate_detected if ai.plate_status == 'VERIFIED_MANUAL' else '') %}
+    {% if r.review_status in ('approved', 'rejected') and not needs_plate_recheck %}
+    <div class="confirm-box" style="margin-top:12px">
+      <b>Kết quả đối chiếu biển số đã khóa sau quyết định của cán bộ.</b><br>
+      {% if plate_review_status == 'present' %}Có biển số · {{ current_plate }}
+      {% elif plate_review_status == 'no_plate' %}Xe không có biển số
+      {% elif plate_review_status == 'unreadable' %}Có biển số nhưng không đọc được
+      {% else %}Chưa có kết quả đối chiếu thủ công{% endif %}
+    </div>
     {% else %}
-      <p class="mut">Chưa có video.</p>
+    <form action="/citizen-report/{{ r._id }}/plate" method="post" style="margin-top:12px">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
+      <label for="plateResolution">Kết quả đối chiếu biển số</label>
+      <select id="plateResolution" name="resolution" required>
+        <option value="" {% if not plate_review_status %}selected{% endif %}>Chọn tình trạng biển số</option>
+        <option value="present" {% if plate_review_status == 'present' %}selected{% endif %}>Xe có biển số, nhập số đọc được</option>
+        <option value="no_plate" {% if plate_review_status == 'no_plate' %}selected{% endif %}>Xe không có biển số</option>
+        <option value="unreadable" {% if plate_review_status == 'unreadable' %}selected{% endif %}>Có biển số nhưng không đọc được</option>
+      </select>
+      <div id="verifiedPlateWrap" {% if plate_review_status != 'present' %}hidden{% endif %}>
+        <label for="verifiedPlate">Biển số đã đối chiếu thủ công</label>
+        <input id="verifiedPlate" name="plate" value="{{ current_plate }}" maxlength="20"
+               {% if plate_review_status == 'present' %}required{% endif %}>
+      </div>
+      <button type="submit" class="btn sec" style="margin-top:10px">Lưu kết quả đối chiếu</button>
+    </form>
     {% endif %}
-    <p class="mut" style="margin-top:10px">Video gốc do người dân tải lên. Hệ thống đang tiến hành quét AI trên video này.</p>
+    {% endif %}
   </div>
 
-  <!-- Cột 2: Bảng đối chiếu (Cột AI để trống thông báo đang quét, không có kết quả mẫu) -->
+  {% if can_review %}
   <div class="card">
-    <h2>2. Bảng đối chiếu thông tin</h2>
-
-    <div class="step-card">
-      <h3 style="color:var(--pri)">CỘT 1: THÔNG TIN NGƯỜI DÂN PHẢN ÁNH</h3>
-      <div class="kv">
-        <div><b>Họ tên người báo</b>{{ r.reporter_name }}</div>
-        <div><b>Số điện thoại</b>{{ r.reporter_phone or 'Chưa cung cấp' }}</div>
-        <div><b>Biển số do người dân báo</b>{% if r.reported_plate %}<span class="plate" style="font-size:14px;padding:2px 8px">{{ r.reported_plate }}</span>{% else %}<span class="mut">(Không nhìn kịp / Để trống)</span>{% endif %}</div>
-        <div><b>Thời điểm gửi tin</b>{{ r.created_at|dt }}</div>
-      </div>
-    </div>
-
-    <div class="step-card" style="border:1px dashed var(--pri);background:var(--pri-subtle)">
-      <h3 style="color:var(--pri)">CỘT 2: KẾT QUẢ ĐỐI SOÁT THỰC TẾ CỦA AI</h3>
-      <div style="padding:14px 0;text-align:center">
-        <div style="font-weight:600;color:var(--pri);margin-bottom:6px">Đang quét video và trích xuất bằng chứng...</div>
-        <p class="mut" style="margin:0;font-size:13px;line-height:1.6">
-          Hệ thống AI đang phân tích dữ liệu từng khung hình.<br>
-          Bảng đối chiếu kết quả thực tế, biển số OCR và hình ảnh bằng chứng vi phạm sẽ tự động hiển thị ngay sau khi AI quét xong 100%.
-        </p>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ========================================================================= -->
-<!-- TRƯỜNG HỢP 2: AI ĐÃ PHÂN TÍCH XONG (Hiển thị đầy đủ kết quả)               -->
-<!-- ========================================================================= -->
-{% else %}
-
-  {% if view == 'authority' %}
-    <!-- --------------------------------------------------------------------- -->
-    <!-- GIAO DIỆN DƯỚI GÓC ĐỘ GIÁM SÁT GIAO THÔNG (Dùng cho Cán bộ / Hội đồng) -->
-    <!-- --------------------------------------------------------------------- -->
-    <div class="grid g2">
-      <!-- Cột 1: Video đã nhận diện bounding boxes -->
-      <div class="card">
-        <h2>Video giám sát đã nhận diện</h2>
-        {% if ai.annotated_video %}
-          <div class="row" style="margin-bottom:8px">
-            <button class="sec" id="tglVideo" type="button" style="font-size:13px;padding:5px 10px">Đang xem: Video đã vẽ nhận diện AI</button>
-          </div>
-          <video id="vid" controls preload="metadata" src="/media/{{ ai.annotated_video }}"></video>
-        {% elif r.video_filename %}
-          <video id="vid" controls preload="metadata" src="/media/videos/{{ r.video_filename }}"></video>
-        {% endif %}
-
-        {% if ai.step1_has_violation %}
-          <div class="confirm-box danger" style="margin-top:12px;padding:12px 14px">
-            <b>KẾT LUẬN THẨM ĐỊNH NGHIỆP VỤ:</b> Phát hiện đối tượng điều khiển xe máy <b>VI PHẠM QUY ĐỊNH MŨ BẢO HIỂM</b> theo Luật TT, ATGT đường bộ 2024 (Khoản 2 Điều 10) &amp; Nghị định 168/2024/NĐ-CP (Điểm h Khoản 2 Điều 7).
-          </div>
+    <h2>Quyết định của cán bộ</h2>
+    <p class="mut">Kiểm tra video gốc và bằng chứng. Ghi rõ lý do; thao tác được lưu cùng tài khoản và thời điểm.</p>
+    <form action="/citizen-report/{{ r._id }}/review" method="post">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
+      <label for="decision">Trạng thái sau xem xét</label>
+      <select id="decision" name="decision" required>
+        <option value="approved">Duyệt trường hợp sau khi xác minh</option>
+        <option value="rejected">Bác bỏ trường hợp</option>
+        <option value="inconclusive">Chưa đủ căn cứ</option>
+      </select>
+      <label for="aiPlateMatch">Đối chiếu biển số AI</label>
+      <select id="aiPlateMatch" name="ai_plate_match" required>
+        <option value="" {% if not r.ai_plate_match %}selected{% endif %}>Chọn kết quả đối chiếu biển số</option>
+        {% if ai.plate_detected %}
+          <option value="correct" {% if r.ai_plate_match == 'correct' %}selected{% endif %}>AI đọc đúng — khớp với video</option>
+          <option value="incorrect" {% if r.ai_plate_match == 'incorrect' %}selected{% endif %}>AI đọc sai — không khớp với video</option>
+          <option value="unverifiable" {% if r.ai_plate_match == 'unverifiable' %}selected{% endif %}>Không thể xác minh qua video</option>
         {% else %}
-          <div class="confirm-box success" style="margin-top:12px;padding:12px 14px">
-            <b>KẾT LUẬN THẨM ĐỊNH NGHIỆP VỤ:</b> Trong video không phát hiện hành vi vi phạm mũ bảo hiểm.
-          </div>
+          <option value="unverifiable" {% if r.ai_plate_match == 'unverifiable' %}selected{% endif %}>AI không đọc được biển số; đã kiểm tra video</option>
         {% endif %}
-
-        <div class="kv" style="margin-top:12px">
-          <div><b>Hành vi xác nhận</b><span style="color:var(--err);font-weight:700">{{ 'Đội mũ lưỡi trai / nón vải vi phạm' if ai.is_cap_violation else ('Không đội mũ bảo hiểm' if ai.step1_has_violation else 'Đội mũ đạt chuẩn') }}</span></div>
-          <div><b>Biển số nhận diện</b><span class="plate" style="font-size:14px;padding:2px 8px">{{ ai.plate_detected or 'Chưa rõ biển số' }}</span></div>
-          <div><b>Độ tin cậy AI</b>{{ '%.0f'|format((ai.confidence_no_helmet or 0)*100) }}%</div>
-          <div><b>Thời lượng video</b>{{ ai.duration_sec or 0 }}s</div>
-        </div>
-      </div>
-
-      <!-- Cột 2: Đối soát hồ sơ tin báo & Ý kiến công dân -->
-      <div class="card">
-        <h2>Hồ sơ đối soát tin báo công dân</h2>
-        
-        <div class="step-card">
-          <h3>Thông tin tin báo ban đầu</h3>
-          <div class="kv">
-            <div><b>Người báo tin</b>{{ r.reporter_name }} ({{ r.reporter_phone or 'Chưa cung cấp SĐT' }})</div>
-            <div><b>Biển số do người dân báo</b>{% if r.reported_plate %}<b>{{ r.reported_plate }}</b>{% else %}<span class="mut">(Chưa cung cấp)</span>{% endif %}</div>
-            <div><b>Thời điểm gửi tin</b>{{ r.created_at|dt }}</div>
-          </div>
-        </div>
-
-        <div class="step-card">
-          <h3>Ý kiến xác nhận của người báo tin về kết quả AI</h3>
-          {% if r.citizen_feedback %}
-            <div style="margin-top:6px">
-              <div>
-                <b>Đánh giá của công dân:</b>
-                {% if r.citizen_feedback.status == 'agree' %}
-                  <span class="tag done" style="font-weight:600">Đồng ý với phân tích của AI (Chính xác)</span>
-                {% else %}
-                  <span class="tag error" style="font-weight:600">Báo cáo có điểm chưa chính xác</span>
-                {% endif %}
-              </div>
-              <div style="margin-top:8px">
-                <b>Ghi chú ý kiến của người dân:</b>
-                <div style="background:#fff;padding:8px 12px;border:1px solid var(--line);border-radius:6px;margin-top:4px;font-style:italic">
-                  "{{ r.citizen_feedback.notes or 'Không có ghi chú thêm.' }}"
-                </div>
-              </div>
-              <div class="mut" style="margin-top:6px;font-size:11px">Gửi lúc: {{ r.citizen_feedback.submitted_at|dt }}</div>
-            </div>
-          {% else %}
-            <p class="mut" style="margin:6px 0 0">Người báo tin chưa gửi ý kiến xác nhận bổ sung.</p>
-          {% endif %}
-        </div>
-
-        <div class="step-card">
-          <h3>Căn cứ pháp lý &amp; Đề xuất xử phạt</h3>
-          <div class="mut" style="line-height:1.6">
-            <b>Căn cứ pháp lý:</b> Khoản 2 Điều 10 &amp; Điều 33 Luật Trật tự, an toàn giao thông đường bộ 2024 (Luật số 36/2024/QH15) kết hợp Điểm h, i Khoản 2 Điều 7 Nghị định 168/2024/NĐ-CP (hiệu lực từ 01/01/2025, thay thế NĐ 100 &amp; 123) và QCVN 2:2021/BKHCN.<br>
-            <b>Mức phạt tiền:</b> 400.000 – 600.000 VNĐ đối với hành vi không đội mũ bảo hiểm hoặc đội mũ không đạt chuẩn.<br>
-            <b>Hình thức:</b> Xử phạt nguội thông qua dữ liệu kỹ thuật số trích xuất từ tin báo phản ánh của nhân dân (theo Điều 33 Luật 36/2024/QH15).
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Khung Danh sách Đối tượng Vi phạm (Phong cách trang phân tích video) -->
-    <div class="card" style="margin-top:18px">
-      <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:14px">
-        <h2 style="margin:0;color:var(--err)">Danh Sách Đối Tượng Vi Phạm (1 người điều khiển)</h2>
-        <span class="tag {{ 'done' if ai.step1_has_violation else '' }}" style="font-weight:600">
-          {{ 'Xác nhận đối tượng vi phạm' if ai.step1_has_violation else 'Không có đối tượng vi phạm' }}
-        </span>
-      </div>
-
-      {% if ai.step1_has_violation %}
-      <div style="border:1px solid var(--line);border-radius:8px;padding:16px;background:var(--card-sub)">
-        <div class="grid g2" style="grid-template-columns:300px 1fr;gap:20px">
-          <!-- Cận cảnh người vi phạm -->
-          <div>
-            <div style="font-size:12px;font-weight:600;color:var(--mut);text-transform:uppercase;margin-bottom:6px">CẬN CẢNH NGƯỜI VI PHẠM</div>
-            {% if ai.evidence_image %}
-              <img class="ev" src="/media/{{ ai.evidence_image }}" alt="Cận cảnh vi phạm" style="width:100%;height:320px;object-fit:cover;border-radius:6px;border:2px solid var(--err)">
-            {% else %}
-              <div style="height:320px;background:#eee;border-radius:6px;display:flex;align-items:center;justify-content:center" class="mut">Không có ảnh cận cảnh</div>
-            {% endif %}
-          </div>
-
-          <!-- Toàn cảnh hiện trường & Thông tin lập biên bản -->
-          <div>
-            <div style="font-size:12px;font-weight:600;color:var(--mut);text-transform:uppercase;margin-bottom:6px">TOÀN CẢNH HIỆN TRƯỜNG &amp; THÔNG TIN LẬP BIÊN BẢN</div>
-            {% if ai.evidence_image %}
-              <img class="ev" src="/media/{{ ai.evidence_image }}" alt="Toàn cảnh hiện trường" style="width:100%;height:190px;object-fit:contain;background:#000;border-radius:6px">
-            {% endif %}
-
-            <div style="margin-top:12px">
-              <div style="font-size:16px;font-weight:700;color:var(--err)">
-                {{ 'Không đội nón bảo hiểm (NĐ 168/2024)' if not ai.is_cap_violation else 'Đội mũ lưỡi trai / nón vải vi phạm (NĐ 168/2024)' }}
-              </div>
-              <div class="mut" style="margin-top:2px">{{ 'Phát hiện đầu trần không đội mũ bảo hiểm' if not ai.is_cap_violation else 'Phát hiện đội mũ lưỡi trai/mũ vải không đạt chuẩn kỹ thuật' }}</div>
-            </div>
-
-            <div class="kv" style="margin-top:12px">
-              <div><b>Độ tin cậy AI</b><span style="font-weight:700">{{ '%.0f'|format((ai.confidence_no_helmet or 0)*100) }}%</span></div>
-              <div><b>Biển số nhận diện (OCR)</b>
-                {% if ai.plate_detected %}
-                  <span class="plate" style="font-size:15px;padding:2px 8px">{{ ai.plate_detected }}</span>
-                {% else %}
-                  <span class="plate none">Chưa rõ biển số</span>
-                {% endif %}
-              </div>
-            </div>
-
-            <!-- Form cán bộ sửa/nhập biển số xác minh nghiệp vụ -->
-            <form action="/citizen-report/{{ r._id }}/plate" method="post" class="row" style="margin-top:12px;background:#fff;padding:8px 12px;border:1px solid var(--line);border-radius:6px">
-              <label style="margin:0;font-size:13px;font-weight:600">Sửa/nhập biển số xác minh:</label>
-              <input type="text" name="plate" placeholder="Ví dụ: 59-X1 123.45" value="{{ ai.plate_detected or '' }}" style="width:180px;padding:5px 8px;font-weight:600">
-              <button type="submit" class="btn sec" style="padding:5px 12px">Lưu biển số</button>
-            </form>
-
-            <div class="row" style="margin-top:12px">
-              {% if ai.violation_time_sec is defined and ai.violation_time_sec is not none %}
-                <a href="#" class="btn sec seek" data-t="{{ ai.violation_time_sec }}">Tua video đến khoảnh khắc rõ nhất ({{ ai.violation_time_sec|mmss }})</a>
-              {% endif %}
-              <a href="/citizen-report/{{ r._id }}/pdf" class="btn">Xuất Biên bản xử phạt PDF</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Hình ảnh bằng chứng vi phạm trích xuất theo thời gian -->
-        {% if ai.snapshots %}
-        <div style="margin-top:20px;border-top:1px solid var(--line);padding-top:14px">
-          <div style="font-size:13px;font-weight:700;color:var(--ink);margin-bottom:10px">Hình ảnh bằng chứng vi phạm trích xuất (theo dòng thời gian video):</div>
-          <div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(220px, 1fr));gap:12px">
-            {% for s in ai.snapshots %}
-            <div style="border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff">
-              <img class="ev" src="/media/{{ s.image }}" alt="Khung #{{ s.frame_idx }}" style="width:100%;height:130px;object-fit:cover">
-              <div style="padding:8px">
-                <div style="font-size:12px;font-weight:700;color:var(--err)">{{ s.violation_name }}</div>
-                <div style="font-size:11px;color:var(--mut);margin-top:2px">Khung #{{ s.frame_idx }} · {{ s.t_sec|mmss }} (Độ tin cậy: {{ '%.0f'|format(s.conf*100) }}%)</div>
-                <a href="#" class="btn sec seek" data-t="{{ s.t_sec }}" style="display:block;margin-top:6px;font-size:11px;padding:3px 6px;text-align:center">Tua đến mốc này</a>
-              </div>
-            </div>
-            {% endfor %}
-          </div>
-        </div>
-        {% endif %}
-      </div>
-      {% else %}
-        <p class="mut">Không phát hiện đối tượng vi phạm nào được ghi nhận trong video.</p>
-      {% endif %}
-    </div>
-
-  {% else %}
-    <!-- --------------------------------------------------------------------- -->
-    <!-- GIAO DIỆN DƯỚI GÓC NHÌN NGƯỜI BÁO TIN (Cổng công dân theo dõi)         -->
-    <!-- --------------------------------------------------------------------- -->
-    <!-- Khung kết luận xác nhận chính thức -->
-    {% if r.status == 'verified_violation' %}
-      <div class="confirm-box success">
-        <div style="font-size:16px;font-weight:700;margin-bottom:4px">KẾT QUẢ XÁC NHẬN CHÍNH THỨC TỪ HỆ THỐNG AI</div>
-        <div>{{ ai.confirmation_message or r.confirmation_message }}</div>
-      </div>
-    {% elif r.status == 'rejected_no_violation' %}
-      <div class="confirm-box warning">
-        <div style="font-size:16px;font-weight:700;margin-bottom:4px">THÔNG BÁO TỪ CHỐI TIN BÁO (BƯỚC 1)</div>
-        <div>{{ ai.confirmation_message or r.confirmation_message }}</div>
-      </div>
-    {% endif %}
-
-    <div class="grid g2">
-      <!-- Cột 1: Video bằng chứng -->
-      <div class="card">
-        <h2>1. Video bằng chứng</h2>
-        {% if ai.annotated_video %}
-          <div class="row" style="margin-bottom:8px">
-            <button class="sec" id="tglVideo" type="button" style="font-size:13px;padding:5px 10px">Đang xem: Video đã vẽ nhận diện AI</button>
-          </div>
-          <video id="vid" controls preload="metadata" src="/media/{{ ai.annotated_video }}"></video>
-        {% elif r.video_filename %}
-          <video id="vid" controls preload="metadata" src="/media/videos/{{ r.video_filename }}"></video>
-        {% endif %}
-
-        {% if ai.violation_time_sec is defined and ai.violation_time_sec is not none %}
-          <p style="margin-top:12px">
-            <b>Thời điểm phát hiện vi phạm:</b> 
-            <a href="#" id="seekBtn" data-t="{{ ai.violation_time_sec }}" class="seek" style="font-weight:700;color:var(--pri)">
-              {{ ai.violation_time_sec|mmss }} (giây thứ {{ ai.violation_time_sec }})
-            </a> 
-            <span class="mut">(Bấm vào để tua video đến đúng thời điểm vi phạm)</span>
-          </p>
-        {% endif %}
-      </div>
-
-      <!-- Cột 2: Bảng đối chiếu thông tin -->
-      <div class="card">
-        <h2>2. Bảng đối chiếu &amp; Kết quả 2 bước AI</h2>
-
-        <!-- Bước 1: Mũ bảo hiểm -->
-        <div class="step-card">
-          <h3>
-            {% if ai.step1_has_violation %}
-              <span style="color:var(--err)">BƯỚC 1: PHÁT HIỆN HÀNH VI KHÔNG ĐỘI NÓN BẢO HIỂM</span>
-            {% else %}
-              <span style="color:var(--ok)">BƯỚC 1: KHÔNG PHÁT HIỆN HÀNH VI VI PHẠM</span>
-            {% endif %}
-          </h3>
-          <div class="kv">
-            <div><b>Phân loại hành vi</b>
-              {% if ai.step1_has_violation %}
-                {% if ai.is_cap_violation %}
-                  <span class="badge-mismatched">Đội mũ lưỡi trai / nón vải vi phạm</span>
-                {% else %}
-                  <span class="badge-mismatched">Không đội mũ bảo hiểm (Đầu trần)</span>
-                {% endif %}
-              {% else %}
-                <span class="badge-matched">Đội mũ bảo hiểm đạt chuẩn</span>
-              {% endif %}
-            </div>
-            <div><b>Căn cứ pháp lý</b>{{ ai.violation_legal_basis or 'Luật 36/2024/QH15 & Nghị định 168/2024/NĐ-CP' }}</div>
-            <div><b>Độ tin cậy nhận diện</b>{{ '%.0f'|format((ai.confidence_no_helmet or 0)*100) }}%</div>
-            <div><b>Số khung hình ghi nhận</b>{{ ai.no_helmet_hits or 0 }} frames</div>
-          </div>
-          <p class="mut" style="margin:6px 0 0;font-size:12px">* Căn cứ Luật số 36/2024/QH15, Nghị định 168/2024/NĐ-CP (Điều 7 Khoản 2) và QCVN 2:2021/BKHCN, việc đội nón lưỡi trai, nón vải khi điều khiển xe máy đều bị xử phạt như hành vi không đội mũ bảo hiểm (400.000 - 600.000 VNĐ).</p>
-        </div>
-
-        <!-- Bước 2: Biển số & Đối soát tin báo -->
-        <div class="step-card">
-          <h3>BƯỚC 2: KHOANH VÙNG &amp; NHẬN DIỆN BIỂN SỐ XE</h3>
-          <div style="margin:8px 0">
-            <b>Trạng thái đối chiếu biển số:</b><br>
-            {% if ai.plate_status == 'MATCHED' %}
-              <span class="badge-matched">ĐÚNG BIỂN SỐ CUNG CẤP (TRÙNG KHỚP)</span>
-            {% elif ai.plate_status == 'MISMATCHED' %}
-              <span class="badge-mismatched">CẢNH BÁO: SAI LỆCH VỚI TIN BÁO</span>
-            {% elif ai.plate_status == 'PLATE_NOT_FOUND' %}
-              <span class="badge-unreadable">KHÔNG PHÁT HIỆN ĐƯỢC VÙNG BIỂN SỐ</span>
-            {% elif ai.plate_status == 'UNREADABLE' %}
-              <span class="badge-unreadable">KHÔNG ĐỌC ĐƯỢC KÝ TỰ BIỂN SỐ (BỊ MỜ/CHE)</span>
-            {% elif ai.plate_status == 'AUTO_DETECTED' %}
-              <span class="badge-autodetected">AI TỰ ĐỘNG NHẬN DIỆN MỚI</span>
-            {% elif ai.plate_status == 'VERIFIED_MANUAL' %}
-              <span class="badge-matched">CÁN BỘ ĐÃ XÁC MINH BIỂN SỐ</span>
-            {% else %}
-              <span class="tag">-</span>
-            {% endif %}
-          </div>
-
-          <div class="kv">
-            <div>
-              <b>Biển số Anh A khai báo</b>
-              {% if r.reported_plate %}<span style="font-weight:600">{{ r.reported_plate }}</span>{% else %}<span class="mut">(Không cung cấp)</span>{% endif %}
-            </div>
-            <div>
-              <b>Biển số AI nhận diện thực tế</b>
-              {% if ai.plate_detected %}
-                <span class="plate" style="font-size:15px;padding:2px 8px">{{ ai.plate_detected }}</span>
-              {% else %}
-                <span class="plate none">Không đọc được</span>
-              {% endif %}
-            </div>
-            <div><b>Độ tin cậy OCR</b>{{ '%.0f'|format((ai.plate_confidence or 0)*100) }}%</div>
-          </div>
-          <p class="mut" style="margin-top:6px;font-size:13px">{{ ai.plate_details }}</p>
-        </div>
-
-        <!-- Thông tin phương tiện -->
-        <div class="step-card">
-          <h3>Xác nhận phương tiện vi phạm:</h3>
-          <div class="kv">
-            <div><b>Người vi phạm</b>{{ r.suspect_name }}</div>
-            <div><b>Phương tiện xác nhận</b><b>{{ ai.vehicle_name_confirmed or r.reported_vehicle or 'xe máy' }}</b></div>
-            <div><b>Thời lượng video</b>{{ ai.duration_sec or 0 }}s</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Khung Bằng chứng hình ảnh trích xuất từ video -->
-    {% if ai.evidence_image %}
-    <div class="card">
-      <h2>3. Hình ảnh bằng chứng trích xuất từ video</h2>
-      <div class="grid g2">
-        <div>
-          <label>Ảnh toàn cảnh thời điểm vi phạm (đã khoanh vùng người vi phạm &amp; biển số):</label>
-          <img class="ev" src="/media/{{ ai.evidence_image }}" alt="Bằng chứng toàn cảnh" style="max-height:400px;object-fit:contain">
-        </div>
-        <div>
-          <label>Ảnh cận cảnh vùng biển số xe máy:</label>
-          {% if ai.plate_crop_image %}
-            <img class="ev" src="/media/{{ ai.plate_crop_image }}" alt="Cận cảnh biển số" style="max-height:200px;border:2px solid var(--line);border-radius:8px">
-          {% else %}
-            <p class="mut" style="padding:20px;background:var(--card-sub);border-radius:8px">Không có ảnh crop biển số (do góc quay camera hoặc biển số bị che khuất).</p>
-          {% endif %}
-        </div>
-      </div>
-
-      <!-- Hình ảnh bằng chứng vi phạm ghi nhận trong video -->
-      {% if ai.snapshots %}
-      <div style="margin-top:20px;border-top:1px solid var(--line);padding-top:16px">
-        <h3 style="font-size:14px;font-weight:700;color:var(--err);margin-bottom:12px">Hình ảnh bằng chứng vi phạm ghi nhận trong video:</h3>
-        <div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(240px, 1fr));gap:14px">
-          {% for s in ai.snapshots %}
-          <div style="border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff">
-            <img class="ev" src="/media/{{ s.image }}" alt="Khung hình #{{ s.frame_idx }}" style="width:100%;height:140px;object-fit:cover">
-            <div style="padding:8px 10px">
-              <div style="font-size:12px;font-weight:700;color:var(--err)">{{ s.violation_name }}</div>
-              <div style="font-size:11px;color:var(--mut);margin-top:2px">Khung #{{ s.frame_idx }} · {{ s.t_sec|mmss }} (Độ tin cậy: {{ '%.0f'|format(s.conf*100) }}%)</div>
-              <a href="#" class="btn sec seek" data-t="{{ s.t_sec }}" style="display:block;margin-top:6px;font-size:11px;padding:3px 6px;text-align:center">Tua đến mốc này</a>
-            </div>
-          </div>
-          {% endfor %}
-        </div>
-      </div>
-      {% endif %}
-    </div>
-    {% endif %}
-
-    <!-- Khung Ý kiến xác nhận của người báo tin về kết quả AI -->
-    <div class="card feedback-box">
-      <h2>4. Ý kiến xác nhận của người báo tin về kết quả phân tích AI</h2>
-      <p class="mut" style="margin-top:0">
-        Người dân có thể gửi ý kiến xác nhận xem kết quả AI đưa ra là chính xác hay có điểm chưa đúng để cán bộ đối chiếu.
-        <i>(Lưu ý: Để đảm bảo tính khách quan khoa học, người dân không thể can thiệp sửa đổi kết quả phân tích tự động của AI).</i>
-      </p>
-
-      {% if r.citizen_feedback %}
-        <div class="confirm-box success" style="margin:12px 0">
-          <div style="font-weight:700;margin-bottom:4px">Ý kiến của bạn đã được ghi nhận vào hồ sơ:</div>
-          <div>Trạng thái: <b>{{ 'Xác nhận AI phân tích CHÍNH XÁC' if r.citizen_feedback.status == 'agree' else 'Báo cáo AI có điểm CHƯA CHÍNH XÁC' }}</b></div>
-          <div style="margin-top:4px">Ghi chú: <i>"{{ r.citizen_feedback.notes or 'Không có ghi chú' }}"</i></div>
-          <div class="mut" style="margin-top:6px;font-size:12px">Thời điểm gửi: {{ r.citizen_feedback.submitted_at|dt }}</div>
-        </div>
-      {% endif %}
-
-      <form action="/citizen-report/{{ r._id }}/feedback" method="post" style="margin-top:12px">
-        <input type="hidden" name="view" value="citizen">
-        
-        <label style="font-weight:600">Đánh giá kết quả của AI:</label>
-        <label class="radio-card">
-          <input type="radio" name="status" value="agree" {% if not r.citizen_feedback or r.citizen_feedback.status == 'agree' %}checked{% endif %}>
-          <span>Tôi xác nhận kết quả phân tích của AI là <b>CHÍNH XÁC</b></span>
-        </label>
-        <label class="radio-card">
-          <input type="radio" name="status" value="disagree" {% if r.citizen_feedback and r.citizen_feedback.status == 'disagree' %}checked{% endif %}>
-          <span>Kết quả của AI <b>CÓ ĐIỂM CHƯA ĐÚNG</b> (cần ghi chú bên dưới)</span>
-        </label>
-
-        <label style="margin-top:10px;font-weight:600">Ghi chú phản hồi của người dân (nêu rõ điểm AI chưa chuẩn nếu có):</label>
-        <textarea name="notes" rows="3" placeholder="Ví dụ: AI nhận diện đúng người nhưng biển số bị mờ / Người trong clip là người khác / ...">{{ r.citizen_feedback.notes if r.citizen_feedback else '' }}</textarea>
-
-        <p style="margin-top:14px">
-          <button type="submit" class="btn">Gửi ý kiến xác nhận của người báo tin</button>
-        </p>
-      </form>
-    </div>
-
+      </select>
+      <p class="mut">Bắt buộc xác nhận mục này trước khi duyệt hồ sơ.</p>
+      <label for="reason">Lý do / căn cứ xem xét</label>
+      <textarea id="reason" name="reason" maxlength="2000" rows="3" required>{{ r.review_reason if needs_plate_recheck else '' }}</textarea>
+      <button type="submit">Lưu quyết định</button>
+    </form>
+  </div>
   {% endif %}
-
+</div>
 {% endif %}
 
+{% if view != 'authority' and is_done and r.citizen_plate_confirmation_required %}
+  {% set plate_confirmation = r.citizen_plate_confirmation or {} %}
+  <div class="card">
+    <h2>Xác nhận biển số để chuyển hồ sơ cho cán bộ</h2>
+    {% if plate_confirmation %}
+      {% if plate_confirmation.status == 'correct' and plate_confirmation.ai_plate %}
+        <div class="confirm-box">Bạn đã xác nhận biển số AI đọc đúng: <b>{{ plate_confirmation.ai_plate }}</b>.</div>
+      {% elif plate_confirmation.status == 'correct' %}
+        <div class="confirm-box">Bạn đã xác nhận AI không đọc được biển số và không bổ sung biển số khác.</div>
+      {% else %}
+        <div class="confirm-box warning">
+          Bạn đã báo AI đọc sai biển số.
+          {% if plate_confirmation.corrected_plate %}Biển số bạn bổ sung: <b>{{ plate_confirmation.corrected_plate }}</b>.
+          {% else %}Bạn chưa bổ sung biển số thay thế.{% endif %}
+        </div>
+      {% endif %}
+      <p class="mut">Tin báo đã được chuyển vào mục Mũ bảo hiểm để cán bộ kiểm tra.</p>
+    {% else %}
+      {% if ai.plate_detected %}
+        <p>AI đọc được biển số: <b class="plate">{{ ai.plate_detected }}</b></p>
+        <p class="mut">So sánh với video. Chọn Đúng hoặc Sai để xác nhận và gửi tin báo cho cán bộ.</p>
+      {% else %}
+        <p>AI chưa đọc được biển số.</p>
+        <p class="mut">Nếu biết biển số, nhập bên dưới rồi chọn Sai; nếu không biết, có thể để trống. Chọn một nút để gửi tin báo cho cán bộ.</p>
+      {% endif %}
+      <form action="/citizen-report/{{ r._id }}/plate-confirmation" method="post">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="access_token" value="{{ access_token }}">
+        <label for="correctedPlate">Biển số đúng nếu AI đọc sai (không bắt buộc)</label>
+        <input id="correctedPlate" name="corrected_plate" maxlength="20" autocomplete="off">
+        <div class="row" style="margin-top:12px">
+          <button type="submit" name="status" value="correct">Đúng, xác nhận và gửi</button>
+          <button type="submit" name="status" value="incorrect" class="sec">Sai, xác nhận và gửi</button>
+        </div>
+      </form>
+    {% endif %}
+  </div>
+{% endif %}
+
+{% if is_processing %}
+<div class="card">
+  <h2>Video đã gửi</h2>
+  <p class="mut">AI đang xử lý để gợi ý nội dung cần xem lại. Không phát hiện không đồng nghĩa với không vi phạm.</p>
+  <video id="vid" controls preload="metadata" src="/media/videos/{{ r.video_filename }}{{ public_token }}"></video>
+</div>
+{% elif r.status == 'error' %}
+<div class="card">
+  <h2>Chưa thể phân tích video</h2>
+  <p class="mut">Không thể xử lý tin báo. Vui lòng liên hệ quản trị viên; kết quả không được suy diễn thành có hoặc không vi phạm.</p>
+</div>
+{% else %}
+  <div class="grid g2 report-review-grid">
+    <div class="card">
+      <h2>{{ 'Video đã phân tích — toàn bộ clip' if ai.annotated_video else 'Video gốc — toàn bộ clip' }}</h2>
+      {% if ai.duration_sec is defined and ai.duration_sec is not none %}
+        <p class="mut">Thời lượng: {{ '%.2f'|format(ai.duration_sec) }} giây · Dùng thanh điều khiển để xem hoặc tua toàn bộ video.</p>
+      {% endif %}
+      {% if ai.annotated_video %}
+        <video id="vid" class="report-review-video" controls preload="metadata" src="/media/{{ ai.annotated_video }}{{ public_token }}"></video>
+        <p class="mut">Lớp phủ chỉ thể hiện gợi ý của AI; xem thêm video gốc trước khi quyết định.</p>
+        <a class="btn sec" href="/media/videos/{{ r.video_filename }}{{ public_token }}">Mở video gốc</a>
+      {% elif r.video_filename %}
+        <video id="vid" class="report-review-video" controls preload="metadata" src="/media/videos/{{ r.video_filename }}{{ public_token }}"></video>
+      {% endif %}
+      {% if ai.confirmation_message %}
+        <div class="confirm-box" style="margin-top:12px">{{ ai.confirmation_message }}</div>
+      {% elif r.ai_status == 'inconclusive' or r.status == 'rejected_no_violation' %}
+        <div class="confirm-box warning" style="margin-top:12px">
+          Chưa đủ căn cứ từ kết quả tự động. Không thể suy ra người đi xe đã đội mũ đúng quy định.
+        </div>
+      {% endif %}
+      {% if ai.violation_time_sec is defined and ai.violation_time_sec is not none %}
+        <p><b>Mốc AI gợi ý xem lại:</b> <a href="#" class="seek" data-t="{{ ai.violation_time_sec }}">{{ ai.violation_time_sec|mmss }}</a></p>
+      {% endif %}
+    </div>
+
+    <div class="card">
+      <h2>Kết quả phân tích</h2>
+      {% set plate_review = r.plate_review or {} %}
+      {% set plate_confirmation = r.citizen_plate_confirmation or {} %}
+      <div class="kv">
+        <div><b>Dấu hiệu cần xem lại</b>
+          {% if ai.step1_has_violation %}
+            {{ 'Dấu hiệu mũ không đạt chuẩn — cần kiểm tra' if ai.is_cap_violation else 'Dấu hiệu không đội mũ — cần kiểm tra' }}
+          {% else %}Chưa đủ bằng chứng để đánh giá{% endif %}
+        </div>
+        <div><b>Số người AI ghi nhận</b>
+          {% if ai.detected_person_count is defined %}
+            {{ ai.detected_person_count }} người · đối tượng theo dõi trong video
+          {% else %}Chưa có thống kê riêng theo người{% endif %}
+        </div>
+        {% if ai.violation_time_sec is defined and ai.violation_time_sec is not none %}
+        <div><b>Thời điểm trong video</b><a href="#" class="seek" data-t="{{ ai.violation_time_sec }}">{{ ai.violation_time_sec|mmss }}</a></div>
+        {% endif %}
+        <div><b>Biển số</b>
+          {% if plate_review.status == 'present' %}
+            {{ plate_review.plate }} · Đã đối chiếu thủ công
+          {% elif plate_review.status == 'no_plate' %}
+            Xe không có biển số · Đã xác nhận
+          {% elif plate_review.status == 'unreadable' %}
+            Có biển số nhưng không đọc được · Đã xác nhận
+          {% elif plate_confirmation.status == 'incorrect' and plate_confirmation.corrected_plate %}
+            {{ plate_confirmation.corrected_plate }} · Người gửi bổ sung
+          {% elif plate_confirmation.status == 'correct' and plate_confirmation.ai_plate %}
+            {{ plate_confirmation.ai_plate }} · Người gửi xác nhận
+          {% elif ai.plate_status == 'VERIFIED_MANUAL' %}
+            {{ plate_review.plate or ai.plate_detected }} · Đã đối chiếu thủ công
+          {% elif ai.plate_detected %}
+            {{ ai.plate_detected }} · AI nhận diện
+          {% else %}Chưa xác định{% endif %}
+        </div>
+      </div>
+      <details class="analysis-details">
+        <summary>Chi tiết nhận diện AI và đối chiếu</summary>
+        <div class="kv">
+          <div><b>Độ tin cậy AI</b>{{ '%.0f'|format((ai.confidence_no_helmet or 0)*100) }}%</div>
+          <div><b>Biển số người gửi cung cấp</b>{{ r.reported_plate or 'Không cung cấp' }}</div>
+          <div><b>Biển số AI đọc</b>{{ ai.plate_detected or 'Không đọc được' }}</div>
+          <div><b>Đối chiếu tự động</b>
+            {% if ai.plate_status == 'MATCHED' %}Trùng khớp
+            {% elif ai.plate_status == 'SIMILAR' %}Gần giống · cần kiểm tra
+            {% elif ai.plate_status == 'MISMATCHED' %}Không trùng với tin báo
+            {% elif ai.plate_status == 'PLATE_NOT_FOUND' %}AI không phát hiện biển số
+            {% elif ai.plate_status == 'UNREADABLE' %}AI không đọc được biển số
+            {% elif ai.plate_status == 'AUTO_DETECTED' %}AI tự nhận diện
+            {% elif ai.plate_status == 'VERIFIED_MANUAL' %}Đã đối chiếu thủ công
+            {% else %}Chưa đối chiếu{% endif %}
+          </div>
+          {% if r.citizen_plate_confirmation_required %}
+          <div><b>Xác nhận của người gửi</b>
+            {% if plate_confirmation.status == 'correct' %}Đúng
+            {% elif plate_confirmation.status == 'incorrect' %}Sai{% if plate_confirmation.corrected_plate %} · {{ plate_confirmation.corrected_plate }}{% endif %}
+            {% else %}Chưa xác nhận{% endif %}
+          </div>
+          {% endif %}
+        </div>
+        <p class="mut">AI có thể nhận diện nhầm hoặc bỏ sót. Kết quả không phải kết luận nghiệp vụ.</p>
+      {% if ai.evidence_image %}
+        <img class="ev" src="/media/{{ ai.evidence_image }}{{ public_token }}" alt="Khung hình AI gợi ý">
+      {% endif %}
+      {% if ai.plate_crop_image %}
+        <h3>Ảnh crop biển số cần đối chiếu</h3>
+        <img class="ev" src="/media/{{ ai.plate_crop_image }}{{ public_token }}" alt="Ảnh crop biển số">
+      {% endif %}
+      </details>
+    </div>
+  </div>
+
+  {% if ai.snapshots %}
+  <div class="card">
+    <details class="analysis-details report-snapshots-details">
+      <summary>Các khung hình AI gợi ý xem lại ({{ ai.snapshots|length }})</summary>
+      <div class="grid g3 report-snapshot-grid">
+        {% for snap in ai.snapshots %}
+        <div>
+          <img class="ev" src="/media/{{ snap.image }}{{ public_token }}" alt="Khung hình {{ snap.frame_idx }}">
+          <p class="mut">Khung {{ snap.frame_idx }} · {{ snap.t_sec|mmss }} · Độ tin cậy AI {{ '%.0f'|format(snap.conf*100) }}%</p>
+          <a href="#" class="seek" data-t="{{ snap.t_sec }}">Tua đến khung hình</a>
+        </div>
+        {% endfor %}
+      </div>
+    </details>
+  </div>
+  {% endif %}
+
+  {% if view == 'authority' %}
+  {% if r.review_history %}
+  <div class="card">
+    <h2>Lịch sử xem xét</h2>
+    {% for review in r.review_history %}
+      <p><b>{{ review.decision }}</b> · {{ review.reviewer }} · {{ review.reviewed_at|dt }}<br>{{ review.reason }}</p>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% else %}
+  <div class="card">
+    <h2>Phản hồi về gợi ý tự động (không bắt buộc)</h2>
+    {% if r.citizen_feedback %}
+      <p>Ý kiến gần nhất đã gửi: {{ 'Đồng ý' if r.citizen_feedback.status == 'agree' else 'Không đồng ý' }}. {{ r.citizen_feedback.notes }}</p>
+    {% endif %}
+    <form action="/citizen-report/{{ r._id }}/feedback" method="post">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="access_token" value="{{ access_token }}">
+      <label><input type="radio" name="status" value="agree" checked> Đồng ý với gợi ý AI</label>
+      <label><input type="radio" name="status" value="disagree"> Không đồng ý với gợi ý AI</label>
+      <label for="notes">Ghi chú</label>
+      <textarea id="notes" name="notes" maxlength="2000" rows="3"></textarea>
+      <button type="submit">Gửi phản hồi</button>
+    </form>
+  </div>
+  {% endif %}
+{% endif %}
 {% endblock %}
 
 {% block js %}
 <script>
 const vid = document.getElementById('vid');
-document.addEventListener('click', (e) => {
-  const s = e.target.closest('.seek');
-  if (s && vid) {
-    e.preventDefault();
-    vid.currentTime = parseFloat(s.dataset.t);
+const plateResolution = document.getElementById('plateResolution');
+const reviewDecision = document.getElementById('decision');
+const aiPlateMatch = document.getElementById('aiPlateMatch');
+if (plateResolution) {
+  const plateInput = document.getElementById('verifiedPlate');
+  const plateInputWrap = document.getElementById('verifiedPlateWrap');
+  const updatePlateInput = () => {
+    const needsPlate = plateResolution.value === 'present';
+    plateInputWrap.hidden = !needsPlate;
+    plateInput.required = needsPlate;
+    plateInput.disabled = !needsPlate;
+  };
+  plateResolution.addEventListener('change', updatePlateInput);
+  updatePlateInput();
+}
+if (reviewDecision && aiPlateMatch) {
+  const updatePlateMatchRequirement = () => {
+    aiPlateMatch.required = reviewDecision.value === 'approved';
+  };
+  reviewDecision.addEventListener('change', updatePlateMatchRequirement);
+  updatePlateMatchRequirement();
+}
+document.addEventListener('click', (event) => {
+  const link = event.target.closest('.seek');
+  if (link && vid) {
+    event.preventDefault();
+    vid.currentTime = Number(link.dataset.t);
     vid.play();
-    vid.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 });
-
-{% if ai.annotated_video and r.video_filename %}
-const tgl = document.getElementById('tglVideo');
-if (tgl && vid) {
-  const sources = [
-    ['/media/{{ ai.annotated_video }}', 'Video đã vẽ nhận diện AI'],
-    ['/media/videos/{{ r.video_filename }}', 'Video gốc của người dân']
-  ];
-  let curIdx = 0;
-  tgl.onclick = () => {
-    const t = vid.currentTime, p = vid.paused;
-    curIdx = 1 - curIdx;
-    vid.src = sources[curIdx][0];
-    vid.onloadedmetadata = () => {
-      vid.currentTime = t;
-      if (!p) vid.play();
-    };
-    tgl.textContent = 'Đang xem: ' + sources[curIdx][1];
-  };
-}
-{% endif %}
-
 {% if is_processing %}
 const poll = async () => {
-  try {
-    const res = await (await fetch('/api/citizen-report/{{ r._id }}')).json();
-    const pBar = document.getElementById('progBar');
-    const sBadge = document.getElementById('statusBadge');
-    if (pBar) pBar.style.width = res.progress + '%';
-    if (sBadge) sBadge.textContent = res.status == 'queued' ? 'Đang chờ xử lý' : 'Đang thẩm định ' + res.progress + '%';
-    if (res.status == 'verified_violation' || res.status == 'rejected_no_violation' || res.status == 'error') {
+  const response = await fetch('/api/citizen-report/{{ r._id }}{{ public_token }}');
+  if (response.ok) {
+    const result = await response.json();
+    const progress = document.getElementById('progBar');
+    if (progress) progress.style.width = result.progress + '%';
+    if (result.status === 'processing') {
+      const badge = document.getElementById('statusBadge');
+      if (badge) badge.textContent = `Đang phân tích ${result.progress || 0}%`;
+    }
+    if (!['queued', 'processing'].includes(result.status)) {
       location.reload();
       return;
     }
-  } catch(e) {}
-  setTimeout(poll, 1500);
+  }
+  setTimeout(poll, 2000);
 };
 poll();
 {% endif %}

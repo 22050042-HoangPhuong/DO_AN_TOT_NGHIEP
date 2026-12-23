@@ -1,0 +1,47 @@
+{
+  "population_candidates": {
+    "accepted": 613,
+    "rejected": 208
+  },
+  "sample": {
+    "true": 48,
+    "false": 72
+  },
+  "unlabelled_unclear_excluded": 19,
+  "raw_counts": {
+    "TP": 45,
+    "FP": 2,
+    "FN": 33,
+    "TN": 21
+  },
+  "raw_metrics": {
+    "co_loc": {
+      "precision": 0.9574468085106383,
+      "recall": 0.5769230769230769,
+      "f1": 0.72
+    },
+    "khong_loc": {
+      "precision": 0.7722772277227723,
+      "recall": 1.0,
+      "f1": 0.8715083798882681
+    }
+  },
+  "weighted_estimate_counts": {
+    "TP": 574.7,
+    "FP": 25.5,
+    "FN": 95.3,
+    "TN": 60.7
+  },
+  "weighted_metrics": {
+    "co_loc": {
+      "precision": 0.9574468085106383,
+      "recall": 0.8577158670439353,
+      "f1": 0.9048415666207439
+    },
+    "khong_loc": {
+      "precision": 0.8860023692112731,
+      "recall": 1.0,
+      "f1": 0.9395559450774174
+    }
+  }
+}

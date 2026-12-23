@@ -39,7 +39,7 @@ def _run(model, frame, conf):
     return b.xyxy.cpu(), b.conf.cpu(), b.cls.cpu().long()
 
 
-def detect(frame, mode="both", conf=config.DEFAULT_CONF):
+def detect(frame, mode=config.DETECT_MODE, conf=config.HELMET_DEFAULT_CONF):
     """
     Phát hiện đối tượng trong frame:
     Gồm mũ bảo hiểm (0), không mũ (1), biển số (2), mũ không chuẩn (3).

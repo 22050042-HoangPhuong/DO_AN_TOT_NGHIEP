@@ -1,72 +1,109 @@
 {% extends "base.html" %}
 {% block body %}
-<!-- 4 THẺ THỐNG KÊ DASHBOARD TỔNG QUAN -->
-<div class="grid g4" style="margin-bottom:20px">
+<!-- Chỉ hiển thị số liệu vận hành, không gộp thành tổng số vụ vi phạm duy nhất. -->
+<div class="grid g4" id="dashboardStats" style="margin-bottom:20px">
   <div class="stat-card pri">
-    <div class="stat-label">Tổng video đã phân tích</div>
-    <div class="stat-val" style="color:var(--pri)">{{ stats.total_analyses }}</div>
-    <div class="stat-sub">Phân tích từ video giám sát &amp; phạt nguội</div>
-  </div>
-
-  <div class="stat-card danger">
-    <div class="stat-label">Vi phạm phát hiện</div>
-    <div class="stat-val" style="color:var(--err)">{{ stats.total_system_violations }}</div>
-    <div class="stat-sub">Không đội mũ hoặc mũ sai quy chuẩn NĐ 168/2024</div>
+    <div class="stat-label">Lượt phân tích mũ bảo hiểm hoàn tất</div>
+    <div class="stat-val" id="completedHelmetAnalyses" style="color:var(--pri)">{{ stats.completed_helmet_analyses }}</div>
+    <div class="stat-sub">Không đồng nghĩa số người hoặc vụ việc duy nhất</div>
   </div>
 
   <div class="stat-card warn">
+    <div class="stat-label">Lượt phân tích camera hoàn tất</div>
+    <div class="stat-val" id="completedTrafficAnalyses" style="color:var(--warn)">{{ stats.completed_traffic_analyses }}</div>
+    <div class="stat-sub">Sự kiện AI gắn cờ phải được kiểm tra riêng</div>
+  </div>
+
+  <div class="stat-card danger">
     <div class="stat-label">Tin báo người dân</div>
-    <div class="stat-val" style="color:var(--warn)">{{ stats.total_citizen_reports }}</div>
-    <div class="stat-sub">Đã xác minh vi phạm: <b>{{ stats.verified_citizen_violations }}</b> hồ sơ</div>
+    <div class="stat-val" id="totalCitizenReports" style="color:var(--warn)">{{ stats.total_citizen_reports }}</div>
+    <div class="stat-sub">Hồ sơ đã có quyết định cán bộ: <b id="reviewedCitizenReports">{{ stats.reviewed_citizen_reports }}</b></div>
   </div>
 
   <div class="stat-card ok">
-    <div class="stat-label">Tỷ lệ thẩm định AI</div>
-    <div class="stat-val" style="color:var(--ok)">{{ stats.audit_rate }}%</div>
-    <div class="stat-sub">Tự động đối chiếu video &amp; bóc tách bằng chứng</div>
+    <div class="stat-label">Tỷ lệ tin báo đã được cán bộ xem</div>
+    <div class="stat-val" id="reviewRate" style="color:var(--ok)">{{ (stats.review_rate|string ~ '%') if stats.review_rate is not none else '—' }}</div>
+    <div class="stat-sub"><span id="reviewedCitizenReportsDetail">{{ stats.reviewed_citizen_reports }}</span> / <span id="totalCitizenReportsDetail">{{ stats.total_citizen_reports }}</span> hồ sơ</div>
   </div>
 </div>
 
 <div class="card">
-  <h2>Tải video giao thông lên phân tích</h2>
+  <h2>Tải video lên nhận diện mũ bảo hiểm</h2>
   <form action="/upload" method="post" enctype="multipart/form-data" id="upform">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
     <div class="grid g3">
       <div><label>Video (mp4, avi, mov, mkv, webm)</label><input type="file" name="video" accept="video/*" required></div>
-      <div><label>Mô hình YOLO</label>
-        <select name="model">
-          <option value="both" selected>YOLO11s + MobileNetV3 Re-ID [Khuyên dùng - Chuẩn xác nhất, không nhận nhầm]</option>
-          <option value="best">best_cap_plate.pt (YOLOv8 phân biệt Mũ chuẩn vs Nón lưỡi trai/vải &amp; Biển số)</option>
-          <option value="yolo11s">best_helmet_plate_yolo11s.pt (YOLO11s Google Drive - Nhận diện Biển số cực mạnh)</option>
-          <option value="best_cap">best_cap_plate.pt (Chuyên biệt phân loại Mũ lưỡi trai / Mũ vải)</option>
-          <option value="legacy_3cls">best.pt (Mô hình gốc 3 lớp ban đầu)</option>
-        </select></div>
-      <div class="row" style="align-items:flex-end;flex-wrap:nowrap">
-        <div style="flex:1"><label>Ngưỡng tin cậy (Mặc định 0.8, có thể tuỳ chỉnh)</label><input type="number" name="conf" value="{{ conf }}" min="0.05" max="0.95" step="0.05"></div>
-        <div style="flex:1"><label>Lấy mẫu 1/N khung</label><input type="number" name="stride" value="{{ stride }}" min="1" max="30"></div>
+      <div><label>Link nguồn video (không bắt buộc)</label><input type="url" name="source_url" placeholder="https://..."></div>
+      <div>
+        <label for="helmetConf">Ngưỡng conf (mũ bảo hiểm)</label>
+        <select id="helmetConf" name="conf">
+          {% for value in conf_options %}
+          <option value="{{ value }}" {% if value == conf %}selected{% endif %}>{{ '%.2f'|format(value) }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label for="helmetStride">N — lấy mẫu mỗi N khung</label>
+        <select id="helmetStride" name="stride">
+          {% for value in stride_options %}
+          <option value="{{ value }}" {% if value == stride %}selected{% endif %}>{{ value }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="mut" style="grid-column:1/-1">
+        Mô hình: Ensemble YOLO11s + YOLOv8 Cap/Plate. Mặc định conf=0.30, N=1 để quét mọi khung hình;
+        N=1 tăng thời gian xử lý. Bộ giá trị conf dựa trên sweep validation 895 ảnh, chưa phải test độc lập
+        và không bảo đảm độ chính xác thực tế. Camera đèn đỏ dùng cấu hình riêng.
       </div>
     </div>
     <p class="row" style="margin-top:14px"><button id="upbtn">Tải lên &amp; phân tích</button>
-      <span class="mut">Số N càng lớn càng nhanh nhưng dễ bỏ sót xe chạy nhanh.</span></p>
+    </p>
   </form>
 </div>
 
 <div class="card">
-  <h2>Lịch sử phân tích</h2>
-  {% if analyses %}
-  <table>
-    <tr><th>Video</th><th>Mô hình</th><th>Trạng thái</th><th>Vi phạm</th><th>Thời gian</th><th></th></tr>
-    {% for a in analyses %}
-    <tr>
-      <td><a href="/analysis/{{ a._id }}">{{ a.video.original_name }}</a></td>
-      <td>{{ a.model }}</td>
-      <td><span class="tag {{ a.status }}">{{ {'queued':'Đang chờ','processing':'Đang xử lý '+(a.progress|string)+'%','done':'Hoàn tất','error':'Lỗi'}[a.status] }}</span></td>
-      <td><b>{{ a.violations }}</b></td>
-      <td class="mut">{{ a.created_at|dt }}</td>
-      <td><a href="/analysis/{{ a._id }}">Xem →</a></td>
-    </tr>
-    {% endfor %}
-  </table>
-  {% else %}<p class="mut">Chưa có lần phân tích nào. Hãy tải một video lên.</p>{% endif %}
+  <div class="row" style="justify-content:space-between">
+    <h2>Lịch sử phân tích của mũ bảo hiểm</h2>
+    <span id="dashboardUpdateStatus" class="mut" aria-live="polite">Đang cập nhật tự động…</span>
+  </div>
+  <div id="helmetHistoryContent">{% include "_helmet_history.html" %}</div>
 </div>
 {% endblock %}
-{% block js %}<script>upform.addEventListener('submit',()=>{upbtn.disabled=true;upbtn.textContent='Đang tải lên…'})</script>{% endblock %}
+{% block js %}
+<script>
+upform.addEventListener('submit',()=>{upbtn.disabled=true;upbtn.textContent='Đang tải lên…'});
+
+const dashboardUpdateStatus = document.getElementById('dashboardUpdateStatus');
+const updateDashboard = async () => {
+  if (document.hidden) return;
+  try {
+    const response = await fetch('/api/dashboard', {
+      credentials: 'same-origin',
+      cache: 'no-store',
+      headers: {'Accept': 'application/json'}
+    });
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    const data = await response.json();
+    const stats = data.stats;
+    document.getElementById('completedHelmetAnalyses').textContent = stats.completed_helmet_analyses;
+    document.getElementById('completedTrafficAnalyses').textContent = stats.completed_traffic_analyses;
+    document.getElementById('totalCitizenReports').textContent = stats.total_citizen_reports;
+    document.getElementById('reviewedCitizenReports').textContent = stats.reviewed_citizen_reports;
+    document.getElementById('reviewRate').textContent = stats.review_rate === null ? '—' : stats.review_rate + '%';
+    document.getElementById('reviewedCitizenReportsDetail').textContent = stats.reviewed_citizen_reports;
+    document.getElementById('totalCitizenReportsDetail').textContent = stats.total_citizen_reports;
+    document.getElementById('helmetHistoryContent').innerHTML = data.history_html;
+    dashboardUpdateStatus.textContent = 'Đã cập nhật ' + new Date().toLocaleTimeString();
+    dashboardUpdateStatus.style.color = '';
+  } catch (error) {
+    dashboardUpdateStatus.textContent = 'Không thể cập nhật dashboard; sẽ thử lại.';
+    dashboardUpdateStatus.style.color = 'var(--err)';
+  }
+};
+
+setInterval(updateDashboard, 5000);
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) updateDashboard();
+});
+</script>
+{% endblock %}

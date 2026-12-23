@@ -8,7 +8,7 @@ from pathlib import Path
 import cv2
 
 import config
-from core import detector, ocr, reid
+from core import detector, ocr, reid, traffic_signal
 from core.store import store, new_id, now
 
 COLORS = {
@@ -102,22 +102,26 @@ def draw(frame, dets):
 class Analyzer:
     """Xử lý từng khung hình, giữ trạng thái theo dõi và gom cụm đối tượng vi phạm vào CSDL."""
 
-    def __init__(self, analysis_id, mode, conf, min_hits=config.MIN_HITS, max_age=15):
+    def __init__(self, analysis_id, mode, conf, min_hits=config.MIN_HITS, max_age=15,
+                 record_results=True):
         self.aid, self.mode, self.conf = analysis_id, mode, conf
         self.min_hits, self.max_age = min_hits, max_age
+        self.record_results = record_results
         self.tracks, self.next_id = [], 1
         self.finished_tracks = []
         self.ev_dir = config.EVIDENCE_DIR / analysis_id
-        self.ev_dir.mkdir(parents=True, exist_ok=True)
+        if self.record_results:
+            self.ev_dir.mkdir(parents=True, exist_ok=True)
         self.count = 0
         self.last_dets = []
 
     # ---- xử lý 1 khung ----
-    def process(self, frame, t_sec, frame_idx):
-        # Tracking nhạy bén: sử dụng ngưỡng track_conf = min(0.35, self.conf) để duy trì tracking mượt mà
-        # không bị đứt đoạn khi người vi phạm quay đầu hay bị che khuất thoáng qua
+    def process(self, frame, t_sec, frame_idx, detections=None, verified_heads=None):
+        # Lấy box ở ngưỡng thấp để duy trì track, sau đó áp dụng ngưỡng đã chọn.
         track_conf = min(0.35, self.conf)
-        dets = detector.detect(frame, self.mode, track_conf)
+        dets = detector.detect(frame, self.mode, track_conf) if detections is None else list(detections)
+        if self.conf > track_conf:
+            dets = [d for d in dets if d["conf"] >= self.conf]
 
         # Phần 1: Quét đối tượng nghi vấn vi phạm (đầu trần hoặc nón lưỡi trai/vải)
         raw_heads = [d for d in dets if d["cls"] in (config.CLS_NO_HELMET, config.CLS_INVALID_HELMET)]
@@ -125,8 +129,8 @@ class Analyzer:
 
         # Phần 2: Thẩm định xem người đó CÓ ĐANG NGỒI TRÊN XE MÁY hay không
         # Logic ghép 3 mảnh ghép (Đầu - Người - Xe máy) loại trừ triệt để người đi bộ
-        heads = []
-        if raw_heads:
+        heads = list(verified_heads) if verified_heads is not None else []
+        if verified_heads is None and raw_heads:
             from core import rider_detector
             vehicle_boxes, person_boxes, moto_boxes = rider_detector.detect_traffic_objects(
                 frame, conf=0.15, return_motos=True
@@ -199,35 +203,39 @@ class Analyzer:
                 tr.end_frame = frame_idx
                 if h.get("is_cap") or h["cls"] == config.CLS_INVALID_HELMET:
                     tr.is_cap = True
-                if crop_violator is not None and crop_violator.size > 0:
+                if self.record_results and crop_violator is not None and crop_violator.size > 0:
                     tr.crop = crop_violator.copy()
 
-                plate = match_plate(h["box"], plates)
+                plate = match_plate(h["box"], plates) if self.record_results else None
                 score = h["conf"] + (0.5 + 0.3 * plate["conf"] if plate else 0)
-                if plate:
+                if self.record_results and plate:
                     x1, y1, x2, y2 = map(int, plate["box"])
                     pad = 4
                     crop = frame[max(0, y1 - pad):y2 + pad, max(0, x1 - pad):x2 + pad]
                     if crop.size:
                         tr.add_plate_crop(plate["conf"], crop.copy())
 
-                annotated_jpg = _jpg(draw(frame, valid_dets))
-                crop_jpg = _jpg(crop_violator) if (crop_violator is not None and crop_violator.size > 0) else None
+                if self.record_results:
+                    annotated_jpg = _jpg(draw(frame, valid_dets))
+                    crop_jpg = _jpg(crop_violator) if (crop_violator is not None and crop_violator.size > 0) else None
 
-                # Lưu ảnh bằng chứng vào track định kỳ (cách nhau >= 1.2s)
-                if not tr.snapshots or (t_sec - tr.snapshots[-1]["t"] >= 1.2):
-                    tr.snapshots.append({
-                        "img": annotated_jpg, "crop_img": crop_jpg, "t": t_sec, "frame": frame_idx,
-                        "conf": h["conf"], "is_cap": (h["cls"] == config.CLS_INVALID_HELMET)
-                    })
+                    # Lưu ảnh bằng chứng vào track định kỳ (cách nhau >= 1.2s)
+                    if not tr.snapshots or (t_sec - tr.snapshots[-1]["t"] >= 1.2):
+                        tr.snapshots.append({
+                            "img": annotated_jpg, "crop_img": crop_jpg, "t": t_sec, "frame": frame_idx,
+                            "conf": h["conf"], "is_cap": (h["cls"] == config.CLS_INVALID_HELMET)
+                        })
 
                 if score > tr.best_score:
                     tr.best_score = score
                     if feat is not None:
                         tr.feature = feat
-                    tr.best = {"img": annotated_jpg, "crop_img": crop_jpg, "t": t_sec, "frame": frame_idx,
-                               "conf": h["conf"], "plate_box": plate["box"] if plate else None,
-                               "plate_img": _jpg(tr.plate_crops[0][1]) if plate and tr.plate_crops else None}
+                    if self.record_results:
+                        tr.best = {"img": annotated_jpg, "crop_img": crop_jpg, "t": t_sec, "frame": frame_idx,
+                                   "conf": h["conf"], "plate_box": plate["box"] if plate else None,
+                                   "plate_img": _jpg(tr.plate_crops[0][1]) if plate and tr.plate_crops else None}
+                    else:
+                        tr.best = {"conf": h["conf"]}
 
         for tr in unmatched:
             tr.missed += 1
@@ -331,6 +339,9 @@ class Analyzer:
 
         # Ghi nhận từng Đối tượng vi phạm vào CSDL và lưu hình ảnh bằng chứng
         self.count = len(subjects)
+        if not self.record_results:
+            return self.count
+
         for sub in subjects:
             sub_idx = sub["index"]
             vid = new_id()
@@ -450,6 +461,88 @@ def _reencode_h264(src, dst):
     return r.returncode == 0
 
 
+def _carry_forward_traffic_reviews(events, previous_analyses, event_field,
+                                   current_analysis_id, time_tolerance=0.5):
+    result = [dict(event) for event in events]
+    reviewed = {}
+    for analysis in previous_analyses:
+        if (
+            analysis.get("_id") == current_analysis_id
+            or analysis.get("analysis_type") != "red_light"
+            or analysis.get("status") != "done"
+        ):
+            continue
+        for event in analysis.get(event_field) or []:
+            history = event.get("review_history") or []
+            decision = event.get("review_status")
+            if not history or decision not in ("confirmed", "dismissed"):
+                continue
+            if history[-1].get("decision") != decision:
+                continue
+            origin = (
+                event.get("carried_forward_from_analysis_id") or analysis["_id"],
+                event.get("carried_forward_event_index", event.get("index")),
+            )
+            reviewed.setdefault(origin, (analysis["_id"], event, decision))
+
+    candidates = []
+    for reviewed_index, (_, event, _) in enumerate(reviewed.values()):
+        event_time = event.get("time_sec")
+        if event_time is None:
+            continue
+        for current_index, current in enumerate(result):
+            if (
+                current.get("vehicle_type") != event.get("vehicle_type")
+                or current.get("violation_type") != event.get("violation_type")
+                or current.get("time_sec") is None
+            ):
+                continue
+            difference = abs(float(current["time_sec"]) - float(event_time))
+            if difference <= time_tolerance:
+                candidates.append((difference, reviewed_index, current_index))
+
+    matched_reviews = set()
+    matched_events = set()
+    review_items = list(reviewed.values())
+    for _, reviewed_index, current_index in sorted(candidates):
+        if reviewed_index in matched_reviews or current_index in matched_events:
+            continue
+        analysis_id, previous_event, decision = review_items[reviewed_index]
+        review_history = list(previous_event.get("review_history") or [])
+        latest_review = review_history[-1]
+        result[current_index].update({
+            "review_status": decision,
+            "reviewer": previous_event.get("reviewer") or latest_review.get("reviewer"),
+            "reviewed_at": previous_event.get("reviewed_at") or latest_review.get("reviewed_at"),
+            "review_history": review_history,
+            "carried_forward_from_analysis_id": (
+                previous_event.get("carried_forward_from_analysis_id")
+                or analysis_id
+            ),
+            "carried_forward_event_index": previous_event.get(
+                "carried_forward_event_index",
+                previous_event.get("index"),
+            ),
+        })
+        matched_reviews.add(reviewed_index)
+        matched_events.add(current_index)
+
+    for reviewed_index, (analysis_id, previous_event, decision) in enumerate(review_items):
+        if reviewed_index in matched_reviews or decision != "confirmed":
+            continue
+        copied = dict(previous_event)
+        copied["index"] = len(result) + 1
+        copied["carried_forward_from_analysis_id"] = (
+            previous_event.get("carried_forward_from_analysis_id") or analysis_id
+        )
+        copied["carried_forward_event_index"] = previous_event.get(
+            "carried_forward_event_index",
+            previous_event.get("index"),
+        )
+        result.append(copied)
+    return result
+
+
 def analyze_video(analysis_id):
     """Chạy trong luồng nền. Cập nhật tiến độ vào CSDL."""
     a = store.get("analyses", analysis_id)
@@ -470,25 +563,80 @@ def analyze_video(analysis_id):
         for v in store.find("violations", {"analysis_id": analysis_id}):
             store.delete("violations", {"_id": v["_id"]})
 
-        an = Analyzer(analysis_id, a["model"], a["conf"])
-        stride = max(1, a["stride"])
+        traffic_only = a.get("analysis_type") == "red_light"
+        traffic_analyzer = None
+        an = None
+        if traffic_only:
+            traffic_analyzer = traffic_signal.TrafficSignalAnalyzer(
+                analysis_id, a["traffic_config"],
+                confidence=a.get("conf", config.TRAFFIC_DEFAULT_CONFIDENCE),
+                motorcycle_confidence=a.get(
+                    "motorcycle_conf",
+                    config.TRAFFIC_DEFAULT_MOTORCYCLE_CONFIDENCE,
+                ),
+                image_size=a.get("imgsz", config.TRAFFIC_IMAGE_SIZE),
+            )
+        else:
+            an = Analyzer(
+                analysis_id,
+                a.get("model", config.DETECT_MODE),
+                a.get("conf", config.HELMET_DEFAULT_CONF),
+            )
+        default_stride = (
+            config.TRAFFIC_DEFAULT_STRIDE
+            if traffic_only else config.HELMET_DEFAULT_STRIDE
+        )
+        stride = max(1, int(a.get("stride", default_stride)))
         idx, counts = 0, {"helmet": 0, "no_helmet": 0, "plate": 0}
         while True:
             ok, frame = cap.read()
             if not ok:
                 break
             if idx % stride == 0:
-                dets = an.process(frame, idx / fps, idx)
-                for d in dets:
-                    counts[d["name"]] = counts.get(d["name"], 0) + 1
+                if traffic_analyzer:
+                    traffic_analyzer.process(frame, idx, idx / fps)
+                if an:
+                    dets = an.process(frame, idx / fps, idx)
+                    for d in dets:
+                        counts[d["name"]] = counts.get(d["name"], 0) + 1
                 if idx % (stride * 10) == 0:
                     store.update("analyses", analysis_id, {"progress": round(idx / total * 100, 1),
-                                                           "violations": an.count})
-            writer.write(draw(frame, an.last_dets))
+                                                           "violations": an.count if an else 0,
+                                                           "traffic_violations": len(traffic_analyzer.events)
+                                                           if traffic_analyzer else 0,
+                                                           "lane_violations": len(traffic_analyzer.lane_events)
+                                                           if traffic_analyzer else 0})
+            annotated = traffic_analyzer.annotate(frame) if traffic_analyzer else frame
+            if an:
+                annotated = draw(annotated, an.last_dets)
+            writer.write(annotated)
             idx += 1
         cap.release()
         writer.release()
-        n = an.finish()
+        n = an.finish() if an else 0
+
+        traffic_events = traffic_analyzer.events if traffic_analyzer else []
+        lane_events = traffic_analyzer.lane_events if traffic_analyzer else []
+        if traffic_analyzer:
+            previous_analyses = store.find(
+                "analyses", {"video_id": a["video_id"]},
+                sort=("created_at", -1),
+            )
+            traffic_events = _carry_forward_traffic_reviews(
+                traffic_events, previous_analyses, "traffic_events", analysis_id,
+            )
+            lane_events = _carry_forward_traffic_reviews(
+                lane_events, previous_analyses, "lane_events", analysis_id,
+            )
+        all_traffic_events = traffic_events + lane_events
+        confirmed_count = sum(
+            event.get("review_status") == "confirmed"
+            for event in all_traffic_events
+        )
+        dismissed_count = sum(
+            event.get("review_status") == "dismissed"
+            for event in all_traffic_events
+        )
 
         out_name = None
         final = config.ANNOTATED_DIR / f"{analysis_id}.mp4"
@@ -497,9 +645,19 @@ def analyze_video(analysis_id):
             out_name = f"annotated/{analysis_id}.mp4"
         store.update("analyses", analysis_id, {
             "status": "done", "progress": 100, "violations": n, "frames": idx, "fps": fps,
-            "detections": counts, "annotated_video": out_name, "finished_at": now()})
+            "detections": counts, "traffic_violations": len(traffic_events)
+            if traffic_analyzer else 0,
+            "traffic_confirmed_violations": confirmed_count,
+            "traffic_dismissed_events": dismissed_count,
+            "traffic_pending_reviews": len(all_traffic_events) - confirmed_count - dismissed_count,
+            "traffic_events": traffic_events,
+            "lane_violations": len(lane_events)
+            if traffic_analyzer else 0,
+            "lane_events": lane_events,
+            "annotated_video": out_name, "finished_at": now()})
         from core import notify
-        notify.on_analysis_done(analysis_id)
+        if not traffic_only:
+            notify.on_analysis_done(analysis_id)
     except Exception as e:  # noqa
         store.update("analyses", analysis_id, {"status": "error", "error": str(e), "finished_at": now()})
         from core import notify

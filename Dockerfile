@@ -12,6 +12,7 @@ WORKDIR /app
 
 # Biến môi trường
 ENV PYTHONUNBUFFERED=1 \
+    HOST=0.0.0.0 \
     PORT=7860
 
 # Cài đặt các thư viện Python

@@ -221,16 +221,15 @@ def run_evaluation(sample_limit=None):
         "confidence_threshold_sweep": results_by_conf,
         "optimal_metrics": results_by_conf[str(best_conf)],
         "council_scientific_conclusion": (
-            "Thực nghiệm cho thấy ở ngưỡng mặc định cũ (conf=0.8), mô hình có tỷ lệ bỏ sót đối tượng (False Negative) "
-            "rất cao do Recall giảm mạnh. Khi hiệu chỉnh ngưỡng về điểm làm việc tối ưu (conf=0.25 - 0.30), "
-            "mô hình Ensemble đạt chỉ số cân bằng F1 cao nhất. "
-            "Tuy nhiên, độ chính xác phát hiện mũ không chuẩn (invalid_helmet) và không đội mũ (no_helmet) còn ở mức prototype "
-            "nghiên cứu; hệ thống đóng vai trò hỗ trợ ra quyết định (Decision Support System) và trích xuất bằng chứng "
-            "cho cán bộ nghiệp vụ thẩm định, không phải hệ thống phán quyết tự động độc lập."
+            f"Khảo sát 8 ngưỡng confidence cho thấy F1 của Ensemble đạt cực đại ở conf = {best_conf} "
+            f"(F1 = {results_by_conf[str(best_conf)]['overall']['f1_score']}); ở ngưỡng mặc định của ứng dụng (0.30) F1 = "
+            f"{results_by_conf['0.3']['overall']['f1_score']} với Recall cao hơn. Ở ngưỡng 0.80 Recall giảm mạnh. "
+            "Kết quả đo trên tập validation 895 ảnh (không phải test độc lập) với trọng số hiện hành; "
+            "hệ thống đóng vai trò hỗ trợ ra quyết định, không phải hệ thống phán quyết tự động."
         )
     }
 
-    out_file = root_dir / "ensemble_evaluation_metrics.json"
+    out_file = root_dir / "docs" / "metrics" / "ensemble_evaluation_metrics.json"
     with open(out_file, "w", encoding="utf-8") as f:
         json.dump(final_report, f, ensure_ascii=False, indent=2)
 

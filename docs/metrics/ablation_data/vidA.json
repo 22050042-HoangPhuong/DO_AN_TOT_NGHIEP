@@ -1,0 +1,1990 @@
+{
+ "video": "helmet_app/data/videos/494c5471133c.mp4",
+ "stride": 4,
+ "rider_candidates": [
+  {
+   "id": "vidA_f160_0",
+   "frame": 160,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=1.19)"
+  },
+  {
+   "id": "vidA_f256_1",
+   "frame": 256,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.41)"
+  },
+  {
+   "id": "vidA_f268_2",
+   "frame": 268,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.40)"
+  },
+  {
+   "id": "vidA_f280_3",
+   "frame": 280,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.37)"
+  },
+  {
+   "id": "vidA_f388_4",
+   "frame": 388,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 389px, aspect=2.62, không có xe máy)"
+  },
+  {
+   "id": "vidA_f388_5",
+   "frame": 388,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=1.10)"
+  },
+  {
+   "id": "vidA_f392_6",
+   "frame": 392,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.86)"
+  },
+  {
+   "id": "vidA_f396_7",
+   "frame": 396,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.71)"
+  },
+  {
+   "id": "vidA_f400_8",
+   "frame": 400,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.62)"
+  },
+  {
+   "id": "vidA_f404_9",
+   "frame": 404,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.61)"
+  },
+  {
+   "id": "vidA_f408_10",
+   "frame": 408,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.49)"
+  },
+  {
+   "id": "vidA_f412_11",
+   "frame": 412,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=1.16)"
+  },
+  {
+   "id": "vidA_f416_12",
+   "frame": 416,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.48)"
+  },
+  {
+   "id": "vidA_f420_13",
+   "frame": 420,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=1.08)"
+  },
+  {
+   "id": "vidA_f424_14",
+   "frame": 424,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=1.08)"
+  },
+  {
+   "id": "vidA_f428_15",
+   "frame": 428,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=1.04)"
+  },
+  {
+   "id": "vidA_f432_16",
+   "frame": 432,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.80)"
+  },
+  {
+   "id": "vidA_f436_17",
+   "frame": 436,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 930px, aspect=1.45, không có xe máy)"
+  },
+  {
+   "id": "vidA_f436_18",
+   "frame": 436,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.93)"
+  },
+  {
+   "id": "vidA_f440_19",
+   "frame": 440,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 937px, aspect=1.21, không có xe máy)"
+  },
+  {
+   "id": "vidA_f440_20",
+   "frame": 440,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 472px, aspect=2.69, không có xe máy)"
+  },
+  {
+   "id": "vidA_f444_21",
+   "frame": 444,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 937px, aspect=1.02, không có xe máy)"
+  },
+  {
+   "id": "vidA_f444_22",
+   "frame": 444,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 443px, aspect=1.91, không có xe máy)"
+  },
+  {
+   "id": "vidA_f448_23",
+   "frame": 448,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 1063px, aspect=1.50, không có xe máy)"
+  },
+  {
+   "id": "vidA_f452_24",
+   "frame": 452,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 1003px, aspect=1.99, không có xe máy)"
+  },
+  {
+   "id": "vidA_f456_25",
+   "frame": 456,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.50)"
+  },
+  {
+   "id": "vidA_f460_26",
+   "frame": 460,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.50)"
+  },
+  {
+   "id": "vidA_f460_27",
+   "frame": 460,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.43)"
+  },
+  {
+   "id": "vidA_f460_28",
+   "frame": 460,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.50)"
+  },
+  {
+   "id": "vidA_f460_29",
+   "frame": 460,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.50)"
+  },
+  {
+   "id": "vidA_f464_30",
+   "frame": 464,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.50)"
+  },
+  {
+   "id": "vidA_f468_31",
+   "frame": 468,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.69)"
+  },
+  {
+   "id": "vidA_f472_32",
+   "frame": 472,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.65)"
+  },
+  {
+   "id": "vidA_f488_33",
+   "frame": 488,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.43)"
+  },
+  {
+   "id": "vidA_f492_34",
+   "frame": 492,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.42)"
+  },
+  {
+   "id": "vidA_f496_35",
+   "frame": 496,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.42)"
+  },
+  {
+   "id": "vidA_f500_36",
+   "frame": 500,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.28)"
+  },
+  {
+   "id": "vidA_f504_37",
+   "frame": 504,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.40)"
+  },
+  {
+   "id": "vidA_f504_38",
+   "frame": 504,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.40)"
+  },
+  {
+   "id": "vidA_f508_39",
+   "frame": 508,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.37)"
+  },
+  {
+   "id": "vidA_f512_40",
+   "frame": 512,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.29)"
+  },
+  {
+   "id": "vidA_f516_41",
+   "frame": 516,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.28)"
+  },
+  {
+   "id": "vidA_f524_42",
+   "frame": 524,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.39)"
+  },
+  {
+   "id": "vidA_f528_43",
+   "frame": 528,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.42)"
+  },
+  {
+   "id": "vidA_f540_44",
+   "frame": 540,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.51)"
+  },
+  {
+   "id": "vidA_f548_45",
+   "frame": 548,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f552_46",
+   "frame": 552,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f556_47",
+   "frame": 556,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f584_48",
+   "frame": 584,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f608_49",
+   "frame": 608,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=1.02)"
+  },
+  {
+   "id": "vidA_f612_50",
+   "frame": 612,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.95)"
+  },
+  {
+   "id": "vidA_f616_51",
+   "frame": 616,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=1.10)"
+  },
+  {
+   "id": "vidA_f632_52",
+   "frame": 632,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 379px, aspect=2.93, không có xe máy)"
+  },
+  {
+   "id": "vidA_f652_53",
+   "frame": 652,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 392px, aspect=2.12, không có xe máy)"
+  },
+  {
+   "id": "vidA_f656_54",
+   "frame": 656,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 409px, aspect=2.32, không có xe máy)"
+  },
+  {
+   "id": "vidA_f656_55",
+   "frame": 656,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 311px, aspect=3.38, không có xe máy)"
+  },
+  {
+   "id": "vidA_f804_56",
+   "frame": 804,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.55)"
+  },
+  {
+   "id": "vidA_f808_57",
+   "frame": 808,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.42)"
+  },
+  {
+   "id": "vidA_f852_58",
+   "frame": 852,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.57)"
+  },
+  {
+   "id": "vidA_f856_59",
+   "frame": 856,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.48)"
+  },
+  {
+   "id": "vidA_f860_60",
+   "frame": 860,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.49)"
+  },
+  {
+   "id": "vidA_f864_61",
+   "frame": 864,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.46)"
+  },
+  {
+   "id": "vidA_f868_62",
+   "frame": 868,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.43)"
+  },
+  {
+   "id": "vidA_f888_63",
+   "frame": 888,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.32)"
+  },
+  {
+   "id": "vidA_f892_64",
+   "frame": 892,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.38)"
+  },
+  {
+   "id": "vidA_f896_65",
+   "frame": 896,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.23)"
+  },
+  {
+   "id": "vidA_f900_66",
+   "frame": 900,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.29)"
+  },
+  {
+   "id": "vidA_f904_67",
+   "frame": 904,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.36)"
+  },
+  {
+   "id": "vidA_f908_68",
+   "frame": 908,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.28)"
+  },
+  {
+   "id": "vidA_f912_69",
+   "frame": 912,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.33)"
+  },
+  {
+   "id": "vidA_f916_70",
+   "frame": 916,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.37)"
+  },
+  {
+   "id": "vidA_f920_71",
+   "frame": 920,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.33)"
+  },
+  {
+   "id": "vidA_f924_72",
+   "frame": 924,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.32)"
+  },
+  {
+   "id": "vidA_f928_73",
+   "frame": 928,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.16)"
+  },
+  {
+   "id": "vidA_f932_74",
+   "frame": 932,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.16)"
+  },
+  {
+   "id": "vidA_f936_75",
+   "frame": 936,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.18)"
+  },
+  {
+   "id": "vidA_f944_76",
+   "frame": 944,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.41)"
+  },
+  {
+   "id": "vidA_f948_77",
+   "frame": 948,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.43)"
+  },
+  {
+   "id": "vidA_f988_78",
+   "frame": 988,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f988_79",
+   "frame": 988,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f992_80",
+   "frame": 992,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f1156_81",
+   "frame": 1156,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.70)"
+  },
+  {
+   "id": "vidA_f1204_82",
+   "frame": 1204,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.48)"
+  },
+  {
+   "id": "vidA_f1208_83",
+   "frame": 1208,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.47)"
+  },
+  {
+   "id": "vidA_f1212_84",
+   "frame": 1212,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.54)"
+  },
+  {
+   "id": "vidA_f1216_85",
+   "frame": 1216,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.48)"
+  },
+  {
+   "id": "vidA_f1220_86",
+   "frame": 1220,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f1224_87",
+   "frame": 1224,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.44)"
+  },
+  {
+   "id": "vidA_f1228_88",
+   "frame": 1228,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.56)"
+  },
+  {
+   "id": "vidA_f1232_89",
+   "frame": 1232,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.54)"
+  },
+  {
+   "id": "vidA_f1236_90",
+   "frame": 1236,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f1240_91",
+   "frame": 1240,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f1244_92",
+   "frame": 1244,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f1248_93",
+   "frame": 1248,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f1248_94",
+   "frame": 1248,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f1252_95",
+   "frame": 1252,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f1256_96",
+   "frame": 1256,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f1256_97",
+   "frame": 1256,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f1276_98",
+   "frame": 1276,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f1292_99",
+   "frame": 1292,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f1304_100",
+   "frame": 1304,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f1316_101",
+   "frame": 1316,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f1328_102",
+   "frame": 1328,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f1488_103",
+   "frame": 1488,
+   "accepted": false,
+   "reason": "Không phát hiện phương tiện giao thông gắn liền với người này"
+  },
+  {
+   "id": "vidA_f1492_104",
+   "frame": 1492,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.90)"
+  },
+  {
+   "id": "vidA_f1496_105",
+   "frame": 1496,
+   "accepted": false,
+   "reason": "Không phát hiện phương tiện giao thông gắn liền với người này"
+  },
+  {
+   "id": "vidA_f1500_106",
+   "frame": 1500,
+   "accepted": false,
+   "reason": "Không phát hiện phương tiện giao thông gắn liền với người này"
+  },
+  {
+   "id": "vidA_f1736_107",
+   "frame": 1736,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=1.18)"
+  },
+  {
+   "id": "vidA_f1740_108",
+   "frame": 1740,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=1.10)"
+  },
+  {
+   "id": "vidA_f1748_109",
+   "frame": 1748,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=1.09)"
+  },
+  {
+   "id": "vidA_f1752_110",
+   "frame": 1752,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=1.09)"
+  },
+  {
+   "id": "vidA_f1756_111",
+   "frame": 1756,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=1.08)"
+  },
+  {
+   "id": "vidA_f1760_112",
+   "frame": 1760,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=1.17)"
+  },
+  {
+   "id": "vidA_f1768_113",
+   "frame": 1768,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=1.13)"
+  },
+  {
+   "id": "vidA_f1772_114",
+   "frame": 1772,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.99)"
+  },
+  {
+   "id": "vidA_f1776_115",
+   "frame": 1776,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=1.07)"
+  },
+  {
+   "id": "vidA_f1780_116",
+   "frame": 1780,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=1.02)"
+  },
+  {
+   "id": "vidA_f1784_117",
+   "frame": 1784,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=1.05)"
+  },
+  {
+   "id": "vidA_f1788_118",
+   "frame": 1788,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=1.02)"
+  },
+  {
+   "id": "vidA_f1792_119",
+   "frame": 1792,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.97)"
+  },
+  {
+   "id": "vidA_f1796_120",
+   "frame": 1796,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=1.03)"
+  },
+  {
+   "id": "vidA_f1800_121",
+   "frame": 1800,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=1.04)"
+  },
+  {
+   "id": "vidA_f1804_122",
+   "frame": 1804,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=1.04)"
+  },
+  {
+   "id": "vidA_f1808_123",
+   "frame": 1808,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f1812_124",
+   "frame": 1812,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=1.03)"
+  },
+  {
+   "id": "vidA_f1816_125",
+   "frame": 1816,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=1.02)"
+  },
+  {
+   "id": "vidA_f1832_126",
+   "frame": 1832,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=1.13)"
+  },
+  {
+   "id": "vidA_f1836_127",
+   "frame": 1836,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=1.16)"
+  },
+  {
+   "id": "vidA_f1836_128",
+   "frame": 1836,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=1.16)"
+  },
+  {
+   "id": "vidA_f1840_129",
+   "frame": 1840,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.99)"
+  },
+  {
+   "id": "vidA_f1896_130",
+   "frame": 1896,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.65)"
+  },
+  {
+   "id": "vidA_f1900_131",
+   "frame": 1900,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 797px, aspect=1.58, không có xe máy)"
+  },
+  {
+   "id": "vidA_f1912_132",
+   "frame": 1912,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.78)"
+  },
+  {
+   "id": "vidA_f2076_133",
+   "frame": 2076,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.28)"
+  },
+  {
+   "id": "vidA_f2080_134",
+   "frame": 2080,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.33)"
+  },
+  {
+   "id": "vidA_f2084_135",
+   "frame": 2084,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.33)"
+  },
+  {
+   "id": "vidA_f2088_136",
+   "frame": 2088,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.33)"
+  },
+  {
+   "id": "vidA_f2092_137",
+   "frame": 2092,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.33)"
+  },
+  {
+   "id": "vidA_f2096_138",
+   "frame": 2096,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.33)"
+  },
+  {
+   "id": "vidA_f2100_139",
+   "frame": 2100,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.32)"
+  },
+  {
+   "id": "vidA_f2104_140",
+   "frame": 2104,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.32)"
+  },
+  {
+   "id": "vidA_f2108_141",
+   "frame": 2108,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.32)"
+  },
+  {
+   "id": "vidA_f2112_142",
+   "frame": 2112,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.32)"
+  },
+  {
+   "id": "vidA_f2116_143",
+   "frame": 2116,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.32)"
+  },
+  {
+   "id": "vidA_f2120_144",
+   "frame": 2120,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.32)"
+  },
+  {
+   "id": "vidA_f2124_145",
+   "frame": 2124,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.32)"
+  },
+  {
+   "id": "vidA_f2128_146",
+   "frame": 2128,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.32)"
+  },
+  {
+   "id": "vidA_f2132_147",
+   "frame": 2132,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.32)"
+  },
+  {
+   "id": "vidA_f2136_148",
+   "frame": 2136,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.32)"
+  },
+  {
+   "id": "vidA_f2140_149",
+   "frame": 2140,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.21)"
+  },
+  {
+   "id": "vidA_f2456_150",
+   "frame": 2456,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f2460_151",
+   "frame": 2460,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f2464_152",
+   "frame": 2464,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f2468_153",
+   "frame": 2468,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f2508_154",
+   "frame": 2508,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f2572_155",
+   "frame": 2572,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f2576_156",
+   "frame": 2576,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f2580_157",
+   "frame": 2580,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f2584_158",
+   "frame": 2584,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f2604_159",
+   "frame": 2604,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.27)"
+  },
+  {
+   "id": "vidA_f2608_160",
+   "frame": 2608,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.26)"
+  },
+  {
+   "id": "vidA_f2612_161",
+   "frame": 2612,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.89)"
+  },
+  {
+   "id": "vidA_f2616_162",
+   "frame": 2616,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.96)"
+  },
+  {
+   "id": "vidA_f2620_163",
+   "frame": 2620,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.43)"
+  },
+  {
+   "id": "vidA_f2628_164",
+   "frame": 2628,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.52)"
+  },
+  {
+   "id": "vidA_f2656_165",
+   "frame": 2656,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f2684_166",
+   "frame": 2684,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.74)"
+  },
+  {
+   "id": "vidA_f2688_167",
+   "frame": 2688,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.70)"
+  },
+  {
+   "id": "vidA_f2692_168",
+   "frame": 2692,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.66)"
+  },
+  {
+   "id": "vidA_f2724_169",
+   "frame": 2724,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.43)"
+  },
+  {
+   "id": "vidA_f2728_170",
+   "frame": 2728,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.36)"
+  },
+  {
+   "id": "vidA_f2732_171",
+   "frame": 2732,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.36)"
+  },
+  {
+   "id": "vidA_f2736_172",
+   "frame": 2736,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.35)"
+  },
+  {
+   "id": "vidA_f2740_173",
+   "frame": 2740,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.34)"
+  },
+  {
+   "id": "vidA_f2748_174",
+   "frame": 2748,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.36)"
+  },
+  {
+   "id": "vidA_f2804_175",
+   "frame": 2804,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 559px, aspect=1.62, không có xe máy)"
+  },
+  {
+   "id": "vidA_f2804_176",
+   "frame": 2804,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 573px, aspect=1.40, không có xe máy)"
+  },
+  {
+   "id": "vidA_f2808_177",
+   "frame": 2808,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 567px, aspect=1.70, không có xe máy)"
+  },
+  {
+   "id": "vidA_f2812_178",
+   "frame": 2812,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 594px, aspect=1.82, không có xe máy)"
+  },
+  {
+   "id": "vidA_f2816_179",
+   "frame": 2816,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 565px, aspect=1.82, không có xe máy)"
+  },
+  {
+   "id": "vidA_f2820_180",
+   "frame": 2820,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 564px, aspect=1.81, không có xe máy)"
+  },
+  {
+   "id": "vidA_f2824_181",
+   "frame": 2824,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 593px, aspect=1.89, không có xe máy)"
+  },
+  {
+   "id": "vidA_f2828_182",
+   "frame": 2828,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 566px, aspect=1.86, không có xe máy)"
+  },
+  {
+   "id": "vidA_f2836_183",
+   "frame": 2836,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 573px, aspect=2.11, không có xe máy)"
+  },
+  {
+   "id": "vidA_f2840_184",
+   "frame": 2840,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 566px, aspect=2.29, không có xe máy)"
+  },
+  {
+   "id": "vidA_f2844_185",
+   "frame": 2844,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 558px, aspect=2.43, không có xe máy)"
+  },
+  {
+   "id": "vidA_f2848_186",
+   "frame": 2848,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 579px, aspect=2.56, không có xe máy)"
+  },
+  {
+   "id": "vidA_f2852_187",
+   "frame": 2852,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 571px, aspect=2.55, không có xe máy)"
+  },
+  {
+   "id": "vidA_f2864_188",
+   "frame": 2864,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 542px, aspect=3.03, không có xe máy)"
+  },
+  {
+   "id": "vidA_f2916_189",
+   "frame": 2916,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.20)"
+  },
+  {
+   "id": "vidA_f2924_190",
+   "frame": 2924,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.62)"
+  },
+  {
+   "id": "vidA_f2928_191",
+   "frame": 2928,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.24)"
+  },
+  {
+   "id": "vidA_f2928_192",
+   "frame": 2928,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.35)"
+  },
+  {
+   "id": "vidA_f2932_193",
+   "frame": 2932,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.23)"
+  },
+  {
+   "id": "vidA_f2932_194",
+   "frame": 2932,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.35)"
+  },
+  {
+   "id": "vidA_f2936_195",
+   "frame": 2936,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.36)"
+  },
+  {
+   "id": "vidA_f2936_196",
+   "frame": 2936,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.24)"
+  },
+  {
+   "id": "vidA_f2940_197",
+   "frame": 2940,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.37)"
+  },
+  {
+   "id": "vidA_f2940_198",
+   "frame": 2940,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.25)"
+  },
+  {
+   "id": "vidA_f2944_199",
+   "frame": 2944,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.27)"
+  },
+  {
+   "id": "vidA_f2944_200",
+   "frame": 2944,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.38)"
+  },
+  {
+   "id": "vidA_f2948_201",
+   "frame": 2948,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.37)"
+  },
+  {
+   "id": "vidA_f2948_202",
+   "frame": 2948,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.27)"
+  },
+  {
+   "id": "vidA_f2952_203",
+   "frame": 2952,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.37)"
+  },
+  {
+   "id": "vidA_f2956_204",
+   "frame": 2956,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.38)"
+  },
+  {
+   "id": "vidA_f2960_205",
+   "frame": 2960,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.42)"
+  },
+  {
+   "id": "vidA_f2960_206",
+   "frame": 2960,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.35)"
+  },
+  {
+   "id": "vidA_f2964_207",
+   "frame": 2964,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.45)"
+  },
+  {
+   "id": "vidA_f2968_208",
+   "frame": 2968,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f2968_209",
+   "frame": 2968,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f2972_210",
+   "frame": 2972,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f2976_211",
+   "frame": 2976,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f2980_212",
+   "frame": 2980,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f2984_213",
+   "frame": 2984,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f2984_214",
+   "frame": 2984,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f2988_215",
+   "frame": 2988,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.50)"
+  },
+  {
+   "id": "vidA_f2988_216",
+   "frame": 2988,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.50)"
+  },
+  {
+   "id": "vidA_f2992_217",
+   "frame": 2992,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f2996_218",
+   "frame": 2996,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f2996_219",
+   "frame": 2996,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f3000_220",
+   "frame": 3000,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f3000_221",
+   "frame": 3000,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f3004_222",
+   "frame": 3004,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f3008_223",
+   "frame": 3008,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f3008_224",
+   "frame": 3008,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f3016_225",
+   "frame": 3016,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f3028_226",
+   "frame": 3028,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f3036_227",
+   "frame": 3036,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f3040_228",
+   "frame": 3040,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f3044_229",
+   "frame": 3044,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f3048_230",
+   "frame": 3048,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f3056_231",
+   "frame": 3056,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f3060_232",
+   "frame": 3060,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f3064_233",
+   "frame": 3064,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f3064_234",
+   "frame": 3064,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f3068_235",
+   "frame": 3068,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f3120_236",
+   "frame": 3120,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 510px, aspect=2.67, không có xe máy)"
+  },
+  {
+   "id": "vidA_f3172_237",
+   "frame": 3172,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=1.17)"
+  },
+  {
+   "id": "vidA_f3240_238",
+   "frame": 3240,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 392px, aspect=2.74, không có xe máy)"
+  },
+  {
+   "id": "vidA_f3240_239",
+   "frame": 3240,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=1.17)"
+  },
+  {
+   "id": "vidA_f3240_240",
+   "frame": 3240,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 505px, aspect=4.74, không có xe máy)"
+  },
+  {
+   "id": "vidA_f3244_241",
+   "frame": 3244,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.93)"
+  },
+  {
+   "id": "vidA_f3248_242",
+   "frame": 3248,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.73)"
+  },
+  {
+   "id": "vidA_f3252_243",
+   "frame": 3252,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.61)"
+  },
+  {
+   "id": "vidA_f3252_244",
+   "frame": 3252,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 414px, aspect=3.02, không có xe máy)"
+  },
+  {
+   "id": "vidA_f3256_245",
+   "frame": 3256,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.61)"
+  },
+  {
+   "id": "vidA_f3256_246",
+   "frame": 3256,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 408px, aspect=2.78, không có xe máy)"
+  },
+  {
+   "id": "vidA_f3260_247",
+   "frame": 3260,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=1.78)"
+  },
+  {
+   "id": "vidA_f3264_248",
+   "frame": 3264,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=1.10)"
+  },
+  {
+   "id": "vidA_f3268_249",
+   "frame": 3268,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=1.18)"
+  },
+  {
+   "id": "vidA_f3272_250",
+   "frame": 3272,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.96)"
+  },
+  {
+   "id": "vidA_f3276_251",
+   "frame": 3276,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=1.08)"
+  },
+  {
+   "id": "vidA_f3280_252",
+   "frame": 3280,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=1.10)"
+  },
+  {
+   "id": "vidA_f3284_253",
+   "frame": 3284,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=1.06)"
+  },
+  {
+   "id": "vidA_f3284_254",
+   "frame": 3284,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=1.06)"
+  },
+  {
+   "id": "vidA_f3288_255",
+   "frame": 3288,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=1.06)"
+  },
+  {
+   "id": "vidA_f3292_256",
+   "frame": 3292,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 1063px, aspect=1.47, không có xe máy)"
+  },
+  {
+   "id": "vidA_f3292_257",
+   "frame": 3292,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.95)"
+  },
+  {
+   "id": "vidA_f3296_258",
+   "frame": 3296,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 1060px, aspect=1.13, không có xe máy)"
+  },
+  {
+   "id": "vidA_f3296_259",
+   "frame": 3296,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 460px, aspect=2.71, không có xe máy)"
+  },
+  {
+   "id": "vidA_f3300_260",
+   "frame": 3300,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 1061px, aspect=1.22, không có xe máy)"
+  },
+  {
+   "id": "vidA_f3304_261",
+   "frame": 3304,
+   "accepted": false,
+   "reason": "Người đi bộ / đứng đường (thân cao 1030px, aspect=1.72, không có xe máy)"
+  },
+  {
+   "id": "vidA_f3312_262",
+   "frame": 3312,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.53)"
+  },
+  {
+   "id": "vidA_f3312_263",
+   "frame": 3312,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.53)"
+  },
+  {
+   "id": "vidA_f3316_264",
+   "frame": 3316,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.63)"
+  },
+  {
+   "id": "vidA_f3316_265",
+   "frame": 3316,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.63)"
+  },
+  {
+   "id": "vidA_f3320_266",
+   "frame": 3320,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.50)"
+  },
+  {
+   "id": "vidA_f3324_267",
+   "frame": 3324,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.61)"
+  },
+  {
+   "id": "vidA_f3328_268",
+   "frame": 3328,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.48)"
+  },
+  {
+   "id": "vidA_f3332_269",
+   "frame": 3332,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.42)"
+  },
+  {
+   "id": "vidA_f3340_270",
+   "frame": 3340,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.38)"
+  },
+  {
+   "id": "vidA_f3344_271",
+   "frame": 3344,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.35)"
+  },
+  {
+   "id": "vidA_f3348_272",
+   "frame": 3348,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.31)"
+  },
+  {
+   "id": "vidA_f3352_273",
+   "frame": 3352,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.39)"
+  },
+  {
+   "id": "vidA_f3356_274",
+   "frame": 3356,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.34)"
+  },
+  {
+   "id": "vidA_f3360_275",
+   "frame": 3360,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.34)"
+  },
+  {
+   "id": "vidA_f3360_276",
+   "frame": 3360,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.34)"
+  },
+  {
+   "id": "vidA_f3364_277",
+   "frame": 3364,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.35)"
+  },
+  {
+   "id": "vidA_f3368_278",
+   "frame": 3368,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.35)"
+  },
+  {
+   "id": "vidA_f3372_279",
+   "frame": 3372,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.36)"
+  },
+  {
+   "id": "vidA_f3376_280",
+   "frame": 3376,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.37)"
+  },
+  {
+   "id": "vidA_f3380_281",
+   "frame": 3380,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.40)"
+  },
+  {
+   "id": "vidA_f3384_282",
+   "frame": 3384,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.40)"
+  },
+  {
+   "id": "vidA_f3392_283",
+   "frame": 3392,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.48)"
+  },
+  {
+   "id": "vidA_f3396_284",
+   "frame": 3396,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=0.51)"
+  },
+  {
+   "id": "vidA_f3400_285",
+   "frame": 3400,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f3404_286",
+   "frame": 3404,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f3408_287",
+   "frame": 3408,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f3432_288",
+   "frame": 3432,
+   "accepted": true,
+   "reason": "Trục đầu gắn liền với biển số xe phía dưới"
+  },
+  {
+   "id": "vidA_f3456_289",
+   "frame": 3456,
+   "accepted": true,
+   "reason": "Khớp đủ bộ ba Đầu + Người + Xe máy (scale=1.03)"
+  }
+ ],
+ "ocr_tracks": [
+  {
+   "track": "vidA_t13",
+   "hits": 3,
+   "crops": [
+    {
+     "file": "vidA_t13_0.jpg",
+     "det_conf": 0.571
+    },
+    {
+     "file": "vidA_t13_1.jpg",
+     "det_conf": 0.467
+    },
+    {
+     "file": "vidA_t13_2.jpg",
+     "det_conf": 0.403
+    }
+   ]
+  },
+  {
+   "track": "vidA_t26",
+   "hits": 14,
+   "crops": [
+    {
+     "file": "vidA_t26_0.jpg",
+     "det_conf": 0.784
+    },
+    {
+     "file": "vidA_t26_1.jpg",
+     "det_conf": 0.746
+    },
+    {
+     "file": "vidA_t26_2.jpg",
+     "det_conf": 0.713
+    },
+    {
+     "file": "vidA_t26_3.jpg",
+     "det_conf": 0.71
+    },
+    {
+     "file": "vidA_t26_4.jpg",
+     "det_conf": 0.619
+    }
+   ]
+  },
+  {
+   "track": "vidA_t29",
+   "hits": 5,
+   "crops": [
+    {
+     "file": "vidA_t29_0.jpg",
+     "det_conf": 0.735
+    },
+    {
+     "file": "vidA_t29_1.jpg",
+     "det_conf": 0.667
+    },
+    {
+     "file": "vidA_t29_2.jpg",
+     "det_conf": 0.666
+    },
+    {
+     "file": "vidA_t29_3.jpg",
+     "det_conf": 0.589
+    },
+    {
+     "file": "vidA_t29_4.jpg",
+     "det_conf": 0.487
+    }
+   ]
+  },
+  {
+   "track": "vidA_t37",
+   "hits": 5,
+   "crops": [
+    {
+     "file": "vidA_t37_0.jpg",
+     "det_conf": 0.709
+    },
+    {
+     "file": "vidA_t37_1.jpg",
+     "det_conf": 0.655
+    },
+    {
+     "file": "vidA_t37_2.jpg",
+     "det_conf": 0.641
+    },
+    {
+     "file": "vidA_t37_3.jpg",
+     "det_conf": 0.624
+    },
+    {
+     "file": "vidA_t37_4.jpg",
+     "det_conf": 0.604
+    }
+   ]
+  },
+  {
+   "track": "vidA_t38",
+   "hits": 4,
+   "crops": [
+    {
+     "file": "vidA_t38_0.jpg",
+     "det_conf": 0.818
+    },
+    {
+     "file": "vidA_t38_1.jpg",
+     "det_conf": 0.814
+    },
+    {
+     "file": "vidA_t38_2.jpg",
+     "det_conf": 0.811
+    },
+    {
+     "file": "vidA_t38_3.jpg",
+     "det_conf": 0.81
+    }
+   ]
+  },
+  {
+   "track": "vidA_t44",
+   "hits": 16,
+   "crops": [
+    {
+     "file": "vidA_t44_0.jpg",
+     "det_conf": 0.815
+    },
+    {
+     "file": "vidA_t44_1.jpg",
+     "det_conf": 0.8
+    },
+    {
+     "file": "vidA_t44_2.jpg",
+     "det_conf": 0.676
+    },
+    {
+     "file": "vidA_t44_3.jpg",
+     "det_conf": 0.59
+    }
+   ]
+  },
+  {
+   "track": "vidA_t49",
+   "hits": 3,
+   "crops": [
+    {
+     "file": "vidA_t49_0.jpg",
+     "det_conf": 0.815
+    },
+    {
+     "file": "vidA_t49_1.jpg",
+     "det_conf": 0.7
+    },
+    {
+     "file": "vidA_t49_2.jpg",
+     "det_conf": 0.667
+    }
+   ]
+  },
+  {
+   "track": "vidA_t48",
+   "hits": 6,
+   "crops": [
+    {
+     "file": "vidA_t48_0.jpg",
+     "det_conf": 0.809
+    },
+    {
+     "file": "vidA_t48_1.jpg",
+     "det_conf": 0.7
+    },
+    {
+     "file": "vidA_t48_2.jpg",
+     "det_conf": 0.696
+    },
+    {
+     "file": "vidA_t48_3.jpg",
+     "det_conf": 0.68
+    },
+    {
+     "file": "vidA_t48_4.jpg",
+     "det_conf": 0.667
+    }
+   ]
+  },
+  {
+   "track": "vidA_t50",
+   "hits": 2,
+   "crops": [
+    {
+     "file": "vidA_t50_0.jpg",
+     "det_conf": 0.775
+    },
+    {
+     "file": "vidA_t50_1.jpg",
+     "det_conf": 0.718
+    }
+   ]
+  },
+  {
+   "track": "vidA_t47",
+   "hits": 11,
+   "crops": [
+    {
+     "file": "vidA_t47_0.jpg",
+     "det_conf": 0.855
+    },
+    {
+     "file": "vidA_t47_1.jpg",
+     "det_conf": 0.8
+    },
+    {
+     "file": "vidA_t47_2.jpg",
+     "det_conf": 0.774
+    },
+    {
+     "file": "vidA_t47_3.jpg",
+     "det_conf": 0.685
+    },
+    {
+     "file": "vidA_t47_4.jpg",
+     "det_conf": 0.65
+    }
+   ]
+  },
+  {
+   "track": "vidA_t57",
+   "hits": 5,
+   "crops": [
+    {
+     "file": "vidA_t57_0.jpg",
+     "det_conf": 0.615
+    },
+    {
+     "file": "vidA_t57_1.jpg",
+     "det_conf": 0.593
+    },
+    {
+     "file": "vidA_t57_2.jpg",
+     "det_conf": 0.475
+    }
+   ]
+  }
+ ]
+}

@@ -2,30 +2,35 @@
 {% block title %}Cổng tiếp nhận thông tin phản ánh vi phạm giao thông{% endblock %}
 {% block body %}
 <div class="card" style="max-width:880px;margin:0 auto;padding:28px 32px">
+  {% if not intake_enabled %}
+  <div class="confirm-box warning">
+    Tin báo tạm thời chưa được kích hoạt. Cán bộ quản trị cần cấu hình tài khoản bảo mật trước khi hệ thống nhận dữ liệu cá nhân.
+  </div>
+  {% else %}
   <div style="margin-bottom:20px;border-bottom:1px solid var(--line);padding-bottom:16px">
     <span class="tag" style="background:var(--pri-bg);color:var(--pri);font-weight:600;margin-bottom:6px">CỔNG TIẾP NHẬN THÔNG TIN PHẢN ÁNH VI PHẠM</span>
     <h1 style="margin:6px 0 8px;font-size:22px">Tiếp nhận thông tin &amp; Video phản ánh vi phạm mũ bảo hiểm</h1>
     <p class="mut" style="margin:0;font-size:13.5px;line-height:1.5">
-      Hệ thống tiếp nhận thông tin phản ánh từ người dân và tự động ứng dụng Trí tuệ Nhân tạo (AI) để thẩm định video, phát hiện hành vi không đội mũ bảo hiểm (hoặc mũ sai quy chuẩn) và bóc tách biển số phương tiện phục vụ công tác xử lý vi phạm.
+      Hệ thống tiếp nhận video để AI gợi ý trường hợp cần xem lại. Kết quả AI không phải kết luận vi phạm; cán bộ phải kiểm tra video và tự đưa ra quyết định.
     </p>
   </div>
 
-  <form action="/citizen-report" method="post" enctype="multipart/form-data" id="reportForm">
-    <!-- CÁC THAM SỐ AI MẶC ĐỊNH CHUẨN XÁC NHẤT (ẨN KHÔNG HIỂN THỊ ĐỂ NGƯỜI DÂN KHÔNG CẦN CẤU HÌNH) -->
-    <input type="hidden" name="model" value="both">
-    <input type="hidden" name="conf" value="0.8">
-    <input type="hidden" name="stride" value="{{ stride }}">
+  <div class="confirm-box warning" style="margin-bottom:16px">
+    Prototype nghiên cứu: dữ liệu hiện lưu dạng tệp/JSON, chưa mã hóa khi lưu và chưa tự động xóa theo thời hạn. Chỉ gửi dữ liệu demo không nhạy cảm; không dùng để tiếp nhận công khai hoặc xử lý vi phạm thật.
+  </div>
 
+  <form action="/citizen-report" method="post" enctype="multipart/form-data" id="reportForm">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
     <!-- PHẦN 1: THÔNG TIN NGƯỜI BÁO TIN -->
     <div style="margin-bottom:24px">
       <h3 style="font-size:15px;margin:0 0 12px;color:var(--ink);font-weight:600">
-        1. Thông tin người gửi phản ánh (Bắt buộc xác thực)
+        1. Thông tin liên hệ người gửi
       </h3>
       
       <div class="grid g2" style="gap:14px">
         <div>
           <label>Họ và tên người phản ánh <span style="color:var(--err)">*</span></label>
-          <input type="text" name="reporter_name" placeholder="Ví dụ: Nguyễn Văn Nam" required style="font-size:14px">
+          <input type="text" name="reporter_name" maxlength="100" placeholder="Ví dụ: Nguyễn Văn Nam" required style="font-size:14px">
         </div>
         <div>
           <label>Số điện thoại liên hệ <span style="color:var(--err)">*</span></label>
@@ -40,15 +45,31 @@
         </div>
         <div>
           <label>Biển số xe ghi nhận (tùy chọn - nếu quan sát được)</label>
-          <input type="text" name="reported_plate" placeholder="Ví dụ: 29-X1 123.45 (nếu có)" style="font-size:14px;font-weight:600;letter-spacing:0.04em">
+          <input type="text" name="reported_plate" maxlength="20" placeholder="Ví dụ: 29-X1 123.45 (nếu có)" style="font-size:14px;font-weight:600;letter-spacing:0.04em">
         </div>
       </div>
+      <p class="mut" style="margin:8px 0 0">
+        Sau khi AI phân tích video, hãy xác nhận biển số AI đọc đúng hay sai ở trang kết quả. Tin báo chỉ xuất hiện trong mục Mũ bảo hiểm sau khi bạn xác nhận.
+      </p>
     </div>
 
-    <!-- PHẦN 2: VIDEO NGẮN BẰNG CHỨNG -->
     <div style="margin-bottom:24px">
       <h3 style="font-size:15px;margin:0 0 8px;color:var(--ink);font-weight:600">
-        2. Tệp video ngắn bằng chứng ghi nhận hành vi <span style="color:var(--err)">*</span>
+        2. Chọn loại vi phạm muốn phản ánh
+      </h3>
+      <label for="reportedViolationType">Loại vi phạm</label>
+      <select id="reportedViolationType" name="reported_violation_type" required>
+        <option value="" selected disabled>Chọn loại vi phạm</option>
+        <option value="helmet">Không đội mũ bảo hiểm</option>
+        <option value="weaving" disabled>Đi xe lạng lách (đang phát triển)</option>
+      </select>
+      <p class="mut" style="margin:6px 0 0">Hiện hệ thống chỉ tiếp nhận và phân tích tin báo không đội mũ bảo hiểm.</p>
+    </div>
+
+    <!-- PHẦN 3: VIDEO NGẮN BẰNG CHỨNG -->
+    <div style="margin-bottom:24px">
+      <h3 style="font-size:15px;margin:0 0 8px;color:var(--ink);font-weight:600">
+        3. Tệp video bằng chứng ghi nhận hành vi <span style="color:var(--err)">*</span>
       </h3>
       
       <!-- Hộp tải tệp Dropzone hiện đại và chuyên nghiệp -->
@@ -61,7 +82,7 @@
           <line x1="12" y1="3" x2="12" y2="15"></line>
         </svg>
         <div class="upload-title" id="dropTitle">Bấm để chọn tệp video hoặc kéo thả video vào đây</div>
-        <div class="upload-hint">Định dạng hỗ trợ: MP4, AVI, MOV, MKV · Khuyến nghị video ngắn từ 5s đến 60s</div>
+        <div class="upload-hint">Định dạng hỗ trợ: MP4, AVI, MOV, MKV · Không giới hạn thời lượng · Tối đa {{ max_upload_mb }} MB; video dài sẽ mất thêm thời gian xử lý</div>
         
         <div class="upload-selected-file" id="fileInfo">
           <span>Tệp đã chọn:</span>
@@ -75,20 +96,26 @@
     <div class="step-card" style="margin-bottom:24px;background:var(--card-sub);border:1px solid var(--line)">
       <h4 style="margin:0 0 6px;font-size:13.5px;color:var(--pri)">Quy trình xử lý tự động sau khi tiếp nhận:</h4>
       <p class="mut" style="margin:0;font-size:13px;line-height:1.6">
-        <b>1. Tiếp nhận dữ liệu:</b> Mã hóa an toàn tệp video và đối soát tính toàn vẹn của tệp.<br>
-        <b>2. Thẩm định AI:</b> Mô hình YOLO11s kết hợp thuật toán loại trừ người đi bộ để nhận diện chính xác người điều khiển xe máy vi phạm.<br>
-        <b>3. Nhận diện biển số:</b> Tự động khoanh vùng và quét OCR ký tự biển số xe để xuất hồ sơ xác minh phục vụ xử lý.
+        <b>1. Tiếp nhận dữ liệu:</b> Video và thông tin liên hệ được lưu trên máy chủ của hệ thống để xử lý tin báo. Không gửi dữ liệu không liên quan.<br>
+        <b>2. Phân tích hỗ trợ:</b> AI có thể bỏ sót hoặc nhận diện nhầm. Không phát hiện không đồng nghĩa với không vi phạm.<br>
+        <b>3. Xem xét thủ công:</b> Chỉ cán bộ mới có thể ghi quyết định xử lý sau khi kiểm tra bằng chứng.
       </p>
     </div>
 
+    <label class="radio-card">
+      <input type="checkbox" name="privacy_consent" value="yes" required>
+      <span>Tôi đã đọc thông tin trên và đồng ý gửi video cùng thông tin liên hệ để xử lý tin báo. Tôi hiểu kết quả AI chỉ là gợi ý.</span>
+    </label>
+
     <!-- NÚT ĐIỀU HƯỚNG VÀ GỬI THÔNG TIN -->
     <div class="row" style="justify-content:space-between;align-items:center">
-      <a href="/citizen-reports" class="btn sec">Danh sách thông tin đã gửi</a>
+      <span class="mut">Sau khi gửi, hãy lưu liên kết riêng để xem tình trạng tin báo.</span>
       <button type="submit" id="submitBtn" style="padding:10px 24px;font-size:15px;font-weight:600">
         Gửi thông tin phản ánh &amp; Khởi tạo thẩm định AI
       </button>
     </div>
   </form>
+  {% endif %}
 </div>
 {% endblock %}
 

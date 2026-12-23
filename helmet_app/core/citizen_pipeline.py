@@ -1,6 +1,6 @@
 """core/citizen_pipeline.py
 Quy trình thẩm định 2 bước tự động cho tin báo phản ánh từ người dân:
-  Bước 1: Quét video ngắn phát hiện hành vi không đội nón bảo hiểm (no_helmet).
+  Bước 1: Quét video phát hiện hành vi không đội nón bảo hiểm (no_helmet).
   Bước 2: Nếu có vi phạm -> Khoanh vùng biển số (plate) liên kết với người vi phạm (match_plate).
   Bước 3: Nhận dạng ký tự OCR biển số & Phân loại 3+1 trạng thái đối chiếu:
           - MATCHED: Đúng biển số người dân đã báo.
@@ -17,6 +17,7 @@ import cv2
 
 import config
 from core import detector, ocr
+from core.pipeline import Analyzer
 from core.store import store, now
 
 COLORS = {
@@ -90,9 +91,15 @@ def _reencode_h264(src, dst):
     return r.returncode == 0
 
 
+def _update_analysis(report, fields):
+    analysis_id = report.get("analysis_id")
+    if analysis_id:
+        store.update("analyses", analysis_id, fields)
+
+
 def verify_citizen_report(report_id):
     """
-    Tiến trình phân tích video ngắn và đối chiếu tin báo phản ánh.
+    Tiến trình phân tích video và đối chiếu tin báo phản ánh.
     Chạy trong Background ThreadPool.
     """
     report = store.get("citizen_reports", report_id)
@@ -104,10 +111,14 @@ def verify_citizen_report(report_id):
     ev_dir.mkdir(parents=True, exist_ok=True)
 
     try:
+        started_at = now()
         store.update("citizen_reports", report_id, {
             "status": "processing",
             "progress": 5,
-            "started_at": now()
+            "started_at": started_at
+        })
+        _update_analysis(report, {
+            "status": "processing", "progress": 5, "started_at": started_at,
         })
 
         cap = cv2.VideoCapture(str(video_path))
@@ -124,18 +135,24 @@ def verify_citizen_report(report_id):
         writer = cv2.VideoWriter(str(raw_annotated), cv2.VideoWriter_fourcc(*"mp4v"), fps, (w, h))
 
         model_key = report.get("model", "best")
-        conf_thresh = float(report.get("conf", config.DEFAULT_CONF))
-        stride = max(1, int(report.get("stride", 2)))
+        conf_thresh = float(report.get("conf", config.HELMET_DEFAULT_CONF))
+        stride = max(1, int(report.get("stride", config.HELMET_DEFAULT_STRIDE)))
+        person_tracker = Analyzer(
+            report.get("analysis_id") or f"citizen-{report_id}",
+            model_key,
+            conf_thresh,
+            record_results=False,
+        )
 
         frame_idx = 0
-        no_helmet_hits = 0
+        no_helmet_frame_hits = 0
         best_evidence = None
         best_evidence_score = -1.0
         plate_crops = []
         found_any_plate = False
         top_snapshots = []
 
-        # Quét từng khung hình của video ngắn
+        # Quét từng khung hình của video
         while True:
             ok, frame = cap.read()
             if not ok:
@@ -165,9 +182,16 @@ def verify_citizen_report(report_id):
                 # Tuyệt đối không vẽ khung vi phạm lên người đi bộ
                 helmets_and_plates = [d for d in current_dets if d["cls"] in (config.CLS_HELMET, config.CLS_PLATE)]
                 current_dets = helmets_and_plates + heads_no_helmet
+                person_tracker.process(
+                    frame,
+                    t_sec,
+                    frame_idx,
+                    detections=current_dets,
+                    verified_heads=heads_no_helmet,
+                )
 
                 if heads_no_helmet:
-                    no_helmet_hits += 1
+                    no_helmet_frame_hits += 1
                     # Sắp xếp lấy đầu người vi phạm có độ tin cậy cao nhất
                     best_head = max(heads_no_helmet, key=lambda x: x["conf"])
                     
@@ -219,12 +243,14 @@ def verify_citizen_report(report_id):
                 if frame_idx % (stride * 10) == 0:
                     prog = min(90, round((frame_idx / total_frames) * 90, 1))
                     store.update("citizen_reports", report_id, {"progress": prog})
+                    _update_analysis(report, {"progress": prog})
 
             writer.write(draw_annotations(frame, current_dets))
             frame_idx += 1
 
         cap.release()
         writer.release()
+        detected_person_count = person_tracker.finish()
 
         # Chuyển đổi video annotated sang H.264
         annotated_video_rel = None
@@ -241,33 +267,53 @@ def verify_citizen_report(report_id):
         reported_plate = report.get("reported_plate", "").strip()
 
         # BƯỚC 1: Kiểm tra hành vi không đội nón bảo hiểm
-        has_no_helmet_violation = (no_helmet_hits >= config.MIN_HITS) and (best_evidence is not None)
+        has_no_helmet_violation = detected_person_count > 0 and best_evidence is not None
 
         if not has_no_helmet_violation:
-            # Dừng lại ở Bước 1: Không có vi phạm
+            # A detector miss is not evidence that riders complied with helmet rules.
             confirmation_message = (
-                f"KẾT QUẢ THẨM ĐỊNH: Trong toàn bộ video ngắn ({duration_sec:.1f} giây), "
-                f"hệ thống AI không phát hiện hành vi người điều khiển xe máy không đội nón bảo hiểm. "
-                f"Tin báo phản ánh chưa đủ căn cứ để lập hồ sơ xử lý."
+                f"AI chưa ghi nhận đủ bằng chứng về hành vi cần xem xét trong video "
+                f"({duration_sec:.1f} giây). Kết quả này không xác nhận người đi xe "
+                "đã đội mũ đúng quy định; cần cán bộ xem lại video gốc."
             )
+            finished_at = now()
+            ai_result = {
+                "result_status": "inconclusive",
+                "step1_has_violation": False,
+                "confidence_no_helmet": 0.0,
+                "detected_person_count": 0,
+                "no_helmet_hits": no_helmet_frame_hits,
+                "no_helmet_frame_hits": no_helmet_frame_hits,
+                "step2_plate_detected": False,
+                "plate_status": "NONE",
+                "plate_detected": "",
+                "plate_details": "Không phát hiện hành vi vi phạm nên không quét biển số.",
+                "confirmation_message": confirmation_message,
+                "annotated_video": annotated_video_rel,
+                "duration_sec": round(duration_sec, 2),
+                "total_frames": frame_idx
+            }
             store.update("citizen_reports", report_id, {
-                "status": "rejected_no_violation",
+                "status": "done",
+                "ai_status": "inconclusive",
+                "review_status": "pending",
                 "progress": 100,
-                "ai_verification": {
-                    "step1_has_violation": False,
-                    "confidence_no_helmet": 0.0,
-                    "no_helmet_hits": no_helmet_hits,
-                    "step2_plate_detected": False,
-                    "plate_status": "NONE",
-                    "plate_detected": "",
-                    "plate_details": "Không phát hiện hành vi vi phạm nên không quét biển số.",
-                    "confirmation_message": confirmation_message,
-                    "annotated_video": annotated_video_rel,
-                    "duration_sec": round(duration_sec, 2),
-                    "total_frames": frame_idx
-                },
-                "finished_at": now()
+                "ai_verification": ai_result,
+                "finished_at": finished_at
             })
+            _update_analysis(report, {
+                "status": "done",
+                "progress": 100,
+                "violations": 0,
+                "review_status": "pending",
+                "citizen_result": confirmation_message,
+                "annotated_video": annotated_video_rel,
+                "frames": frame_idx,
+                "fps": fps,
+                "finished_at": finished_at,
+            })
+            from core import notify
+            notify.on_citizen_report_done(report_id)
             return
 
         # BƯỚC 2 & 3: Có hành vi không đội nón -> Xử lý biển số & OCR
@@ -301,7 +347,7 @@ def verify_citizen_report(report_id):
             # Có đọc được biển số -> đối chiếu với biển số người dân báo
             plate_status, plate_details = ocr.compare_plates(reported_plate, detected_plate_text)
 
-        # Xây dựng nội dung xác nhận chính thức gửi người dân
+        # Describe an AI candidate only; an officer makes the case decision.
         time_mmss = f"{int(best_evidence['t_sec'] // 60):02d}:{best_evidence['t_sec'] % 60:04.1f}"
         
         status_label_map = {
@@ -324,50 +370,76 @@ def verify_citizen_report(report_id):
             violation_legal = "Nghị định 168/2024/NĐ-CP (Đ7 K2 Điểm h) & Luật số 36/2024/QH15 (Đ10 K2) - Phạt 400.000 - 600.000 VNĐ"
 
         confirmation_message = (
-            f"XÁC NHẬN TIN BÁO VI PHẠM: "
-            f"Phát hiện người điều khiển phương tiện ({suspect_name}) điều khiển {reported_vehicle} "
-            f"có hành vi {violation_desc} "
-            f"tại thời điểm {time_mmss} (giây thứ {best_evidence['t_sec']:.1f}) trong clip. "
-            f"{plate_summary_line}."
+            f"AI ghi nhận dấu hiệu {violation_desc.lower()} ở {detected_person_count} "
+            f"người trên {reported_vehicle}. Đề xuất cán bộ xem lại trường hợp "
+            f"tại {time_mmss} (giây thứ {best_evidence['t_sec']:.1f}) trong clip. "
+            f"{plate_summary_line}. Đây chưa phải kết luận vi phạm. "
+            f"Thông tin người gửi khai báo: {suspect_name}."
         )
 
         if len(top_snapshots) > 12:
             step = (len(top_snapshots) - 1) / 11
             top_snapshots = [top_snapshots[int(round(i * step))] for i in range(12)]
 
+        finished_at = now()
+        ai_result = {
+            "result_status": "needs_review",
+            "step1_has_violation": True,
+            "violation_type": violation_title,
+            "is_cap_violation": is_cap,
+            "violation_legal_basis": violation_legal,
+            "confidence_no_helmet": round(best_evidence["conf"], 3),
+            "detected_person_count": detected_person_count,
+            "no_helmet_hits": no_helmet_frame_hits,
+            "no_helmet_frame_hits": no_helmet_frame_hits,
+            "violation_time_sec": round(best_evidence["t_sec"], 2),
+            "frame_index": best_evidence["frame_idx"],
+            "step2_plate_detected": found_any_plate,
+            "plate_status": plate_status,
+            "plate_reported": reported_plate,
+            "plate_detected": detected_plate_text,
+            "plate_confidence": round(plate_conf, 3),
+            "plate_details": plate_details,
+            "vehicle_name_confirmed": reported_vehicle,
+            "evidence_image": evidence_img_rel,
+            "plate_crop_image": plate_crop_rel,
+            "snapshots": top_snapshots,
+            "confirmation_message": confirmation_message,
+            "annotated_video": annotated_video_rel,
+            "duration_sec": round(duration_sec, 2),
+            "total_frames": frame_idx
+        }
         store.update("citizen_reports", report_id, {
-            "status": "verified_violation",
+            "status": "done",
+            "ai_status": "needs_review",
+            "review_status": "pending",
             "progress": 100,
-            "ai_verification": {
-                "step1_has_violation": True,
-                "violation_type": violation_title,
-                "is_cap_violation": is_cap,
-                "violation_legal_basis": violation_legal,
-                "confidence_no_helmet": round(best_evidence["conf"], 3),
-                "no_helmet_hits": no_helmet_hits,
-                "violation_time_sec": round(best_evidence["t_sec"], 2),
-                "frame_index": best_evidence["frame_idx"],
-                "step2_plate_detected": found_any_plate,
-                "plate_status": plate_status,
-                "plate_reported": reported_plate,
-                "plate_detected": detected_plate_text,
-                "plate_confidence": round(plate_conf, 3),
-                "plate_details": plate_details,
-                "vehicle_name_confirmed": reported_vehicle,
-                "evidence_image": evidence_img_rel,
-                "plate_crop_image": plate_crop_rel,
-                "snapshots": top_snapshots,
-                "confirmation_message": confirmation_message,
-                "annotated_video": annotated_video_rel,
-                "duration_sec": round(duration_sec, 2),
-                "total_frames": frame_idx
-            },
-            "finished_at": now()
+            "ai_verification": ai_result,
+            "finished_at": finished_at
         })
+        _update_analysis(report, {
+            "status": "done",
+            "progress": 100,
+            "violations": detected_person_count,
+            "review_status": "pending",
+            "citizen_result": confirmation_message,
+            "annotated_video": annotated_video_rel,
+            "frames": frame_idx,
+            "fps": fps,
+            "finished_at": finished_at,
+        })
+        from core import notify
+        notify.on_citizen_report_done(report_id)
 
     except Exception as e:
+        finished_at = now()
         store.update("citizen_reports", report_id, {
             "status": "error",
             "error": str(e),
-            "finished_at": now()
+            "finished_at": finished_at
+        })
+        _update_analysis(report, {
+            "status": "error",
+            "error": str(e),
+            "finished_at": finished_at,
         })

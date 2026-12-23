@@ -7,13 +7,14 @@
 </head>
 <body>
 <header><div class="bar">
-  <a class="brand" href="/">Hệ thống Giám sát Mũ bảo hiểm &amp; Biển số xe</a>
+  <a class="brand" href="/">Hệ thống Giám sát Vi phạm Giao thông</a>
   <nav>
-    <a href="/citizen-report" class="{{ 'on' if request.path.startswith('/citizen-report') }}">Cổng tiếp nhận thông tin</a>
-    <a href="/" class="{{ 'on' if request.path=='/' }}">Phân tích video</a>
-    <a href="/notifications" class="{{ 'on' if request.path=='/notifications' }}">Thông báo{% if unread %}<span class="badge">{{ unread }}</span>{% endif %}</a>
+    <a href="{{ url_for('citizen_report') }}" class="{{ 'on' if request.path.startswith('/citizen-report') }}">Cổng tiếp nhận thông tin</a>
+    <a href="{{ url_for('index') }}" class="{{ 'on' if request.path=='/' }}">Mũ bảo hiểm</a>
+    <a href="{{ url_for('traffic') }}" class="{{ 'on' if request.path.startswith('/traffic') }}">Đèn đỏ &amp; sai làn</a>
+    <a href="{{ url_for('citizen_reports_list') }}" class="{{ 'on' if request.path=='/citizen-reports' }}">Hồ sơ tin báo</a>
+    <a href="{{ url_for('notifications') }}" class="{{ 'on' if request.path=='/notifications' }}">Thông báo{% if unread %}<span class="badge">{{ unread }}</span>{% endif %}</a>
   </nav>
-  <span class="mut">CSDL: {{ db_kind }}</span>
 </div></header>
 <main>
 {% with msgs = get_flashed_messages(with_categories=true) %}{% for c,m in msgs %}<div class="flash {{ c }}">{{ m }}</div>{% endfor %}{% endwith %}
