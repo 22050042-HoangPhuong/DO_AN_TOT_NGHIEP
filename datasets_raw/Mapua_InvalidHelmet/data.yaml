@@ -1,0 +1,16 @@
+names:
+- rider
+- rider_full_face
+- rider_half_face
+- rider_helmet_invalid
+- rider_no_helmet
+nc: 5
+roboflow:
+  license: CC BY 4.0
+  project: motorcycle-helmet-detection-dataset
+  url: https://universe.roboflow.com/mapua-university/motorcycle-helmet-detection-dataset/dataset/8
+  version: 8
+  workspace: mapua-university
+test: ../test/images
+train: ../train/images
+val: ../valid/images

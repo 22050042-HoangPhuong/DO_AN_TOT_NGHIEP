@@ -1,0 +1,15 @@
+names:
+- licensePlate
+- motorcycle
+- withHelmet
+- withoutHelmet
+nc: 4
+roboflow:
+  license: CC BY 4.0
+  project: helmet-hgafq
+  url: https://universe.roboflow.com/fpt-university-gmtjh/helmet-hgafq/dataset/2
+  version: 2
+  workspace: fpt-university-gmtjh
+test: ../test/images
+train: ../train/images
+val: ../valid/images

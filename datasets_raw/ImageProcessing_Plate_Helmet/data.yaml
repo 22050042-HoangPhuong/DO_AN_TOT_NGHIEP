@@ -1,0 +1,16 @@
+names:
+- cap
+- helmet
+- motorcycle
+- no_helmet
+- person
+nc: 5
+roboflow:
+  license: CC BY 4.0
+  project: helmet-violation-detetction-ihuwu
+  url: https://universe.roboflow.com/imageprocessingworkspace/helmet-violation-detetction-ihuwu/dataset/1
+  version: 1
+  workspace: imageprocessingworkspace
+test: ../test/images
+train: ../train/images
+val: ../valid/images
