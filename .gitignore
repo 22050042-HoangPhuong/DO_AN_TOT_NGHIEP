@@ -1,4 +1,4 @@
-# Python
+﻿# Python
 __pycache__/
 *.py[cod]
 *$py.class
@@ -21,11 +21,7 @@ release/
 # Debug and Temporary Folders and Files
 debug/
 folder*.html
-runs/
 
-# Large Raw Training Datasets (Tải từ Roboflow/OSF/Zenodo)
-datasets/
-datasets_raw/
 dataset_bai_do_xe/
 
 # User Uploaded & Generated Videos / Snapshots
