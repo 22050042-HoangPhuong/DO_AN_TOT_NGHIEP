@@ -1,0 +1,9 @@
+names:
+  0: helmet
+  1: no_helmet
+  2: plate
+  3: invalid_helmet
+nc: 4
+path: d:\PhanTichVideoNganPhatHienPhatNguoiKhongDoiNon\datasets\unified_helmet_cap_plate
+train: train/images
+val: valid/images
