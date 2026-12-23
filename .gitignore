@@ -25,13 +25,6 @@ folder*.html
 dataset_bai_do_xe/
 
 # User Uploaded & Generated Videos / Snapshots
-helmet_app/data/annotated/*
-!helmet_app/data/annotated/.gitkeep
-helmet_app/data/videos/*
-!helmet_app/data/videos/.gitkeep
-helmet_app/data/evidence/*
-!helmet_app/data/evidence/.gitkeep
-helmet_app/data/db.json
 
 # IDE / OS specific
 .vscode/
